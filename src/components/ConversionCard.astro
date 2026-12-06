@@ -1,0 +1,116 @@
+---
+import { SITE } from '../config/site';
+
+interface Props {
+  providerName: string;
+  tagline: string;
+  rating: number;
+  minMonthlyCny: number;
+  lineType: string;
+  protocolLabel: string;
+  goSlug: string;
+  promoCode?: string;
+  promoNote?: string;
+  compact?: boolean;
+}
+
+const {
+  providerName,
+  tagline,
+  rating,
+  minMonthlyCny,
+  lineType,
+  protocolLabel,
+  goSlug,
+  promoCode,
+  promoNote,
+  compact = false,
+} = Astro.props;
+
+const goUrl = `/go/${goSlug}`;
+---
+
+<div class="lab-card p-5 sm:p-6 border-border-strong/70">
+  <div class="flex flex-wrap items-start justify-between gap-3">
+    <div>
+      <div class="flex items-center gap-2">
+        <h3 class="font-editorial text-lg font-bold text-ink">{providerName}</h3>
+        <span class="rounded-md bg-accent-soft px-2 py-0.5 font-metric text-xs font-semibold text-accent-hover">
+          {rating.toFixed(1)} / 10
+        </span>
+      </div>
+      <p class="mt-1 text-xs sm:text-sm text-ink-muted">{tagline}</p>
+    </div>
+  </div>
+
+  <div class={`mt-4 grid gap-2.5 ${compact ? 'grid-cols-3' : 'grid-cols-3'}`}>
+    <div class="rounded-lg bg-canvas-alt px-3 py-2 border border-border">
+      <div class="text-[11px] text-ink-muted">线路架构</div>
+      <div class="font-metric text-xs font-semibold text-ink truncate">{lineType}</div>
+    </div>
+    <div class="rounded-lg bg-canvas-alt px-3 py-2 border border-border">
+      <div class="text-[11px] text-ink-muted">支持协议</div>
+      <div class="font-metric text-xs font-semibold text-ink truncate">{protocolLabel}</div>
+    </div>
+    <div class="rounded-lg bg-canvas-alt px-3 py-2 border border-border">
+      <div class="text-[11px] text-ink-muted">起步月付</div>
+      <div class="font-metric text-sm font-semibold text-ink">¥{minMonthlyCny}/月</div>
+    </div>
+  </div>
+
+  {promoCode && (
+    <div class="mt-4 flex items-center justify-between gap-2 rounded-lg border border-dashed border-accent/40 bg-accent-soft/50 px-3.5 py-2.5">
+      <div class="min-w-0">
+        <div class="text-[11px] text-ink-muted">
+          {promoNote || '收录优惠码（以官网结算页为准）'}
+        </div>
+        <div class="font-metric text-sm font-semibold text-accent-hover truncate">
+          {promoCode}
+        </div>
+      </div>
+      <button
+        type="button"
+        data-copy-code={promoCode}
+        class="copy-promo-btn shrink-0 rounded-md border border-accent/30 bg-surface px-2.5 py-1 text-xs font-medium text-accent-hover transition hover:bg-accent hover:text-white cursor-pointer"
+      >
+        一键复制
+      </button>
+    </div>
+  )}
+
+  <div class="mt-4 flex flex-col gap-2">
+    <a
+      href={goUrl}
+      target="_blank"
+      rel="nofollow sponsored noopener"
+      class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-accent px-4 py-2.5 text-sm font-semibold text-white shadow-xs transition hover:bg-accent-hover"
+    >
+      <span>前往注册与官网入口</span>
+      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M7 17L17 7M17 7H8M17 7V16" />
+      </svg>
+    </a>
+    <p class="text-[11px] text-center text-ink-subtle leading-snug">
+      {SITE.affiliateDisclosure}
+    </p>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('.copy-promo-btn').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const code = btn.dataset.copyCode;
+      if (!code) return;
+      try {
+        await navigator.clipboard.writeText(code);
+        const original = btn.textContent;
+        btn.textContent = '已复制 ✓';
+        setTimeout(() => {
+          btn.textContent = original || '一键复制';
+        }, 1800);
+      } catch {
+        btn.textContent = '请手动复制';
+      }
+    });
+  });
+</script>

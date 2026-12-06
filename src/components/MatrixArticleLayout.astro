@@ -1,0 +1,213 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ArticleCover from './ArticleCover.astro';
+import TldrCard from './TldrCard.astro';
+import FaqSection from './FaqSection.astro';
+import TelegramBanner from './TelegramBanner.astro';
+import { SITE } from '../config/site';
+import services from '../data/services.json';
+
+interface SiblingItem {
+  id: string;
+  navLabel: string;
+  tldr: string;
+}
+
+interface Props {
+  title: string;
+  navLabel: string;
+  description: string;
+  tldr: string;
+  category: 'best' | 'wiki' | 'help' | 'about';
+  categoryLabel: string;
+  categoryHref: string;
+  keywords: string[];
+  publishedAt: Date;
+  updatedAt: Date;
+  difficulty: string;
+  estimatedMinutes: number;
+  howToSteps: { name: string; text: string }[];
+  faqs: { q: string; a: string }[];
+  siblings: SiblingItem[];
+}
+
+const {
+  title,
+  navLabel,
+  description,
+  tldr,
+  category,
+  categoryLabel,
+  categoryHref,
+  keywords,
+  publishedAt,
+  updatedAt,
+  difficulty,
+  estimatedMinutes,
+  howToSteps,
+  faqs,
+  siblings,
+} = Astro.props;
+
+const topPicks = [...services].sort((a, b) => a.rank - b.rank).slice(0, 3);
+
+const jsonLd: Record<string, unknown>[] = [];
+
+if (category === 'best') {
+  jsonLd.push({
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: title,
+    description,
+    numberOfItems: topPicks.length,
+    itemListElement: topPicks.map((s, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: s.name,
+      url: `${SITE.url}/reviews/${s.slug}/`,
+    })),
+  });
+} else {
+  jsonLd.push({
+    '@context': 'https://schema.org',
+    '@type': 'TechArticle',
+    headline: title,
+    description,
+    keywords: keywords.join(', '),
+    datePublished: publishedAt.toISOString(),
+    dateModified: updatedAt.toISOString(),
+    proficiencyLevel: difficulty,
+    author: { '@type': 'Organization', name: SITE.name },
+  });
+}
+
+if (howToSteps.length > 0) {
+  jsonLd.push({
+    '@context': 'https://schema.org',
+    '@type': 'HowTo',
+    name: title,
+    description: tldr,
+    totalTime: `PT${estimatedMinutes}M`,
+    step: howToSteps.map((s, idx) => ({
+      '@type': 'HowToStep',
+      position: idx + 1,
+      name: s.name,
+      text: s.text,
+    })),
+  });
+}
+
+if (faqs.length > 0) {
+  jsonLd.push({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: { '@type': 'Answer', text: item.a },
+    })),
+  });
+}
+---
+
+<BaseLayout title={title} description={description} ogType="article" jsonLd={jsonLd}>
+  <article class="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-12">
+    <nav class="mb-5 text-xs text-ink-muted flex items-center gap-2" aria-label="面包屑导航">
+      <a href="/" class="hover:text-accent">首页</a>
+      <span>/</span>
+      <a href={categoryHref} class="hover:text-accent">{categoryLabel}</a>
+      <span>/</span>
+      <span class="text-ink truncate">{navLabel}</span>
+    </nav>
+
+    <ArticleCover
+      title={title}
+      subtitle={description}
+      category={`${categoryLabel} · ${difficulty}`}
+      metricLabel="预计阅读与实操"
+      metricValue={`${estimatedMinutes} 分钟`}
+    />
+
+    <div class="mt-8 space-y-8">
+      <TldrCard summary={tldr} updatedAt={updatedAt.toISOString().slice(0, 10)} />
+
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <span class="text-ink-muted font-medium">核心检索词：</span>
+        {keywords.map((kw) => (
+          <span class="rounded-full border border-border bg-surface px-2.5 py-0.5 text-ink-muted">
+            {kw}
+          </span>
+        ))}
+      </div>
+
+      <div class="prose-lab lab-card p-6 sm:p-8">
+        <slot />
+      </div>
+
+      <!-- Recommended Top 3 Airports -->
+      <section class="lab-card p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="font-editorial text-lg font-bold text-ink">
+            实验室综合推荐主力专线（2027 Top 3）
+          </h2>
+          <span class="text-[11px] text-ink-subtle">{SITE.affiliateDisclosure}</span>
+        </div>
+        <div class="grid gap-4 sm:grid-cols-3">
+          {topPicks.map((s) => (
+            <div class="rounded-xl border border-border bg-canvas p-4 flex flex-col justify-between gap-3">
+              <div>
+                <div class="flex items-center justify-between text-xs mb-1">
+                  <span class="font-metric font-bold text-accent">#{s.rank}</span>
+                  <span class="font-metric font-semibold text-ink">¥{s.minMonthlyCny}/月</span>
+                </div>
+                <a href={`/reviews/${s.slug}/`} class="font-bold text-sm text-ink hover:text-accent">
+                  {s.name}
+                </a>
+                <div class="text-xs text-ink-muted mt-0.5">{s.lineType} · {s.protocols.join('/')}</div>
+                {s.promoCode && (
+                  <div class="font-metric text-xs text-accent mt-1">优惠码: {s.promoCode}</div>
+                )}
+              </div>
+              <a
+                href={`/go/${s.slug}`}
+                target="_blank"
+                rel="nofollow sponsored noopener noreferrer"
+                class="block text-center rounded-lg bg-accent py-1.5 text-xs font-semibold text-white hover:bg-accent-hover"
+              >
+                前往官网注册 →
+              </a>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <!-- Lateral Internal Links -->
+      {siblings.length > 0 && (
+        <section class="lab-card p-5 sm:p-6 space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="font-editorial text-lg font-bold text-ink">
+              同主题延伸阅读（{categoryLabel}）
+            </h2>
+            <a href={categoryHref} class="text-xs font-semibold text-accent hover:underline">
+              查看栏目全部 →
+            </a>
+          </div>
+          <div class="grid gap-3 sm:grid-cols-2">
+            {siblings.map((sib) => (
+              <a
+                href={`/${category}/${sib.id}/`}
+                class="rounded-xl border border-border bg-canvas p-4 hover:border-accent/45 transition-colors block"
+              >
+                <div class="font-bold text-sm text-ink">{sib.navLabel}</div>
+                <div class="text-xs text-ink-muted mt-1 line-clamp-2">{sib.tldr}</div>
+              </a>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <FaqSection faqs={faqs} />
+      <TelegramBanner />
+    </div>
+  </article>
+</BaseLayout>

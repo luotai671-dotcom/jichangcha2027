@@ -1,0 +1,81 @@
+# 2027机场查 (2027 Airport Check) — 完整结构化知识索引
+URL: https://2027jichangcha.vip
+方法论版本: v3.2 (2027 · 2027jichangcha.vip)
+
+---
+## 一、23 家专线机场实时排名与测速数据库
+- Rank #1 闪电鼠 | 评分 9.6/10 | 线路: IEPL+内网专线 | 协议: VLESS/Trojan | 起步: ¥8/月 (120GB) | 优惠码: sd88 | 三网延迟: 38/42/45ms | 峰值: 720Mbps | URL: https://2027jichangcha.vip/reviews/shandianshu/
+- Rank #2 大佬云 | 评分 9.4/10 | 线路: IEPL | 协议: VLESS/Trojan | 起步: ¥8/月 (100GB) | 优惠码: dly88 | 三网延迟: 41/45/48ms | 峰值: 660Mbps | URL: https://2027jichangcha.vip/reviews/dalaoyun/
+- Rank #3 环球梯 | 评分 9.2/10 | 线路: 内网专线+IEPL | 协议: VLESS | 起步: ¥8/月 (100GB) | 优惠码: hq66 | 三网延迟: 44/47/50ms | 峰值: 610Mbps | URL: https://2027jichangcha.vip/reviews/huanqiuti/
+- Rank #4 榴莲云 | 评分 9.1/10 | 线路: IEPL | 协议: VLESS | 起步: ¥8/月 (100GB) | 优惠码: ll88 | 三网延迟: 45/49/52ms | 峰值: 590Mbps | URL: https://2027jichangcha.vip/reviews/liulianyun/
+- Rank #5 云界线 | 评分 9/10 | 线路: IEPL | 协议: VLESS | 起步: ¥15/月 (150GB) | 优惠码: yjx888 | 三网延迟: 46/48/53ms | 峰值: 570Mbps | URL: https://2027jichangcha.vip/reviews/yunjiexian/
+- Rank #6 神行加速 | 评分 8.9/10 | 线路: IEPL | 协议: VLESS | 起步: ¥15/月 (150GB) | 优惠码: sx0077 | 三网延迟: 43/47/54ms | 峰值: 560Mbps | URL: https://2027jichangcha.vip/reviews/shenxingjiasu/
+- Rank #7 闪跃 | 评分 8.7/10 | 线路: IEPL | 协议: VLESS | 起步: ¥24/月 (200GB) | 优惠码: shanyue | 三网延迟: 48/51/56ms | 峰值: 520Mbps | URL: https://2027jichangcha.vip/reviews/shanyue/
+- Rank #8 极连云 | 评分 8.6/10 | 线路: IEPL | 协议: VLESS | 起步: ¥18/月 (160GB) | 优惠码: jly888 | 三网延迟: 50/52/57ms | 峰值: 500Mbps | URL: https://2027jichangcha.vip/reviews/jilianyun/
+- Rank #9 速界 | 评分 8.6/10 | 线路: IPLC 专线 | 协议: VLESS | 起步: ¥15/月 (150GB) | 优惠码: sujie80 | 三网延迟: 47/53/58ms | 峰值: 510Mbps | URL: https://2027jichangcha.vip/reviews/sujie/
+- Rank #10 光年梯 | 评分 8.5/10 | 线路: IEPL | 协议: VLESS | 起步: ¥7/月 (100GB) | 优惠码: 无 | 三网延迟: 52/55/60ms | 峰值: 460Mbps | URL: https://2027jichangcha.vip/reviews/guangnianti/
+- Rank #11 暮光加速 | 评分 8.4/10 | 线路: IPLC 专线 | 协议: VLESS | 起步: ¥20/月 (180GB) | 优惠码: mm88 | 三网延迟: 51/54/59ms | 峰值: 480Mbps | URL: https://2027jichangcha.vip/reviews/muguangjiasu/
+- Rank #12 隐形人 | 评分 8.4/10 | 线路: IPLC 专线 | 协议: VLESS | 起步: ¥24/月 (200GB) | 优惠码: yxr888 | 三网延迟: 49/52/58ms | 峰值: 490Mbps | URL: https://2027jichangcha.vip/reviews/yinxingren/
+- Rank #13 光速云 | 评分 8.3/10 | 线路: IPLC 专线 | 协议: VLESS | 起步: ¥15/月 (150GB) | 优惠码: 无 | 三网延迟: 52/54/61ms | 峰值: 470Mbps | URL: https://2027jichangcha.vip/reviews/guangsuyun/
+- Rank #14 鲲鹏加速 | 评分 8.3/10 | 线路: IPLC 专线 | 协议: VLESS | 起步: ¥15/月 (150GB) | 优惠码: 无 | 三网延迟: 53/56/62ms | 峰值: 450Mbps | URL: https://2027jichangcha.vip/reviews/kunpengjiasu/
+- Rank #15 飞V | 评分 8.2/10 | 线路: IEPL | 协议: VLESS | 起步: ¥25/月 (200GB) | 优惠码: fly1111 | 三网延迟: 51/55/60ms | 峰值: 460Mbps | URL: https://2027jichangcha.vip/reviews/feiv/
+- Rank #16 灵动云 | 评分 8.2/10 | 线路: IPLC 专线 | 协议: VLESS | 起步: ¥20/月 (180GB) | 优惠码: ld888 | 三网延迟: 54/57/62ms | 峰值: 440Mbps | URL: https://2027jichangcha.vip/reviews/lingdongyun/
+- Rank #17 二猫云 | 评分 8.1/10 | 线路: IEPL | 协议: VLESS | 起步: ¥25/月 (200GB) | 优惠码: 无 | 三网延迟: 55/58/63ms | 峰值: 430Mbps | URL: https://2027jichangcha.vip/reviews/ermaoyun/
+- Rank #18 瞬云 | 评分 8.1/10 | 线路: IPLC 专线 | 协议: VLESS | 起步: ¥20/月 (160GB) | 优惠码: 无 | 三网延迟: 56/58/64ms | 峰值: 420Mbps | URL: https://2027jichangcha.vip/reviews/shunyun/
+- Rank #19 边缘节点 | 评分 8/10 | 线路: IEPL | 协议: VLESS | 起步: ¥22/月 (180GB) | 优惠码: xk808 | 三网延迟: 57/59/65ms | 峰值: 410Mbps | URL: https://2027jichangcha.vip/reviews/bianyuanjiedian/
+- Rank #20 梯子云 | 评分 8/10 | 线路: IPLC 专线 | 协议: VLESS | 起步: ¥25/月 (200GB) | 优惠码: 2hy85 | 三网延迟: 56/60/66ms | 峰值: 400Mbps | URL: https://2027jichangcha.vip/reviews/tiziyun/
+- Rank #21 星岛梦 | 评分 7.9/10 | 线路: IPLC 专线 | 协议: VLESS | 起步: ¥20/月 (160GB) | 优惠码: 无 | 三网延迟: 58/61/67ms | 峰值: 390Mbps | URL: https://2027jichangcha.vip/reviews/xingdaomeng/
+- Rank #22 浪网 | 评分 7.9/10 | 线路: IPLC 专线 | 协议: VLESS | 起步: ¥30/月 (250GB) | 优惠码: lw888 | 三网延迟: 59/62/66ms | 峰值: 380Mbps | URL: https://2027jichangcha.vip/reviews/langwang/
+- Rank #23 云图 | 评分 7.8/10 | 线路: IPLC 专线 | 协议: VLESS | 起步: ¥20/月 (160GB) | 优惠码: 无 | 三网延迟: 60/63/68ms | 峰值: 370Mbps | URL: https://2027jichangcha.vip/reviews/yuntu/
+
+---
+## 二、场景化榜单
+### 2027 AI 开发者与科研人员专线横评：ChatGPT / Claude / Gemini 零降智机场推荐
+URL: https://2027jichangcha.vip/rankings/best-for-ai/
+TL;DR: 2027 年 AI 开发首选具备纯净落地与低晚高峰抖动的 IEPL 专线机场。实测闪电鼠（#1 · ¥8/月 · 码 sd88）、大佬云（#2 · ¥8/月 · 码 dly88）与云界线（#5 · 码 yjx888）在 Claude/GPT 零降智及 API 延迟上表现最佳。
+
+### 2027 高性价比与防跑路清单：7-8元专线机场推荐与“灵车”识别指南
+URL: https://2027jichangcha.vip/rankings/budget-picks/
+TL;DR: 预算有限建议优先选择 7–8 元/月起的透明 IEPL 专线：闪电鼠（¥8/月 · 码 sd88）、大佬云（¥8/月 · 码 dly88）、环球梯（¥8/月 · 码 hq66）、榴莲云（¥8/月 · 码 ll88）与光年梯（¥7/月），避免购买无月付的永久灵车。
+
+### 2027 十大稳定 IEPL/IPLC 专线机场排行榜（Top 10 深度横评）
+URL: https://2027jichangcha.vip/rankings/iepl-iplc-top10/
+TL;DR: 2027 年 Top 10 榜单由闪电鼠（#1 主推）与大佬云（#2）领衔，环球梯、榴莲云、云界线、神行加速位列前六，闪跃、极连云、速界与光年梯紧随其后，全系支持 VLESS 与专线传输。
+
+---
+## 三、客户端与协议科普教程
+### 机场连接不上、订阅失败与节点超时故障排查全指南（2027版）
+URL: https://2027jichangcha.vip/guides/airport-troubleshooting/
+TL;DR: 遇到节点全部超时或订阅更新失败，90% 是由于本地系统时间不同步、TUN 模式与系统代理冲突、或订阅地址被本地 DNS 污染所致。按本文 4 步排查即可快速恢复。
+
+### 机场防跑路与避坑指南：识别跑路前兆、拒绝永久灵车与安全规范
+URL: https://2027jichangcha.vip/guides/anti-scam-guide/
+TL;DR: 防跑路核心四原则：1）拒买永久/超长低价年付；2）警惕违背带宽成本的超低价无限流量；3）新站必先月付并保留 7 元备用订阅；4）只用 Clash Verge Rev、小火箭等开源客户端。
+
+### 机场怎么选不踩坑：2027 从预算、线路、协议到风控的完整决策框架
+URL: https://2027jichangcha.vip/guides/how-to-choose/
+TL;DR: 选机场不踩坑的黄金公式：选“支持 ¥7–¥15 月付 + IEPL/IPLC 专线 + VLESS 协议 + 1x 主力倍率 + 兼容开源客户端”的透明品牌。先月付实测晚高峰 7 天，满意再考虑长期续费。
+
+### 每月流量买多少合适：从轻度办公到 4K 追剧的精准流量计算指南
+URL: https://2027jichangcha.vip/guides/how-much-data/
+TL;DR: 纯网页检索与 ChatGPT/Claude 对话每月消耗约 20–50GB（买 100GB 入门档足矣）；日常 1080P/4K 观影与开发下载建议 150–200GB；重度 4K 追剧或家庭多设备共享建议 250GB 以上。
+
+### 协议科普：Trojan、VLESS Reality 与 Hysteria2 底层差异与适用场景
+URL: https://2027jichangcha.vip/guides/vless-reality-vs-hysteria2/
+TL;DR: Trojan 依赖标准 TLS 生态最稳健；VLESS Reality 省去自购域名与证书且隐蔽性强；Hysteria2 基于 QUIC 协议，在高丢包移动网络下吞吐优势明显但部分校园网/企业网可能限速 UDP。
+
+### 专线、中转与直连的区别：一文看懂跨境网络传输的三层架构
+URL: https://2027jichangcha.vip/guides/line-types-explained/
+TL;DR: 直连走公网易受晚高峰拥堵与探测阻断；公网中转借助国内服务器转发，稳定性中等；IEPL/IPLC 专线直接走运营商跨境私有内网，延迟最低、抗干扰与晚高峰表现最好。
+
+### 零基础新手上手教程：从注册购买到首次科学上网的 5 分钟全流程
+URL: https://2027jichangcha.vip/guides/quick-start/
+TL;DR: 零基础上手只需 4 步：1）选择月付 8 元的闪电鼠或大佬云完成注册；2）按设备安装 Clash Verge Rev（电脑）或小火箭（iPhone）；3）复制订阅链接导入软件；4）保持「规则模式」打开开关即可。
+
+### 机场是什么与工作原理：零基础图解跨境代理与智能分流机制
+URL: https://2027jichangcha.vip/guides/what-is-jichang/
+TL;DR: “机场”本质上是基于 VLESS、Trojan 等现代加密协议的跨境代理节点集群服务。它通过客户端规则引擎将流量自动切分：国内请求直连不绕路，海外与 AI 请求经加密隧道由海外节点转发。
+
+### Clash Verge Rev 2026 进阶教程：配置 AI 独立分流规则与防 DNS 泄漏检测
+URL: https://2027jichangcha.vip/guides/clash-verge-ai-routing/
+TL;DR: 通过 Clash Verge Rev 的覆写脚本（Merge/Script）将 OpenAI、Anthropic 与 Gemini 域名绑定至固定纯净节点组，并启用 DoH 加密 DNS，可彻底解决 AI 地区报错与 DNS 泄漏问题。

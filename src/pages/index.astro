@@ -1,0 +1,419 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import TelegramBanner from '../components/TelegramBanner.astro';
+import MethodologySections from '../components/MethodologySections.astro';
+import { SITE } from '../config/site';
+import services from '../data/services.json';
+
+const sortedServices = [...services].sort((a, b) => a.rank - b.rank);
+const heroPick = sortedServices[0]; // 闪电鼠 Rank 1
+const topTen = sortedServices.slice(0, 10).map((item) => {
+  const avgMs = Math.round((item.telecomMs + item.unicomMs + item.mobileMs) / 3);
+  return {
+    ...item,
+    avgMs,
+    isTop3: item.rank <= 3,
+    isFast: avgMs <= 50,
+  };
+});
+
+const rankings = (await getCollection('rankings')).sort(
+  (a, b) => b.data.updatedAt.getTime() - a.data.updatedAt.getTime()
+);
+const guides = (await getCollection('guides')).sort(
+  (a, b) => b.data.updatedAt.getTime() - a.data.updatedAt.getTime()
+);
+
+const homeJsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: SITE.name,
+    alternateName: SITE.englishName,
+    url: SITE.url,
+    description: SITE.description,
+    inLanguage: 'zh-CN',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: '2027 十大稳定 IEPL/IPLC 专线机场排行榜',
+    numberOfItems: topTen.length,
+    itemListElement: topTen.map((s) => ({
+      '@type': 'ListItem',
+      position: s.rank,
+      name: `${s.name} (${s.lineType})`,
+      url: `${SITE.url}/reviews/${s.slug}/`,
+    })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      {
+        '@type': 'Question',
+        name: '客观规格分高，是否代表晚高峰实际下载速度一定最快？',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: '不完全等同。客观规格分衡量的是公开套餐的性价比、协议先进度、设备限制与运营透明度，属于静态基本面指标；实际晚高峰带宽还受用户本地运营商（电信/联通/移动）、所在地区出口拥堵度及节点瞬时负载影响。',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: '为什么部分运营多年的老牌机场在客观规格分中得分反而不高？',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: '部分老牌服务商虽然稳定性口碑较好，但入门套餐门槛偏高（如 40 元/月以上）、单 GB 流量成本较高，或仍限制仅支持传统协议与较少设备数，因此在“普通用户友好度与试错成本”维度扣分较多。',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: '服务商调整套餐价格或线路后，页面数据多久同步更新？',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: '本站采用单一数据源（JSON 配置底座）驱动全站。一旦核实服务商调价、变更流量配额或调整线路类型，更新配置文件并重新构建后，首页榜单、对比表与评测说明模块将在同一次发布中全量同步。',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: '普通用户能否自行套用这套权重公式计算其他机场的得分？',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: '完全可以。板块二已完整公开 6 大维度的满分权重与打分依据，你可以根据目标机场官网公示的协议栈、成立年限、最低月付、单价与设备限制逐项加总，快速筛选出高性价比且试错成本可控的方案。',
+        },
+      },
+    ],
+  },
+];
+---
+
+<BaseLayout title={SITE.name} description={SITE.description} jsonLd={homeJsonLd}>
+  <!-- Hero Section + Featured #1 Brand (闪电鼠) -->
+  <section class="border-b border-border bg-canvas-alt/55">
+    <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
+      <div class="grid gap-8 lg:grid-cols-12 items-center">
+        <div class="lg:col-span-7 space-y-5">
+          <div class="inline-flex items-center gap-2 rounded-full border border-accent/25 bg-accent-soft px-3.5 py-1 text-xs font-medium text-accent-hover">
+            <span class="h-1.5 w-1.5 rounded-full bg-accent"></span>
+            <span>{SITE.name} · 收录 23 家真实 IEPL/IPLC 专线机场实测数据库</span>
+          </div>
+
+          <h1 class="font-editorial text-3xl sm:text-[2.65rem] font-bold leading-[1.18] text-ink">
+            2027 靠谱机场推荐与
+            <span class="text-accent">专线节点实测决策平台</span>
+          </h1>
+
+          <p class="text-sm sm:text-base text-ink-muted leading-relaxed">
+            聚焦<strong class="text-ink font-semibold">中文机场排行、真实价格对比、优惠码直达与 AI/4K 解锁验证</strong>。覆盖 Clash Verge Rev、Shadowrocket、VLESS 协议科普与晚高峰三网实测，助你避开高风险跑路“灵车”。
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <a
+              href="/reviews/"
+              class="inline-flex items-center gap-2 rounded-xl bg-accent px-5 py-3 text-sm font-semibold text-white shadow-xs transition hover:bg-accent-hover"
+            >
+              <span>浏览 23 家机场完整榜单</span>
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 12h14M13 5l7 7-7 7" />
+              </svg>
+            </a>
+            <a
+              href="/nodes-lab/"
+              class="inline-flex items-center gap-2 rounded-xl border border-border-strong bg-surface px-5 py-3 text-sm font-semibold text-ink transition hover:border-accent/50 hover:text-accent-hover"
+            >
+              <span>晚高峰测速对比表</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Rank #1 Primary Pick Card: 闪电鼠 -->
+        <div class="lg:col-span-5">
+          <div class="lab-card p-6 border-accent/35 bg-surface shadow-sm relative overflow-hidden">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="inline-flex items-center gap-1.5 rounded-full bg-accent px-2.5 py-0.5 text-xs font-semibold text-white">
+                #1 站长主推 · {heroPick.rating.toFixed(1)}分
+              </span>
+              <span class="font-metric text-xs text-ink-muted">{heroPick.lineType}</span>
+            </div>
+
+            <h2 class="font-editorial text-2xl font-bold text-ink">
+              <a href={`/reviews/${heroPick.slug}/`} class="hover:text-accent-hover transition-colors">
+                {heroPick.name}
+              </a>
+            </h2>
+            <p class="mt-1.5 text-xs sm:text-sm text-ink-muted leading-relaxed">
+              {heroPick.tagline}
+            </p>
+
+            <div class="mt-4 grid grid-cols-3 gap-2 text-center">
+              <div class="rounded-lg bg-canvas-alt p-2.5 border border-border">
+                <div class="text-[11px] text-ink-muted">起步月付</div>
+                <div class="font-metric text-sm font-bold text-ink">¥{heroPick.minMonthlyCny}/月</div>
+              </div>
+              <div class="rounded-lg bg-canvas-alt p-2.5 border border-border">
+                <div class="text-[11px] text-ink-muted">晚高峰均延迟</div>
+                <div class="font-metric text-sm font-bold text-good">
+                  {Math.round((heroPick.telecomMs + heroPick.unicomMs + heroPick.mobileMs) / 3)}ms
+                </div>
+              </div>
+              <div class="rounded-lg bg-canvas-alt p-2.5 border border-border">
+                <div class="text-[11px] text-ink-muted">峰值带宽</div>
+                <div class="font-metric text-sm font-bold text-ink">{heroPick.peakMbps}M</div>
+              </div>
+            </div>
+
+            {heroPick.promoCode && (
+              <div class="mt-4 flex items-center justify-between gap-2 rounded-lg border border-dashed border-accent/40 bg-accent-soft/60 px-3.5 py-2">
+                <div class="text-xs">
+                  <span class="text-ink-muted">专属优惠码：</span>
+                  <span class="font-metric font-bold text-accent-hover">{heroPick.promoCode}</span>
+                </div>
+                <button
+                  type="button"
+                  data-copy-code={heroPick.promoCode}
+                  class="copy-promo-btn rounded-md border border-accent/30 bg-surface px-2.5 py-1 text-xs font-medium text-accent-hover hover:bg-accent hover:text-white cursor-pointer"
+                >
+                  复制优惠码
+                </button>
+              </div>
+            )}
+
+            <div class="mt-4 grid grid-cols-2 gap-2.5">
+              <a
+                href={`/reviews/${heroPick.slug}/`}
+                class="inline-flex items-center justify-center rounded-xl border border-border-strong bg-surface px-3 py-2.5 text-xs sm:text-sm font-semibold text-ink hover:border-accent/50"
+              >
+                查看深度评测
+              </a>
+              <a
+                href={`/go/${heroPick.slug}`}
+                target="_blank"
+                rel="nofollow sponsored noopener"
+                class="inline-flex items-center justify-center rounded-xl bg-accent px-3 py-2.5 text-xs sm:text-sm font-semibold text-white hover:bg-accent-hover"
+              >
+                直达官网注册 →
+              </a>
+            </div>
+            <p class="mt-2.5 text-[11px] text-center text-ink-subtle">
+              含推广链接，通过链接注册可能为本站带来佣金。
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Scenario Quick Entries -->
+      <div class="mt-10 grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
+        <a href="/rankings/best-for-ai/" class="lab-card lab-card-interactive p-4 block">
+          <div class="font-metric text-[11px] font-semibold text-accent-hover">AI & CODING</div>
+          <div class="font-editorial text-base font-bold text-ink mt-1">ChatGPT / Claude 机场</div>
+          <p class="mt-1 text-xs text-ink-muted">纯净 ISP 落地，低延迟零降智</p>
+        </a>
+        <a href="/rankings/budget-picks/" class="lab-card lab-card-interactive p-4 block">
+          <div class="font-metric text-[11px] font-semibold text-good">BUDGET & VALUE</div>
+          <div class="font-editorial text-base font-bold text-ink mt-1">7-8元高性价比专线</div>
+          <p class="mt-1 text-xs text-ink-muted">闪电鼠/大佬云/榴莲云/环球梯对比</p>
+        </a>
+        <a href="/rankings/iepl-iplc-top10/" class="lab-card lab-card-interactive p-4 block">
+          <div class="font-metric text-[11px] font-semibold text-warn">IEPL / IPLC TOP 10</div>
+          <div class="font-editorial text-base font-bold text-ink mt-1">2027 十大专线排行榜</div>
+          <p class="mt-1 text-xs text-ink-muted">前十名三网延迟与丢包率横评</p>
+        </a>
+        <a href="/guides/clash-verge-ai-routing/" class="lab-card lab-card-interactive p-4 block">
+          <div class="font-metric text-[11px] font-semibold text-ink-muted">CLIENT & GUIDES</div>
+          <div class="font-editorial text-base font-bold text-ink mt-1">Clash Verge Rev 教程</div>
+          <p class="mt-1 text-xs text-ink-muted">订阅导入、AI 分流与故障排查</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Top 10 Leaderboard -->
+  <section class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+    <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
+      <div>
+        <div class="font-metric text-xs uppercase tracking-wider text-ink-muted">
+          2027 TOP 10 RANKING
+        </div>
+        <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-ink mt-1">
+          2027 十大高稳定专线机场排行榜（Top 10）
+        </h2>
+      </div>
+      <a href="/reviews/" class="text-sm font-medium text-accent-hover hover:underline">
+        查看全部 23 家机场数据库 →
+      </a>
+    </div>
+
+    <div class="lab-card overflow-hidden">
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-sm">
+          <thead>
+            <tr class="border-b border-border bg-canvas-alt text-xs text-ink-muted">
+              <th class="py-3.5 px-4 font-semibold">排名</th>
+              <th class="py-3.5 px-4 font-semibold">机场品牌</th>
+              <th class="py-3.5 px-4 font-semibold">线路 / 协议</th>
+              <th class="py-3.5 px-4 font-semibold">三网均延迟</th>
+              <th class="py-3.5 px-4 font-semibold">起步月付</th>
+              <th class="py-3.5 px-4 font-semibold">优惠码</th>
+              <th class="py-3.5 px-4 font-semibold text-right">直达入口</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-border">
+            {topTen.map((item) => (
+                <tr class={`hover:bg-canvas-alt/60 transition-colors ${item.rank === 1 ? 'bg-accent-soft/35' : ''}`}>
+                  <td class="py-3.5 px-4">
+                    <span
+                      class={`inline-flex h-6 w-6 items-center justify-center rounded-md font-metric text-xs font-bold ${
+                        item.isTop3
+                          ? 'bg-accent text-white'
+                          : 'bg-canvas-alt text-ink border border-border'
+                      }`}
+                    >
+                      {item.rank}
+                    </span>
+                  </td>
+                  <td class="py-3.5 px-4">
+                    <div class="flex items-center gap-1.5">
+                      <a
+                        href={`/reviews/${item.slug}/`}
+                        class="font-semibold text-ink hover:text-accent-hover transition-colors"
+                      >
+                        {item.name}
+                      </a>
+                      {item.rank === 1 && (
+                        <span class="rounded bg-accent-soft px-1.5 py-0.5 text-[10px] font-semibold text-accent-hover border border-accent/25">
+                          主推
+                        </span>
+                      )}
+                    </div>
+                    <div class="text-xs text-ink-muted mt-0.5 line-clamp-1">{item.tagline}</div>
+                  </td>
+                  <td class="py-3.5 px-4 text-xs">
+                    <span class="font-medium text-ink">{item.lineType}</span>
+                    <div class="font-metric text-[11px] text-ink-muted">{item.protocols.join(' / ')}</div>
+                  </td>
+                  <td class="py-3.5 px-4 font-metric text-xs sm:text-sm">
+                    <span class={item.isFast ? 'text-good font-semibold' : 'text-warn font-semibold'}>
+                      {item.avgMs} ms
+                    </span>
+                  </td>
+                  <td class="py-3.5 px-4 font-metric text-xs sm:text-sm font-semibold text-ink">
+                    ¥{item.minMonthlyCny}/月
+                  </td>
+                  <td class="py-3.5 px-4">
+                    {item.promoCode ? (
+                      <button
+                        type="button"
+                        data-copy-code={item.promoCode}
+                        class="copy-promo-btn rounded-md border border-dashed border-accent/40 bg-accent-soft/50 px-2 py-0.5 font-metric text-xs font-semibold text-accent-hover hover:bg-accent hover:text-white cursor-pointer"
+                        title="点击复制优惠码"
+                      >
+                        {item.promoCode}
+                      </button>
+                    ) : (
+                      <span class="text-xs text-ink-subtle">—</span>
+                    )}
+                  </td>
+                  <td class="py-3.5 px-4 text-right">
+                    <div class="inline-flex items-center gap-1.5">
+                      <a
+                        href={`/reviews/${item.slug}/`}
+                        class="rounded-lg border border-border px-2.5 py-1 text-xs font-medium text-ink-muted hover:text-ink"
+                      >
+                        评测
+                      </a>
+                      <a
+                        href={`/go/${item.slug}`}
+                        target="_blank"
+                        rel="nofollow sponsored noopener noreferrer"
+                        class="rounded-lg bg-accent px-2.5 py-1 text-xs font-medium text-white hover:bg-accent-hover"
+                      >
+                        官网
+                      </a>
+                    </div>
+                  </td>
+                </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Topic Clusters: Rankings & Guides -->
+  <section class="mx-auto max-w-6xl px-4 pb-16 sm:px-6">
+    <div class="grid gap-10 lg:grid-cols-12">
+      <div class="lg:col-span-7 space-y-5">
+        <div class="flex items-center justify-between">
+          <h2 class="font-editorial text-2xl font-bold text-ink">场景专题榜单与避坑指南</h2>
+          <a href="/rankings/" class="text-xs font-medium text-accent-hover hover:underline">
+            全部榜单 →
+          </a>
+        </div>
+        <div class="space-y-4">
+          {rankings.map((rank) => (
+            <a href={`/rankings/${rank.id}/`} class="lab-card lab-card-interactive block p-5">
+              <div class="flex items-center justify-between gap-2 text-xs text-ink-muted mb-1.5">
+                <span class="font-metric uppercase text-accent-hover">{rank.data.scenario} 专题</span>
+                <span class="font-metric">{rank.data.updatedAt.toISOString().slice(0, 10)}</span>
+              </div>
+              <h3 class="font-editorial text-lg font-bold text-ink">{rank.data.title}</h3>
+              <p class="mt-1.5 text-sm text-ink-muted line-clamp-2">{rank.data.tldr}</p>
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 space-y-5">
+        <div class="flex items-center justify-between">
+          <h2 class="font-editorial text-2xl font-bold text-ink">客户端教程与故障排查</h2>
+          <a href="/guides/" class="text-xs font-medium text-accent-hover hover:underline">
+            全部教程 →
+          </a>
+        </div>
+        <div class="space-y-4">
+          {guides.map((guide) => (
+            <a href={`/guides/${guide.id}/`} class="lab-card lab-card-interactive block p-5">
+              <div class="flex items-center gap-2 text-xs text-ink-muted mb-1.5">
+                <span class="rounded bg-canvas-alt px-2 py-0.5 font-medium border border-border">
+                  {guide.data.difficulty}
+                </span>
+                <span class="font-metric">{guide.data.estimatedMinutes} min read</span>
+              </div>
+              <h3 class="font-editorial text-base font-bold text-ink">{guide.data.title}</h3>
+              <p class="mt-1 text-xs sm:text-sm text-ink-muted line-clamp-2">
+                {guide.data.description}
+              </p>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-14">
+      <TelegramBanner />
+    </div>
+  </section>
+
+  <!-- 13-Section Methodology, Scoring Formula & FAQ Module -->
+  <MethodologySections />
+
+  <script>
+    document.querySelectorAll<HTMLButtonElement>('.copy-promo-btn').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const code = btn.dataset.copyCode;
+        if (!code) return;
+        try {
+          await navigator.clipboard.writeText(code);
+          const original = btn.textContent;
+          btn.textContent = '已复制 ✓';
+          setTimeout(() => {
+            btn.textContent = original || code;
+          }, 1600);
+        } catch {
+          btn.textContent = code;
+        }
+      });
+    });
+  </script>
+</BaseLayout>

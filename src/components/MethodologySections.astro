@@ -1,0 +1,355 @@
+---
+const tocItems = [
+  { id: 'sec-1', num: '01', title: '【客观规格分】是什么，不是什么' },
+  { id: 'sec-2', num: '02', title: '量化评分细则与权重公式' },
+  { id: 'sec-3', num: '03', title: '实战测算演示（高低分案例拆解）' },
+  { id: 'sec-4', num: '04', title: '评分模型的局限性说明' },
+  { id: 'sec-5', num: '05', title: '安全与跑路风险评级标准' },
+  { id: 'sec-6', num: '06', title: '数据采集标准与核验机制' },
+  { id: 'sec-7', num: '07', title: '全站数据同步与更新机制' },
+  { id: 'sec-8', num: '08', title: '为什么选定这六大评估维度' },
+  { id: 'sec-9', num: '09', title: '为什么不将测速结果纳入公式' },
+  { id: 'sec-10', num: '10', title: '全站排行榜综合加权算法' },
+  { id: 'sec-11', num: '11', title: '【客观规格分】与【风险评级】对比指南' },
+  { id: 'sec-12', num: '12', title: '四步选购决策指南' },
+  { id: 'sec-13', num: '13', title: '常见问题解答（FAQ）' },
+];
+
+const faqs = [
+  {
+    q: '1. 客观规格分高，是否代表晚高峰实际下载速度一定最快？',
+    a: '不完全等同。客观规格分衡量的是公开套餐的性价比、协议先进度、设备限制与运营透明度，属于静态基本面指标；实际晚高峰带宽还受用户本地运营商（电信/联通/移动）、所在地区出口拥堵度及节点瞬时负载影响。',
+  },
+  {
+    q: '2. 为什么部分运营多年的老牌机场在客观规格分中得分反而不高？',
+    a: '部分老牌服务商虽然稳定性口碑较好，但入门套餐门槛偏高（如 40 元/月以上）、单 GB 流量成本较高，或仍限制仅支持传统协议与较少设备数，因此在“普通用户友好度与试错成本”维度扣分较多。',
+  },
+  {
+    q: '3. 服务商调整套餐价格或线路后，页面数据多久同步更新？',
+    a: '本站采用单一数据源（JSON 配置底座）驱动全站。一旦核实服务商调价、变更流量配额或调整线路类型，更新配置文件并重新构建后，首页榜单、对比表与评测说明模块将在同一次发布中全量同步。',
+  },
+  {
+    q: '4. 普通用户能否自行套用这套权重公式计算其他机场的得分？',
+    a: '完全可以。板块二已完整公开 6 大维度的满分权重与打分依据，你可以根据目标机场官网公示的协议栈、成立年限、最低月付、单价与设备限制逐项加总，快速筛选出高性价比且试错成本可控的方案。',
+  },
+];
+---
+
+<section class="mx-auto max-w-6xl px-4 pb-16 sm:px-6 space-y-6">
+  <!-- 页内快速导航目录 (Anchor TOC) -->
+  <nav class="lab-card p-6 sm:p-8" aria-label="评测方法论快速导航">
+    <div class="flex items-center gap-2.5 mb-2">
+      <span class="rounded-md bg-accent-soft px-2.5 py-0.5 font-metric text-xs font-bold text-accent">TOC</span>
+      <h2 class="text-xl sm:text-2xl font-bold text-ink">评测方法论与客观规格分说明目录</h2>
+    </div>
+    <p class="text-sm text-ink-muted mb-5">点击下方任意章节可平滑跳转至对应评估细则与决策说明：</p>
+    <div class="grid gap-2.5 sm:grid-cols-2">
+      {tocItems.map((item) => (
+        <a
+          href={`#${item.id}`}
+          class="flex items-center justify-between rounded-xl border border-border bg-canvas px-4 py-2.5 text-sm font-medium text-ink transition hover:border-accent hover:bg-accent-soft hover:text-accent"
+        >
+          <span>
+            <span class="font-metric text-xs text-ink-subtle mr-2">{item.num}</span>
+            {item.title}
+          </span>
+          <span class="text-xs text-ink-subtle">↓</span>
+        </a>
+      ))}
+    </div>
+  </nav>
+
+  <!-- 板块一：【客观规格分】是什么，不是什么 -->
+  <section id="sec-1" class="lab-card p-6 sm:p-8 scroll-mt-20">
+    <div class="flex items-center gap-2.5 mb-3">
+      <span class="rounded-md bg-accent-soft px-2.5 py-0.5 font-metric text-xs font-bold text-accent">01</span>
+      <h2 class="text-xl font-bold text-ink">【客观规格分】是什么，不是什么</h2>
+    </div>
+    <p class="text-sm sm:text-base text-ink-muted mb-4">
+      <strong class="text-ink">【客观规格分】</strong>是一套完全基于服务商公开套餐规则、技术架构与运营条件的 <strong class="text-ink">100 分制静态量化指标</strong>，用于衡量一款产品“对普通用户的性价比与使用友好度”。
+    </p>
+    <div class="grid gap-4 sm:grid-cols-2">
+      <div class="rounded-xl border border-good/25 bg-good-soft p-4">
+        <div class="font-semibold text-good text-sm mb-2">它是什么（What It Is）</div>
+        <ul class="list-disc pl-5 text-sm text-ink-muted space-y-1">
+          <li>基于明确权重的套餐基本面体检表</li>
+          <li>横向对比不同品牌入门门槛与单 GB 成本的标尺</li>
+          <li>可由任何读者按公开公式自行复核的透明分值</li>
+        </ul>
+      </div>
+      <div class="rounded-xl border border-warn/25 bg-warn-soft p-4">
+        <div class="font-semibold text-warn text-sm mb-2">它不是什么（What It Is Not）</div>
+        <ul class="list-disc pl-5 text-sm text-ink-muted space-y-1">
+          <li>不是主观体验打分或商业合作排名</li>
+          <li>不代表特定地区、特定宽带下的瞬时测速结果</li>
+          <li>不能替代对服务商跑路风险与运营历史的独立审查</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 板块二：量化评分细则与权重公式 -->
+  <section id="sec-2" class="lab-card p-6 sm:p-8 scroll-mt-20">
+    <div class="flex items-center gap-2.5 mb-3">
+      <span class="rounded-md bg-accent-soft px-2.5 py-0.5 font-metric text-xs font-bold text-accent">02</span>
+      <h2 class="text-xl font-bold text-ink">量化评分细则与权重公式</h2>
+    </div>
+    <p class="text-sm text-ink-muted mb-4">总分固定为 <strong class="text-ink">100 分</strong>，由以下 6 项公开可核查的核心维度加总得出：</p>
+    <div class="overflow-x-auto rounded-xl border border-border">
+      <table class="w-full min-w-[620px] text-left border-collapse text-sm">
+        <thead>
+          <tr class="bg-canvas-alt border-b border-border text-xs text-ink-muted">
+            <th class="py-3 px-4 font-semibold">评估维度</th>
+            <th class="py-3 px-4 font-semibold">满分权重</th>
+            <th class="py-3 px-4 font-semibold">核心考察要素与评分标准</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-border text-ink-muted">
+          <tr><td class="py-3 px-4 font-semibold text-ink">1. 传输协议与线路质量</td><td class="py-3 px-4 font-metric font-bold text-ink">30 分</td><td class="py-3 px-4">是否采用 IEPL/IPLC 专线或优质 BGP 中转；是否支持 VLESS、Trojan、Hysteria2 等现代抗干扰协议。</td></tr>
+          <tr><td class="py-3 px-4 font-semibold text-ink">2. 稳定运营周期</td><td class="py-3 px-4 font-metric font-bold text-ink">20 分</td><td class="py-3 px-4">域名与品牌公开运营年限（满 3 年以上得满分，1-2 年酌情折算，新站保守给分）。</td></tr>
+          <tr><td class="py-3 px-4 font-semibold text-ink">3. 最低入门试错成本</td><td class="py-3 px-4 font-metric font-bold text-ink">15 分</td><td class="py-3 px-4">月付最低起步价格（≤10 元/月获高分，30 元以上或强制季付/年付则显著扣分）。</td></tr>
+          <tr><td class="py-3 px-4 font-semibold text-ink">4. 单 GB 流量性价比</td><td class="py-3 px-4 font-metric font-bold text-ink">15 分</td><td class="py-3 px-4">主流月付套餐的折算单价（元/GB）及是否存在隐性高倍率节点扣费。</td></tr>
+          <tr><td class="py-3 px-4 font-semibold text-ink">5. 多端兼容与设备限制</td><td class="py-3 px-4 font-metric font-bold text-ink">10 分</td><td class="py-3 px-4">是否支持 Clash Verge Rev、Shadowrocket、sing-box 等主流客户端订阅；同时在线设备数是否 ≥3 台。</td></tr>
+          <tr><td class="py-3 px-4 font-semibold text-ink">6. 套餐灵活度与售后保障</td><td class="py-3 px-4 font-metric font-bold text-ink">10 分</td><td class="py-3 px-4">是否提供按量不限时套餐、透明维护公告频道及清晰的试用/工单响应机制。</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 板块三：实战测算演示（高低分案例拆解） -->
+  <section id="sec-3" class="lab-card p-6 sm:p-8 scroll-mt-20">
+    <div class="flex items-center gap-2.5 mb-3">
+      <span class="rounded-md bg-accent-soft px-2.5 py-0.5 font-metric text-xs font-bold text-accent">03</span>
+      <h2 class="text-xl font-bold text-ink">实战测算演示（高低分案例拆解）</h2>
+    </div>
+    <p class="text-sm text-ink-muted mb-4">以下采用两家匿名化演示样本，直观展示【客观规格分】如何区分“稳健高性价比老牌”与“高配置但高风险新站”：</p>
+    <div class="overflow-x-auto rounded-xl border border-border">
+      <table class="w-full min-w-[620px] text-left border-collapse text-sm">
+        <thead>
+          <tr class="bg-canvas-alt border-b border-border text-xs text-ink-muted">
+            <th class="py-3 px-4 font-semibold">评分维度（满分）</th>
+            <th class="py-3 px-4 font-semibold">样本 A：高分低风险老牌代表</th>
+            <th class="py-3 px-4 font-semibold">样本 B：高配置高风险新站代表</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-border text-ink-muted">
+          <tr><td class="py-3 px-4">传输协议与线路质量（30）</td><td class="py-3 px-4"><span class="font-metric font-bold text-ink">28 分</span>（IEPL 专线 + VLESS/Trojan）</td><td class="py-3 px-4"><span class="font-metric font-bold text-ink">27 分</span>（标称专线 + VLESS）</td></tr>
+          <tr><td class="py-3 px-4">稳定运营周期（20）</td><td class="py-3 px-4"><span class="font-metric font-bold text-ink">19 分</span>（公开稳定运营 4 年）</td><td class="py-3 px-4"><span class="font-metric font-bold text-ink">5 分</span>（成立不足 6 个月）</td></tr>
+          <tr><td class="py-3 px-4">最低入门试错成本（15）</td><td class="py-3 px-4"><span class="font-metric font-bold text-ink">14 分</span>（支持 ¥10/月试用）</td><td class="py-3 px-4"><span class="font-metric font-bold text-ink">6 分</span>（仅支持 ¥98 季付起步）</td></tr>
+          <tr><td class="py-3 px-4">单 GB 流量性价比（15）</td><td class="py-3 px-4"><span class="font-metric font-bold text-ink">13 分</span>（¥0.10/GB 无高倍率陷阱）</td><td class="py-3 px-4"><span class="font-metric font-bold text-ink">14 分</span>（¥0.06/GB 低价大流量）</td></tr>
+          <tr><td class="py-3 px-4">多端兼容与设备限制（10）</td><td class="py-3 px-4"><span class="font-metric font-bold text-ink">9 分</span>（全客户端兼容，限 5 台）</td><td class="py-3 px-4"><span class="font-metric font-bold text-ink">7 分</span>（限 2 台设备在线）</td></tr>
+          <tr><td class="py-3 px-4">套餐灵活度与售后（10）</td><td class="py-3 px-4"><span class="font-metric font-bold text-ink">9 分</span>（有不限时包与工单系统）</td><td class="py-3 px-4"><span class="font-metric font-bold text-ink">4 分</span>（无公告频道、条款模糊）</td></tr>
+          <tr class="bg-canvas-alt font-semibold">
+            <td class="py-3 px-4 text-ink">合计总分（100）</td>
+            <td class="py-3 px-4 text-good">92 分（综合友好度极高）</td>
+            <td class="py-3 px-4 text-warn">63 分（试错成本高、周期短）</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 板块四：评分模型的局限性说明 -->
+  <section id="sec-4" class="lab-card p-6 sm:p-8 scroll-mt-20">
+    <div class="flex items-center gap-2.5 mb-3">
+      <span class="rounded-md bg-accent-soft px-2.5 py-0.5 font-metric text-xs font-bold text-accent">04</span>
+      <h2 class="text-xl font-bold text-ink">评分模型的局限性说明</h2>
+    </div>
+    <ul class="list-disc pl-5 text-sm text-ink-muted space-y-2">
+      <li><strong class="text-ink">侧重静态规格与价格：</strong>模型能精准反映“贵不贵、门槛高不高”，但无法直接测量晚高峰 21:00 某条具体线路的瞬时带宽冗余。</li>
+      <li><strong class="text-ink">依赖公开信息透明度：</strong>部分商家虽未在官网写明上游线路供应商，但实际使用体验良好，这类产品在“信息透明度”上可能略微吃亏。</li>
+      <li><strong class="text-ink">地区与运营商差异：</strong>中国电信、联通、移动在不同省份的国际出口路由差异巨大，高分品牌不保证在所有校园网或特殊内网下表现一致。</li>
+      <li><strong class="text-ink">无法预测突发不可抗力：</strong>规格分反映历史与当下规则，无法预判服务商未来的经营变动，因此必须结合板块五的风险评级交叉使用。</li>
+    </ul>
+  </section>
+
+  <!-- 板块五：安全与跑路风险评级标准 -->
+  <section id="sec-5" class="lab-card p-6 sm:p-8 scroll-mt-20">
+    <div class="flex items-center gap-2.5 mb-3">
+      <span class="rounded-md bg-accent-soft px-2.5 py-0.5 font-metric text-xs font-bold text-accent">05</span>
+      <h2 class="text-xl font-bold text-ink">安全与跑路风险评级标准</h2>
+    </div>
+    <p class="text-sm text-ink-muted mb-4">
+      采用<strong class="text-ink">风险加分制</strong>（基准 0 分，触发异常项累加）：
+      <span class="font-semibold text-good">0–1 分低风险</span> ·
+      <span class="font-semibold text-warn">2–3 分中风险</span> ·
+      <span class="font-semibold text-bad">4 分及以上高风险</span>。
+    </p>
+    <div class="overflow-x-auto rounded-xl border border-border">
+      <table class="w-full min-w-[600px] text-left border-collapse text-sm">
+        <thead>
+          <tr class="bg-canvas-alt border-b border-border text-xs text-ink-muted">
+            <th class="py-3 px-4 font-semibold">风险考察项</th>
+            <th class="py-3 px-4 font-semibold">风险加分</th>
+            <th class="py-3 px-4 font-semibold">判定说明与潜在隐患</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-border text-ink-muted">
+          <tr><td class="py-3 px-4 font-semibold text-ink">运营周期不满两年</td><td class="py-3 px-4 font-metric font-bold text-ink">+2 分</td><td class="py-3 px-4">新站尚未经历完整年度周期与波动考验，跑路概率相对更高。</td></tr>
+          <tr><td class="py-3 px-4 font-semibold text-ink">线路类型未公开透明</td><td class="py-3 px-4 font-metric font-bold text-ink">+1 分</td><td class="py-3 px-4">未明确标示直连、公网中转还是 IEPL/IPLC，用户难以判断实际成本底线。</td></tr>
+          <tr><td class="py-3 px-4 font-semibold text-ink">信息来源单一 / 仅年付</td><td class="py-3 px-4 font-metric font-bold text-ink">+2 分</td><td class="py-3 px-4">不开放月付、强制推销“永久套餐”或缺乏公开工单/通知渠道。</td></tr>
+          <tr><td class="py-3 px-4 font-semibold text-ink">长期未更新节点与公告</td><td class="py-3 px-4 font-metric font-bold text-ink">+2 分</td><td class="py-3 px-4">面板维护日志超过 90 天无更新，或官网域名频繁失联且无备用通知。</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 板块六 & 七：数据采集与全站同步机制 -->
+  <div class="grid gap-6 md:grid-cols-2">
+    <section id="sec-6" class="lab-card p-6 sm:p-7 scroll-mt-20">
+      <div class="flex items-center gap-2.5 mb-3">
+        <span class="rounded-md bg-accent-soft px-2.5 py-0.5 font-metric text-xs font-bold text-accent">06</span>
+        <h2 class="text-lg font-bold text-ink">数据采集标准与核验机制</h2>
+      </div>
+      <p class="text-sm text-ink-muted mb-2">
+        本站收录的所有价格、流量配额、协议支持与设备限制参数，均交叉核对自各服务商官方注册页面、后台订阅面板说明及实验室记录。
+      </p>
+      <p class="text-xs text-ink-subtle">
+        时效性声明：服务商可能随时调价或调整优惠码规则，若发现出入请以官网最新结算页为准。
+      </p>
+    </section>
+
+    <section id="sec-7" class="lab-card p-6 sm:p-7 scroll-mt-20">
+      <div class="flex items-center gap-2.5 mb-3">
+        <span class="rounded-md bg-accent-soft px-2.5 py-0.5 font-metric text-xs font-bold text-accent">07</span>
+        <h2 class="text-lg font-bold text-ink">全站数据同步与更新机制</h2>
+      </div>
+      <p class="text-sm text-ink-muted mb-2">
+        本站采用单一数据源（`src/data/services.json`）驱动全站。每次配置变更并重新构建后，首页榜单、对比工具与 23 家独立品牌页将全量同步刷新，杜绝数据割裂。
+      </p>
+      <p class="text-xs font-metric text-accent font-semibold">最近一次全站校准：2026-12-06</p>
+    </section>
+  </div>
+
+  <!-- 板块八 & 九 -->
+  <div class="grid gap-6 md:grid-cols-2">
+    <section id="sec-8" class="lab-card p-6 sm:p-7 scroll-mt-20">
+      <div class="flex items-center gap-2.5 mb-3">
+        <span class="rounded-md bg-accent-soft px-2.5 py-0.5 font-metric text-xs font-bold text-accent">08</span>
+        <h2 class="text-lg font-bold text-ink">为什么选定这六大评估维度</h2>
+      </div>
+      <ul class="list-disc pl-5 text-sm text-ink-muted space-y-1.5">
+        <li><strong class="text-ink">协议与线路：</strong>决定晚高峰是否拥堵与丢包率表现。</li>
+        <li><strong class="text-ink">运营周期：</strong>运营 2 年以上的品牌通常具备更稳健的上游采购能力。</li>
+        <li><strong class="text-ink">入门试错成本：</strong>低价月付大幅降低本地宽带不适配的试错损失。</li>
+        <li><strong class="text-ink">单 GB 性价比：</strong>剔除虚标水分，控制长期流量支出。</li>
+        <li><strong class="text-ink">多端与灵活度：</strong>保障 Clash/Shadowrocket 多设备同时在线与售后可触达。</li>
+      </ul>
+    </section>
+
+    <section id="sec-9" class="lab-card p-6 sm:p-7 scroll-mt-20">
+      <div class="flex items-center gap-2.5 mb-3">
+        <span class="rounded-md bg-accent-soft px-2.5 py-0.5 font-metric text-xs font-bold text-accent">09</span>
+        <h2 class="text-lg font-bold text-ink">为什么不将测速结果纳入公式</h2>
+      </div>
+      <p class="text-sm text-ink-muted leading-relaxed">
+        同一节点在上海电信、北京联通、广州移动以及凌晨 2 点与晚高峰 21 点下的测速结果可能相差 5 倍以上。将高度受限于测试者本地宽带环境的单次测速写入静态总分，会误导不同地区的读者。因此，本站仅作参考展示，而不将其混入【客观规格分】公式。
+      </p>
+    </section>
+  </div>
+
+  <!-- 板块十：全站排行榜综合加权算法 -->
+  <section id="sec-10" class="lab-card p-6 sm:p-8 scroll-mt-20">
+    <div class="flex items-center gap-2.5 mb-3">
+      <span class="rounded-md bg-accent-soft px-2.5 py-0.5 font-metric text-xs font-bold text-accent">10</span>
+      <h2 class="text-xl font-bold text-ink">全站排行榜综合加权算法</h2>
+    </div>
+    <p class="text-sm text-ink-muted mb-4">在「10 分制综合推荐榜」中，按以下 4 项加权比例计算最终排名：</p>
+    <div class="overflow-x-auto rounded-xl border border-border">
+      <table class="w-full min-w-[580px] text-left border-collapse text-sm">
+        <thead>
+          <tr class="bg-canvas-alt border-b border-border text-xs text-ink-muted">
+            <th class="py-3 px-4 font-semibold">综合榜评估维度</th>
+            <th class="py-3 px-4 font-semibold">权重占比</th>
+            <th class="py-3 px-4 font-semibold">核心考量说明</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-border text-ink-muted">
+          <tr><td class="py-3 px-4 font-semibold text-ink">1. 网络稳定性</td><td class="py-3 px-4 font-metric font-bold text-ink">40%</td><td class="py-3 px-4">晚高峰三网连通率、专线冗余度与低丢包持续表现。</td></tr>
+          <tr><td class="py-3 px-4 font-semibold text-ink">2. 综合性价比</td><td class="py-3 px-4 font-metric font-bold text-ink">25%</td><td class="py-3 px-4">结合【客观规格分】得出的入门门槛与单位流量成本优势。</td></tr>
+          <tr><td class="py-3 px-4 font-semibold text-ink">3. 流媒体与 AI 解锁能力</td><td class="py-3 px-4 font-metric font-bold text-ink">20%</td><td class="py-3 px-4">ChatGPT / Claude / Gemini 零降智访问及 Netflix / YouTube 4K 支持度。</td></tr>
+          <tr><td class="py-3 px-4 font-semibold text-ink">4. 运营与售后保障</td><td class="py-3 px-4 font-metric font-bold text-ink">15%</td><td class="py-3 px-4">历史口碑、公告透明度、域名防失联机制与工单响应速度。</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 板块十一：【客观规格分】与【风险评级】对比指南 -->
+  <section id="sec-11" class="lab-card p-6 sm:p-8 scroll-mt-20">
+    <div class="flex items-center gap-2.5 mb-3">
+      <span class="rounded-md bg-accent-soft px-2.5 py-0.5 font-metric text-xs font-bold text-accent">11</span>
+      <h2 class="text-xl font-bold text-ink">【客观规格分】与【风险评级】对比指南</h2>
+    </div>
+    <div class="overflow-x-auto rounded-xl border border-border">
+      <table class="w-full min-w-[600px] text-left border-collapse text-sm">
+        <thead>
+          <tr class="bg-canvas-alt border-b border-border text-xs text-ink-muted">
+            <th class="py-3 px-4 font-semibold">对比维度</th>
+            <th class="py-3 px-4 font-semibold">客观规格分（0–100 分）</th>
+            <th class="py-3 px-4 font-semibold">安全与跑路风险评级（低 / 中 / 高）</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-border text-ink-muted">
+          <tr><td class="py-3 px-4 font-semibold text-ink">解决什么问题</td><td class="py-3 px-4">衡量套餐划不划算、协议新不新、用起来方不方便</td><td class="py-3 px-4">衡量商家跑路概率高不高、信息是否透明</td></tr>
+          <tr><td class="py-3 px-4 font-semibold text-ink">核心考察依据</td><td class="py-3 px-4">价格、流量、协议、设备数、线路标称</td><td class="py-3 px-4">运营年限、月付开放度、公告更新频率</td></tr>
+          <tr><td class="py-3 px-4 font-semibold text-ink">页面呈现形式</td><td class="py-3 px-4">百分制数值（如 92 / 100）</td><td class="py-3 px-4">风险加分与三色预警徽章（低 / 中 / 高风险）</td></tr>
+          <tr><td class="py-3 px-4 font-semibold text-ink">消费决策用途</td><td class="py-3 px-4">同价位下优中选优</td><td class="py-3 px-4">决定“能不能年付”还是“仅限月付试水”</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="mt-3 text-sm text-ink-muted">
+      <strong class="text-ink">组合选购建议：</strong>若某品牌出现「高规格分 + 中/高风险评级」，说明套餐参数有吸引力但运营周期尚短，<strong class="text-accent">强烈建议仅选择月付</strong>，切勿直接年付。
+    </p>
+  </section>
+
+  <!-- 板块十二：四步选购决策指南 -->
+  <section id="sec-12" class="lab-card p-6 sm:p-8 scroll-mt-20">
+    <div class="flex items-center gap-2.5 mb-4">
+      <span class="rounded-md bg-accent-soft px-2.5 py-0.5 font-metric text-xs font-bold text-accent">12</span>
+      <h2 class="text-xl font-bold text-ink">四步选购决策指南</h2>
+    </div>
+    <div class="grid gap-4 sm:grid-cols-2">
+      <div class="rounded-xl border border-border bg-canvas p-5">
+        <div class="font-metric text-xs font-bold text-accent mb-1">STEP 01</div>
+        <h3 class="font-bold text-ink text-base mb-1.5">明确需求与预算筛选</h3>
+        <p class="text-sm text-ink-muted">确定每月流量需求及是否需要 Claude/ChatGPT 纯净解锁，圈定 2–3 家候选。</p>
+      </div>
+      <div class="rounded-xl border border-border bg-canvas p-5">
+        <div class="font-metric text-xs font-bold text-accent mb-1">STEP 02</div>
+        <h3 class="font-bold text-ink text-base mb-1.5">同价位横向对比规格分</h3>
+        <p class="text-sm text-ink-muted">在相同预算下对比协议栈（优先 VLESS/Trojan）、专线类型与设备数限制。</p>
+      </div>
+      <div class="rounded-xl border border-border bg-canvas p-5">
+        <div class="font-metric text-xs font-bold text-accent mb-1">STEP 03</div>
+        <h3 class="font-bold text-ink text-base mb-1.5">核查风险评级定周期</h3>
+        <p class="text-sm text-ink-muted">低风险老牌可考虑季付或年付锁定折扣；中/高风险新站一律限制为月付体验。</p>
+      </div>
+      <div class="rounded-xl border border-border bg-canvas p-5">
+        <div class="font-metric text-xs font-bold text-accent mb-1">STEP 04</div>
+        <h3 class="font-bold text-ink text-base mb-1.5">坚持月付晚高峰实测</h3>
+        <p class="text-sm text-ink-muted">导入 Clash Verge Rev 或 Shadowrocket 后，在本地晚高峰 20:00–23:00 实测确认稳定再续费。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 板块十三：常见问题解答（FAQ） -->
+  <section id="sec-13" class="lab-card p-6 sm:p-8 scroll-mt-20">
+    <div class="flex items-center gap-2.5 mb-4">
+      <span class="rounded-md bg-accent-soft px-2.5 py-0.5 font-metric text-xs font-bold text-accent">13</span>
+      <h2 class="text-xl font-bold text-ink">常见问题解答（FAQ）</h2>
+    </div>
+    <div class="space-y-3">
+      {faqs.map((item, idx) => (
+        <details class="rounded-xl border border-border bg-canvas p-4 group" open={idx === 0}>
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-ink text-sm sm:text-base">
+            <span>{item.q}</span>
+            <span class="font-metric text-accent text-lg leading-none transition-transform group-open:rotate-45">+</span>
+          </summary>
+          <p class="mt-3 pt-3 border-t border-border text-sm text-ink-muted leading-relaxed">
+            {item.a}
+          </p>
+        </details>
+      ))}
+    </div>
+  </section>
+</section>

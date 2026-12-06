@@ -1,0 +1,85 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import TelegramBanner from '../../components/TelegramBanner.astro';
+---
+
+<BaseLayout
+  title="全站全文搜索 (Pagefind)"
+  description="在 2027机场查 全站检索 23 家专线机场档案、优惠码、Clash Verge Rev 教程与故障排查指南。"
+>
+  <section class="mx-auto max-w-4xl px-4 py-12 sm:px-6 space-y-8">
+    <div>
+      <div class="font-metric text-xs uppercase tracking-wider text-accent-hover mb-2">
+        PAGEFIND FULL-TEXT SEARCH
+      </div>
+      <h1 class="font-editorial text-3xl sm:text-4xl font-bold text-ink">
+        全站全文检索
+      </h1>
+      <p class="mt-2.5 text-sm sm:text-base text-ink-muted">
+        支持检索全部 23 家机场品牌、优惠码、线路协议（IEPL / IPLC / VLESS）、客户端教程与报错排查。
+      </p>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-2 text-xs">
+      <span class="text-ink-muted">热门检索词：</span>
+      {['闪电鼠', '大佬云', '8元', 'IEPL', 'IPLC', 'VLESS', 'Clash Verge', 'Claude'].map((kw) => (
+        <button
+          type="button"
+          data-quick-query={kw}
+          class="quick-search-pill rounded-full border border-border bg-surface px-3 py-1 text-ink hover:border-accent/40 hover:text-accent-hover cursor-pointer"
+        >
+          {kw}
+        </button>
+      ))}
+    </div>
+
+    <div class="lab-card p-5 sm:p-6">
+      <div id="pagefind-search"></div>
+    </div>
+
+    <TelegramBanner />
+  </section>
+
+  <link rel="stylesheet" href="/pagefind/pagefind-ui.css" />
+  <script is:inline src="/pagefind/pagefind-ui.js"></script>
+  <script is:inline>
+    window.addEventListener('DOMContentLoaded', () => {
+      if (typeof PagefindUI === 'undefined') return;
+      new PagefindUI({
+        element: '#pagefind-search',
+        showSubResults: true,
+        showImages: false,
+        translations: {
+          placeholder: '输入机场名称、优惠码、协议或教程关键词...',
+          zero_results: '未找到与“[SEARCH_TERM]”相关的内容，请尝试更换关键词。',
+        },
+      });
+
+      document.querySelectorAll('.quick-search-pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const q = btn.getAttribute('data-quick-query') || '';
+          const input = document.querySelector('#pagefind-search input');
+          if (input) {
+            input.value = q;
+            input.dispatchEvent(new Event('input', { bubbles: true }));
+            input.focus();
+          }
+        });
+      });
+    });
+  </script>
+
+  <style is:global>
+    :root {
+      --pagefind-ui-scale: 0.95;
+      --pagefind-ui-primary: #D96B27;
+      --pagefind-ui-text: #2C2825;
+      --pagefind-ui-background: #FFFFFF;
+      --pagefind-ui-border: #E8E2D9;
+      --pagefind-ui-tag: #F7F4EF;
+      --pagefind-ui-border-width: 1px;
+      --pagefind-ui-border-radius: 12px;
+      --pagefind-ui-font: "Inter", "PingFang SC", sans-serif;
+    }
+  </style>
+</BaseLayout>

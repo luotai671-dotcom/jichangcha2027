@@ -1,0 +1,40 @@
+---
+import { getCollection, render } from 'astro:content';
+import MatrixArticleLayout from '../../components/MatrixArticleLayout.astro';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('about');
+  return entries.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry, allEntries: entries },
+  }));
+}
+
+const { entry, allEntries } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+const siblings = allEntries
+  .filter((e) => e.id !== entry.id)
+  .slice(0, 4)
+  .map((e) => ({ id: e.id, navLabel: e.data.navLabel, tldr: e.data.tldr }));
+---
+
+<MatrixArticleLayout
+  title={d.title}
+  navLabel={d.navLabel}
+  description={d.description}
+  tldr={d.tldr}
+  category="about"
+  categoryLabel="站点服务与声明"
+  categoryHref="/sitemap/"
+  keywords={d.keywords}
+  publishedAt={d.publishedAt}
+  updatedAt={d.updatedAt}
+  difficulty={d.difficulty}
+  estimatedMinutes={d.estimatedMinutes}
+  howToSteps={d.howToSteps}
+  faqs={d.faqs}
+  siblings={siblings}
+>
+  <Content />
+</MatrixArticleLayout>

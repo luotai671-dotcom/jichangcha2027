@@ -1,0 +1,239 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import TldrCard from '../../../components/TldrCard.astro';
+import FaqSection from '../../../components/FaqSection.astro';
+import TelegramBanner from '../../../components/TelegramBanner.astro';
+import services from '../../../data/services.json';
+import { SITE } from '../../../config/site';
+
+const sorted = [...services]
+  .sort((a, b) => a.rank - b.rank)
+  .map((s) => ({
+    ...s,
+    costPerGb: Number((s.minMonthlyCny / s.trafficGb).toFixed(3)),
+  }));
+
+const faqs = [
+  {
+    q: '月付预算 10 元以内，真的能买到稳定的 IEPL 专线机场吗？',
+    a: '可以。在 2027 年的竞争格局下，闪电鼠（¥8/月，码 sd88）、大佬云（¥8/月，码 dly88）、环球梯（¥8/月，码 hq66）、榴莲云（¥8/月，码 ll88）以及光年梯（¥7/月）均将入门月付压低至 7–8 元区间，适合作为轻中度主力或备用。',
+  },
+  {
+    q: '选机场套餐时，看“月付最低价”还是看“单 GB 流量成本（¥/GB）”？',
+    a: '轻度用户（查资料、ChatGPT/Claude 对话，月消耗 <80GB）优先看最低月付门槛（7–15 元即可）；重度 4K 视频或频繁拉取 Docker/Git 大镜像的用户，应优先对比单位流量成本（¥/GB）并选择 150GB–250GB 档位。',
+  },
+  {
+    q: '为什么不建议预算有限的用户直接购买“年付”或“永久套餐”？',
+    a: '跨境网络受本地宽带运营商路由影响极大，新购任何品牌都应先通过月付实测晚高峰 7 天以上，确认电信/联通/移动本地适配度无误后再考虑季付或年付。',
+  },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: '2027 机场预算与套餐精准匹配器',
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'All',
+    url: `${SITE.url}/tools/budget-matcher/`,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+];
+---
+
+<BaseLayout
+  title="2027 机场预算与套餐匹配器：7元/8元/15元/25元各价位精准选型"
+  description="根据每月预算、IEPL/IPLC 线路偏好与 AI/流媒体场景实时匹配 23 家专线机场，附完整 23 家单位流量成本（¥/GB）排行榜与各价位段深度选型解析。"
+  jsonLd={jsonLd}
+>
+  <article class="mx-auto max-w-6xl px-4 py-10 sm:px-6 space-y-10">
+    <nav class="text-xs text-ink-muted flex items-center gap-2" aria-label="面包屑导航">
+      <a href="/" class="hover:text-accent">首页</a>
+      <span>/</span>
+      <a href="/tools/" class="hover:text-accent">决策工具</a>
+      <span>/</span>
+      <span class="text-ink">预算与套餐精准匹配</span>
+    </nav>
+
+    <div class="max-w-3xl space-y-3">
+      <div class="font-metric text-xs uppercase tracking-wider text-accent font-semibold">
+        BUDGET & PLAN MATCHER · 23 PROVIDERS
+      </div>
+      <h1 class="font-editorial text-3xl sm:text-4xl font-bold text-ink">
+        2027 机场预算与套餐精准匹配器
+      </h1>
+      <p class="text-sm sm:text-base text-ink-muted leading-relaxed">
+        输入你的每月最高预算、专线架构偏好与核心使用场景，系统将从 23 家真实专线数据库中实时匹配最优方案，并提供单位流量成本（¥/GB）精算参考。
+      </p>
+    </div>
+
+    <TldrCard
+      summary="预算 ¥7–10 元首选闪电鼠（#1 · ¥8/月 · 码 sd88）与大佬云（#2 · ¥8/月 · 码 dly88）；¥15–20 元主力推荐云界线（#5）与神行加速（#6）；¥24 元以上大流量办公推荐闪跃（#7）与浪网（#22）。"
+      updatedAt="2026-12-06"
+    />
+
+    <!-- Interactive Matcher -->
+    <section class="lab-card p-6 sm:p-8 space-y-6">
+      <h2 class="font-editorial text-xl font-bold text-ink">交互式预算与场景匹配</h2>
+      <div class="grid gap-4 sm:grid-cols-3">
+        <div>
+          <label for="m-budget" class="block text-xs font-semibold text-ink-muted mb-1.5">每月最高预算</label>
+          <select id="m-budget" class="w-full rounded-xl border border-border bg-canvas px-3.5 py-2.5 text-sm text-ink">
+            <option value="10">¥10 / 月以内（7-8元高性价比）</option>
+            <option value="18" selected>¥18 / 月以内（主流中端专线）</option>
+            <option value="35">¥30 / 月以上（全品牌不限预算）</option>
+          </select>
+        </div>
+        <div>
+          <label for="m-line" class="block text-xs font-semibold text-ink-muted mb-1.5">骨干线路偏好</label>
+          <select id="m-line" class="w-full rounded-xl border border-border bg-canvas px-3.5 py-2.5 text-sm text-ink">
+            <option value="all">不限（IEPL / IPLC / 内网专线）</option>
+            <option value="IEPL">IEPL / 内网专线</option>
+            <option value="IPLC">IPLC 专线</option>
+          </select>
+        </div>
+        <div>
+          <label for="m-scenario" class="block text-xs font-semibold text-ink-muted mb-1.5">核心使用场景</label>
+          <select id="m-scenario" class="w-full rounded-xl border border-border bg-canvas px-3.5 py-2.5 text-sm text-ink">
+            <option value="all">全部场景</option>
+            <option value="AI开发">AI 开发（ChatGPT / Claude）</option>
+            <option value="高性价比">高性价比 / 学生备用</option>
+            <option value="4K流媒体">4K 流媒体（Netflix / YouTube）</option>
+            <option value="跨境办公">跨境办公与远程协作</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="matcher-results" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
+      <p class="text-[11px] text-ink-subtle">{SITE.affiliateDisclosure}</p>
+    </section>
+
+    <!-- Deep SEO Content: Budget Tier Breakdown -->
+    <section class="prose-lab lab-card p-6 sm:p-8">
+      <h2>一、 2027 年各价位段机场选型深度解析</h2>
+      <h3>1. 入门甜点区（¥7 – ¥10 / 月）：学生党、轻度检索与防失联备用</h3>
+      <p>
+        对于月均流量消耗在 <strong>50GB–120GB</strong> 的学生、日常查资料或轻度 AI 对话用户，完全没必要花高价买大流量套餐。当前梯队中，
+        <a href="/reviews/shandianshu/" class="text-accent hover:underline">闪电鼠</a>（¥8/月 · 优惠码 <code>sd88</code>）、
+        <a href="/reviews/dalaoyun/" class="text-accent hover:underline">大佬云</a>（¥8/月 · 优惠码 <code>dly88</code>）、
+        <a href="/reviews/huanqiuti/" class="text-accent hover:underline">环球梯</a>（¥8/月 · 优惠码 <code>hq66</code>）与
+        <a href="/reviews/liulianyun/" class="text-accent hover:underline">榴莲云</a>（¥8/月 · 优惠码 <code>ll88</code>）均已支持 <code>IEPL</code> 专线与 <code>VLESS</code> 协议；若追求极限低门槛，
+        <a href="/reviews/guangnianti/" class="text-accent hover:underline">光年梯</a> 更低至 ¥7/月。
+      </p>
+
+      <h3>2. 主力进阶区（¥15 – ¥20 / 月）：AI 编程、4K 追剧与稳定办公</h3>
+      <p>
+        如果你每天重度使用 Cursor、Claude Code、ChatGPT Plus，或者晚高峰经常观看 YouTube 4K 视频，建议将预算提升至 <strong>¥15–¥20/月</strong>。这一区间代表品牌包括
+        <a href="/reviews/yunjiexian/" class="text-accent hover:underline">云界线</a>（¥15/月 · <code>yjx888</code>）、
+        <a href="/reviews/shenxingjiasu/" class="text-accent hover:underline">神行加速</a>（¥15/月 · <code>sx0077</code>）、
+        <a href="/reviews/jilianyun/" class="text-accent hover:underline">极连云</a>（¥18/月 · <code>jly888</code>）以及 IPLC 专线代表
+        <a href="/reviews/sujie/" class="text-accent hover:underline">速界</a>（¥15/月 · <code>sujie80</code>）、
+        <a href="/reviews/muguangjiasu/" class="text-accent hover:underline">暮光加速</a>（¥20/月 · <code>mm88</code>）。
+      </p>
+
+      <h3>3. 高并发大流量区（¥22 – ¥30 / 月）：跨境团队与多设备家庭共享</h3>
+      <p>
+        多台电脑、手机、软路由同时挂载时，流量配额与专线冗余度最为重要。推荐考察
+        <a href="/reviews/shanyue/" class="text-accent hover:underline">闪跃</a>（¥24/月 · <code>shanyue</code>）、
+        <a href="/reviews/yinxingren/" class="text-accent hover:underline">隐形人</a>（¥24/月 · <code>yxr888</code>）、
+        <a href="/reviews/feiv/" class="text-accent hover:underline">飞V</a>（¥25/月 · <code>fly1111</code>）与大流量
+        <a href="/reviews/langwang/" class="text-accent hover:underline">浪网</a>（¥30/月 · <code>lw888</code>）。
+      </p>
+
+      <h2>二、 23 家专线机场单位流量成本（¥/GB）全景表</h2>
+      <div class="overflow-x-auto">
+        <table>
+          <thead>
+            <tr>
+              <th>排名</th>
+              <th>品牌</th>
+              <th>起步月付</th>
+              <th>包含流量</th>
+              <th>折合单价</th>
+              <th>线路架构</th>
+              <th>优惠码</th>
+            </tr>
+          </thead>
+          <tbody>
+            {sorted.map((s) => (
+              <tr>
+                <td class="font-metric">#{s.rank}</td>
+                <td><a href={`/reviews/${s.slug}/`} class="text-accent hover:underline font-semibold">{s.name}</a></td>
+                <td class="font-metric">¥{s.minMonthlyCny}/月</td>
+                <td class="font-metric">{s.trafficGb} GB</td>
+                <td class="font-metric font-semibold text-good">¥{s.costPerGb.toFixed(2)}/GB</td>
+                <td>{s.lineType}</td>
+                <td class="font-metric text-accent">{s.promoCode || '—'}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <FaqSection faqs={faqs} />
+    <TelegramBanner />
+  </article>
+
+  <script define:vars={{ sorted }}>
+    const budgetEl = document.getElementById('m-budget');
+    const lineEl = document.getElementById('m-line');
+    const scEl = document.getElementById('m-scenario');
+    const resultsEl = document.getElementById('matcher-results');
+
+    function renderMatcher() {
+      const maxPrice = Number(budgetEl?.value || 18);
+      const line = lineEl?.value || 'all';
+      const sc = scEl?.value || 'all';
+
+      const matched = sorted
+        .filter((s) => {
+          const okPrice = s.minMonthlyCny <= maxPrice;
+          const okLine = line === 'all' || s.lineType.includes(line);
+          const okSc = sc === 'all' || s.scenarios.includes(sc);
+          return okPrice && okLine && okSc;
+        })
+        .slice(0, 9);
+
+      if (!resultsEl) return;
+      if (matched.length === 0) {
+        resultsEl.innerHTML = `<div class="col-span-full rounded-xl border border-border bg-canvas-alt p-5 text-sm text-ink-muted">当前筛选条件下暂无匹配品牌，请适当放宽预算或线路限制。</div>`;
+        return;
+      }
+
+      resultsEl.innerHTML = matched
+        .map(
+          (s) => `
+          <div class="rounded-xl border border-border bg-canvas p-4 flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex items-center justify-between text-xs mb-1">
+                <span class="font-metric font-bold text-accent">#${s.rank}</span>
+                <span class="font-metric font-semibold text-ink">¥${s.minMonthlyCny}/月 · ${s.trafficGb}GB</span>
+              </div>
+              <a href="/reviews/${s.slug}/" class="font-editorial text-base font-bold text-ink hover:text-accent">${s.name}</a>
+              <div class="text-xs text-ink-muted mt-1">${s.lineType} · ${s.protocols.join('/')}</div>
+              ${s.promoCode ? `<div class="mt-1.5 font-metric text-xs text-accent">优惠码: ${s.promoCode}</div>` : ''}
+            </div>
+            <div class="flex items-center gap-2 pt-2 border-t border-border">
+              <a href="/reviews/${s.slug}/" class="flex-1 text-center rounded-lg border border-border bg-surface py-1.5 text-xs font-medium text-ink">档案</a>
+              <a href="/go/${s.slug}" target="_blank" rel="nofollow sponsored noopener" class="flex-1 text-center rounded-lg bg-accent py-1.5 text-xs font-semibold text-white">注册入口</a>
+            </div>
+          </div>`
+        )
+        .join('');
+    }
+
+    budgetEl?.addEventListener('change', renderMatcher);
+    lineEl?.addEventListener('change', renderMatcher);
+    scEl?.addEventListener('change', renderMatcher);
+    renderMatcher();
+  </script>
+</BaseLayout>

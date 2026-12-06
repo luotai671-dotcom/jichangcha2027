@@ -1,0 +1,225 @@
+---
+import BrandLogo from './BrandLogo.astro';
+import { SITE } from '../config/site';
+import services from '../data/services.json';
+
+const topBrands = [...services].sort((a, b) => a.rank - b.rank).slice(0, 10);
+
+const col1Best = [
+  { label: '便宜机场推荐', href: '/best/cheap-jichang/' },
+  { label: '性价比机场推荐', href: '/best/cost-effective-jichang/' },
+  { label: '专线机场推荐', href: '/best/iplc-iepl-jichang/' },
+  { label: '高端稳定机场推荐', href: '/best/high-end-jichang/' },
+  { label: '大流量机场推荐', href: '/best/high-traffic-jichang/' },
+  { label: '月付机场推荐', href: '/best/monthly-jichang/' },
+  { label: '年付机场推荐', href: '/best/yearly-jichang/' },
+  { label: '按量付费机场推荐', href: '/best/pay-as-you-go-jichang/' },
+  { label: '新手入门机场推荐', href: '/best/beginner-jichang/' },
+  { label: '备用机场推荐', href: '/best/backup-jichang/' },
+  { label: 'Clash 专用机场推荐', href: '/best/clash-jichang/' },
+  { label: 'iPhone 小火箭机场推荐', href: '/best/shadowrocket-jichang/' },
+  { label: '不限设备数机场推荐', href: '/best/unlimited-devices-jichang/' },
+  { label: 'AI 工具专用机场推荐', href: '/best/ai-jichang/' },
+  { label: '流媒体解锁机场推荐', href: '/best/streaming-jichang/' },
+  { label: 'TikTok 跨境运营机场', href: '/best/tiktok-jichang/' },
+  { label: '三网优化机场推荐', href: '/best/cn-optimized-jichang/' },
+];
+
+const col3Guides = [
+  { label: '机场是什么与工作原理', href: '/guides/what-is-jichang/' },
+  { label: '机场怎么选不踩坑', href: '/guides/how-to-choose/' },
+  { label: '零基础新手上手教程', href: '/guides/quick-start/' },
+  { label: '专线、中转与直连的区别', href: '/guides/line-types-explained/' },
+  { label: '每月流量买多少合适', href: '/guides/how-much-data/' },
+  { label: '机场防跑路与避坑指南', href: '/guides/anti-scam-guide/' },
+];
+
+const col4Wiki = [
+  { label: '订阅链接是什么及如何转换', href: '/wiki/subscription-guide/' },
+  { label: '节点延迟、丢包与流量倍率', href: '/wiki/latency-and-multiplier/' },
+  { label: '主流代理协议对比', href: '/wiki/protocols-comparison/' },
+  { label: 'IEPL 与 IPLC 内网专线科普', href: '/wiki/iepl-iplc-wiki/' },
+  { label: '原生 IP 与家宽 IP 区别', href: '/wiki/native-residential-ip/' },
+  { label: '规则分流与 TUN 模式原理', href: '/wiki/rules-and-tun-mode/' },
+  { label: 'Clash Verge Rev 安装配置', href: '/wiki/clash-verge-tutorial/' },
+  { label: 'iOS 小火箭配置教程', href: '/wiki/shadowrocket-tutorial/' },
+  { label: 'Windows v2rayN 配置教程', href: '/wiki/v2rayn-tutorial/' },
+  { label: 'Android v2rayNG / Meta', href: '/wiki/android-client-tutorial/' },
+  { label: 'sing-box 与 Stash 进阶', href: '/wiki/singbox-stash-tutorial/' },
+  { label: 'AI 终端与网页防风控设置', href: '/wiki/ai-network-setup/' },
+];
+
+const col5Help = [
+  { label: '节点全部超时排查', href: '/help/connection-timeout-fix/' },
+  { label: '订阅更新失败解决方法', href: '/help/subscription-update-fix/' },
+  { label: '晚高峰速度慢卡顿优化', href: '/help/slow-speed-fix/' },
+  { label: '客户端开启但不走代理', href: '/help/proxy-not-working-fix/' },
+  { label: '官网打不开/防失联地址', href: '/help/official-site-access/' },
+  { label: '流量异常消耗过快原因', href: '/help/high-data-usage-fix/' },
+  { label: '机场品牌库与排行榜', href: '/rankings/' },
+  { label: '核心参数横向对比工具', href: '/tools/brand-compare/' },
+  { label: '评测评分标准与数据来源', href: '/about/methodology/' },
+  { label: '站点更新日志', href: '/about/changelog/' },
+  { label: '关于本站与免责声明', href: '/about/about-disclaimer/' },
+];
+---
+
+<footer class="mt-20 border-t border-border bg-canvas-alt">
+  <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+    <!-- Top Brand & Compliance Bar -->
+    <div class="flex flex-col gap-4 pb-8 mb-8 border-b border-border md:flex-row md:items-center md:justify-between">
+      <div class="space-y-2 max-w-xl">
+        <BrandLogo />
+        <p class="text-xs leading-relaxed text-ink-muted">
+          {SITE.tagline}（{SITE.domain}）。{SITE.affiliateDisclosure}
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2.5 text-xs">
+        <a href="/search/" class="rounded-lg border border-border bg-surface px-3 py-1.5 font-medium text-ink hover:border-accent hover:text-accent">
+          全站搜索
+        </a>
+        <a href="/sitemap/" class="rounded-lg border border-border bg-surface px-3 py-1.5 font-medium text-ink hover:border-accent hover:text-accent">
+          HTML 地图
+        </a>
+        <a href={SITE.telegramChannel} target="_blank" rel="noopener noreferrer" class="rounded-lg bg-accent px-3 py-1.5 font-semibold text-white hover:bg-accent-hover">
+          TG: {SITE.telegramHandle}
+        </a>
+      </div>
+    </div>
+
+    <!-- 5-Column Responsive SEO Matrix Grid -->
+    <div class="grid gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
+      <!-- Column 1: 场景与预算选型 -->
+      <div class="space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-ink">
+            <svg class="w-4 h-4 text-accent shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20.59 13.41l-7.17 7.17a2 2 0 01-2.83 0L2 12V2h10l8.59 8.59a2 2 0 010 2.82z"/>
+              <line x1="7" y1="7" x2="7.01" y2="7"/>
+            </svg>
+            <span>场景与预算选型</span>
+          </h3>
+          <span class="rounded bg-accent-soft px-1.5 py-0.5 font-metric text-[10px] font-bold text-accent">{col1Best.length}</span>
+        </div>
+        <ul class="space-y-1.5 text-xs text-ink-muted">
+          {col1Best.map((item) => (
+            <li><a href={item.href} class="hover:text-accent transition-colors">{item.label}</a></li>
+          ))}
+        </ul>
+        <a href="/solutions/" class="inline-block pt-1 text-[11px] font-semibold text-accent hover:underline">
+          查看全部 ({col1Best.length}) →
+        </a>
+      </div>
+
+      <!-- Column 2: 热门品牌实测 -->
+      <div class="space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-ink">
+            <svg class="w-4 h-4 text-good shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+            </svg>
+            <span>热门品牌实测</span>
+          </h3>
+          <span class="rounded bg-good-soft px-1.5 py-0.5 font-metric text-[10px] font-bold text-good">{services.length}</span>
+        </div>
+        <ul class="space-y-1.5 text-xs text-ink-muted">
+          {topBrands.map((b) => (
+            <li>
+              <a href={`/reviews/${b.slug}/`} class="hover:text-accent transition-colors flex items-center justify-between gap-1">
+                <span>#{b.rank} {b.name}</span>
+                <span class="font-metric text-[10px] text-ink-subtle">¥{b.minMonthlyCny}/月</span>
+              </a>
+            </li>
+          ))}
+          <li class="pt-1 border-t border-border/60">
+            <a href="/rankings/iepl-iplc-top10/" class="font-medium text-ink hover:text-accent">2027 十大专线排行榜</a>
+          </li>
+          <li>
+            <a href="/tools/brand-compare/" class="font-medium text-ink hover:text-accent">23 家品牌同屏对比</a>
+          </li>
+        </ul>
+        <a href="/reviews/" class="inline-block pt-1 text-[11px] font-semibold text-accent hover:underline">
+          查看全部 ({services.length}) →
+        </a>
+      </div>
+
+      <!-- Column 3: 新手避坑与选购指南 -->
+      <div class="space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-ink">
+            <svg class="w-4 h-4 text-warn shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+            <span>新手避坑与指南</span>
+          </h3>
+          <span class="rounded bg-warn-soft px-1.5 py-0.5 font-metric text-[10px] font-bold text-warn">{col3Guides.length}</span>
+        </div>
+        <ul class="space-y-1.5 text-xs text-ink-muted">
+          {col3Guides.map((item) => (
+            <li><a href={item.href} class="hover:text-accent transition-colors">{item.label}</a></li>
+          ))}
+        </ul>
+        <a href="/guides/" class="inline-block pt-1 text-[11px] font-semibold text-accent hover:underline">
+          查看全部指南 →
+        </a>
+      </div>
+
+      <!-- Column 4: 协议、线路与客户端教程 -->
+      <div class="space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-ink">
+            <svg class="w-4 h-4 text-accent shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="16 18 22 12 16 6"/>
+              <polyline points="8 6 2 12 8 18"/>
+            </svg>
+            <span>协议与客户端教程</span>
+          </h3>
+          <span class="rounded bg-accent-soft px-1.5 py-0.5 font-metric text-[10px] font-bold text-accent">{col4Wiki.length}</span>
+        </div>
+        <ul class="space-y-1.5 text-xs text-ink-muted">
+          {col4Wiki.map((item) => (
+            <li><a href={item.href} class="hover:text-accent transition-colors">{item.label}</a></li>
+          ))}
+        </ul>
+        <a href="/guides/" class="inline-block pt-1 text-[11px] font-semibold text-accent hover:underline">
+          查看全部百科 ({col4Wiki.length}) →
+        </a>
+      </div>
+
+      <!-- Column 5: 故障排查与站点服务 -->
+      <div class="space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-ink">
+            <svg class="w-4 h-4 text-good shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3"/>
+              <line x1="12" y1="17" x2="12.01" y2="17"/>
+            </svg>
+            <span>故障排查与服务</span>
+          </h3>
+          <span class="rounded bg-good-soft px-1.5 py-0.5 font-metric text-[10px] font-bold text-good">{col5Help.length}</span>
+        </div>
+        <ul class="space-y-1.5 text-xs text-ink-muted">
+          {col5Help.map((item) => (
+            <li><a href={item.href} class="hover:text-accent transition-colors">{item.label}</a></li>
+          ))}
+        </ul>
+        <a href="/solutions/" class="inline-block pt-1 text-[11px] font-semibold text-accent hover:underline">
+          进入排错中心 →
+        </a>
+      </div>
+    </div>
+
+    <!-- Bottom Copyright & Legal Bar -->
+    <div class="mt-10 flex flex-col gap-2 border-t border-border pt-6 text-xs text-ink-subtle sm:flex-row sm:items-center sm:justify-between">
+      <p>
+        © {new Date().getFullYear()} {SITE.name} ({SITE.domain}) · {SITE.methodologyVersion}
+      </p>
+      <p class="flex flex-wrap items-center gap-3">
+        <a href="/llms.txt" class="font-metric hover:text-accent">/llms.txt</a>
+        <a href="/sitemap-index.xml" class="font-metric hover:text-accent">/sitemap-index.xml</a>
+        <span>声明：本站仅提供网络协议科普与第三方品牌资料整理，请遵守所在地法律法规。</span>
+      </p>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,105 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArticleCover from '../../components/ArticleCover.astro';
+import TldrCard from '../../components/TldrCard.astro';
+import ConversionCard from '../../components/ConversionCard.astro';
+import FaqSection from '../../components/FaqSection.astro';
+import TelegramBanner from '../../components/TelegramBanner.astro';
+import { SITE } from '../../config/site';
+import services from '../../data/services.json';
+
+export async function getStaticPaths() {
+  const rankings = await getCollection('rankings');
+  return rankings.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+
+const featured = d.featuredReviews
+  .map((slug) => services.find((s) => s.slug === slug))
+  .filter((s): s is NonNullable<typeof s> => Boolean(s));
+
+const jsonLd: Record<string, unknown>[] = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: d.title,
+    description: d.description,
+    numberOfItems: featured.length,
+    itemListElement: featured.map((s, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: s.name,
+      url: `${SITE.url}/reviews/${s.slug}/`,
+    })),
+  },
+];
+
+if (d.faqs.length > 0) {
+  jsonLd.push({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: d.faqs.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: { '@type': 'Answer', text: item.a },
+    })),
+  });
+}
+---
+
+<BaseLayout title={d.title} description={d.description} ogType="article" jsonLd={jsonLd}>
+  <article class="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-12">
+    <nav class="mb-5 text-xs text-ink-muted flex items-center gap-2" aria-label="面包屑导航">
+      <a href="/" class="hover:text-accent-hover">首页</a>
+      <span>/</span>
+      <a href="/rankings/" class="hover:text-accent-hover">场景专题榜</a>
+      <span>/</span>
+      <span class="text-ink truncate">{d.title}</span>
+    </nav>
+
+    <ArticleCover
+      title={d.title}
+      subtitle={d.description}
+      category={`场景化横评 · ${d.scenario.toUpperCase()}`}
+      metricLabel="入选梯队"
+      metricValue={`${featured.length} 家实测通过`}
+    />
+
+    <div class="mt-8 space-y-8">
+      <TldrCard summary={d.tldr} updatedAt={d.updatedAt.toISOString().slice(0, 10)} />
+
+      {featured.length > 0 && (
+        <section class="grid gap-5 md:grid-cols-2">
+          {featured.map((s) => (
+              <ConversionCard
+                providerName={`#${s.rank} ${s.name}`}
+                tagline={s.tagline}
+                rating={s.rating}
+                minMonthlyCny={s.minMonthlyCny}
+                lineType={s.lineType}
+                protocolLabel={s.protocols.join('/')}
+                goSlug={s.slug}
+                promoCode={s.promoCode || undefined}
+                promoNote={s.promoNote || undefined}
+                compact
+              />
+          ))}
+        </section>
+      )}
+
+      <div class="prose-lab lab-card p-6 sm:p-8">
+        <Content />
+      </div>
+
+      <FaqSection faqs={d.faqs} />
+      <TelegramBanner />
+    </div>
+  </article>
+</BaseLayout>

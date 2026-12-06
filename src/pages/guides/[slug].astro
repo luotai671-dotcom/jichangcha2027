@@ -1,0 +1,228 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArticleCover from '../../components/ArticleCover.astro';
+import TldrCard from '../../components/TldrCard.astro';
+import ClientVisualGuide from '../../components/ClientVisualGuide.astro';
+import FaqSection from '../../components/FaqSection.astro';
+import TelegramBanner from '../../components/TelegramBanner.astro';
+import { SITE } from '../../config/site';
+import clients from '../../data/clients.json';
+import services from '../../data/services.json';
+
+export async function getStaticPaths() {
+  const mdGuides = await getCollection('guides');
+  const mdPaths = mdGuides.map((entry) => ({
+    params: { slug: entry.id },
+    props: { mode: 'md' as const, entry, client: null },
+  }));
+
+  const clientPaths = clients.map((client) => ({
+    params: { slug: client.slug },
+    props: { mode: 'client' as const, entry: null, client },
+  }));
+
+  return [...clientPaths, ...mdPaths];
+}
+
+const { mode, entry, client } = Astro.props;
+const rendered = entry ? await render(entry) : null;
+const Content = rendered ? rendered.Content : null;
+
+const topPicks = services.slice(0, 3);
+
+let pageTitle = '';
+let pageDesc = '';
+let tldrText = '';
+let coverCategory = '';
+let metricLabel = '';
+let metricValue = '';
+let faqs: { q: string; a: string }[] = [];
+let jsonLd: Record<string, unknown>[] = [];
+
+if (mode === 'client' && client) {
+  pageTitle = `${client.name} 2027 图文安装与订阅配置教程`;
+  pageDesc = client.summary;
+  tldrText = `${client.name} 支持 ${client.platforms.join('/')}，基于 ${client.core} 内核，兼容 ${client.protocols.join('/')} 协议。${client.aiTips}`;
+  coverCategory = `客户端图文教程 · ${client.primaryOs}`;
+  metricLabel = '上手难度';
+  metricValue = `${client.difficulty} · ${client.estimatedMinutes} 分钟`;
+  faqs = client.faqs;
+
+  jsonLd = [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'TechArticle',
+      headline: pageTitle,
+      description: pageDesc,
+      proficiencyLevel: client.difficulty,
+      author: { '@type': 'Organization', name: SITE.name },
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'HowTo',
+      name: pageTitle,
+      description: tldrText,
+      totalTime: `PT${client.estimatedMinutes}M`,
+      step: client.steps.map((s, idx) => ({
+        '@type': 'HowToStep',
+        position: idx + 1,
+        name: s.title,
+        text: `${s.uiScreen} ${s.detail}`,
+      })),
+    },
+  ];
+} else if (entry) {
+  const d = entry.data;
+  pageTitle = d.title;
+  pageDesc = d.description;
+  tldrText = d.tldr;
+  coverCategory = `技术教程 · ${d.difficulty}`;
+  metricLabel = '预计阅读与实操';
+  metricValue = `${d.estimatedMinutes} 分钟`;
+  faqs = d.faqs;
+
+  jsonLd = [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'TechArticle',
+      headline: d.title,
+      description: d.description,
+      datePublished: d.publishedAt.toISOString(),
+      dateModified: d.updatedAt.toISOString(),
+      proficiencyLevel: d.difficulty,
+      author: { '@type': 'Organization', name: SITE.name },
+    },
+  ];
+  if (d.howToSteps.length > 0) {
+    jsonLd.push({
+      '@context': 'https://schema.org',
+      '@type': 'HowTo',
+      name: d.title,
+      description: d.tldr,
+      totalTime: `PT${d.estimatedMinutes}M`,
+      step: d.howToSteps.map((s, idx) => ({
+        '@type': 'HowToStep',
+        position: idx + 1,
+        name: s.name,
+        text: s.text,
+      })),
+    });
+  }
+}
+
+if (faqs.length > 0) {
+  jsonLd.push({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: { '@type': 'Answer', text: item.a },
+    })),
+  });
+}
+---
+
+<BaseLayout title={pageTitle} description={pageDesc} ogType="article" jsonLd={jsonLd}>
+  <article class="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-12">
+    <nav class="mb-5 text-xs text-ink-muted flex items-center gap-2" aria-label="面包屑导航">
+      <a href="/" class="hover:text-accent">首页</a>
+      <span>/</span>
+      <a href="/guides/" class="hover:text-accent">教程与百科</a>
+      <span>/</span>
+      <span class="text-ink truncate">{mode === 'client' && client ? client.name : pageTitle}</span>
+    </nav>
+
+    <ArticleCover
+      title={pageTitle}
+      subtitle={pageDesc}
+      category={coverCategory}
+      metricLabel={metricLabel}
+      metricValue={metricValue}
+    />
+
+    <div class="mt-8 space-y-8">
+      <TldrCard summary={tldrText} updatedAt="2026-12-06" />
+
+      {mode === 'client' && client && (
+        <>
+          <!-- Client Specs Card -->
+          <section class="lab-card p-5 sm:p-6">
+            <h2 class="font-editorial text-lg font-bold text-ink mb-4">软件基础规格与兼容性</h2>
+            <div class="grid gap-3 sm:grid-cols-2 text-xs sm:text-sm">
+              <div class="flex justify-between py-1.5 border-b border-border">
+                <span class="text-ink-muted">支持系统平台</span>
+                <span class="font-medium text-ink">{client.platforms.join(' / ')}</span>
+              </div>
+              <div class="flex justify-between py-1.5 border-b border-border">
+                <span class="text-ink-muted">底层核心</span>
+                <span class="font-metric text-ink">{client.core}</span>
+              </div>
+              <div class="flex justify-between py-1.5 border-b border-border">
+                <span class="text-ink-muted">支持协议</span>
+                <span class="font-metric text-ink">{client.protocols.join(' / ')}</span>
+              </div>
+              <div class="flex justify-between py-1.5 border-b border-border">
+                <span class="text-ink-muted">获取方式 / 授权</span>
+                <span class="font-medium text-ink">{client.price}</span>
+              </div>
+            </div>
+            <div class="mt-4 rounded-xl bg-accent-soft/70 border border-accent/20 p-3.5 text-xs sm:text-sm text-ink">
+              <strong class="text-accent">AI 工具配置提示：</strong>{client.aiTips}
+            </div>
+          </section>
+
+          <!-- 4-Step Visual UI Walkthrough -->
+          <ClientVisualGuide clientName={client.name} steps={client.steps} />
+
+          <!-- Compatible Top Airports -->
+          <section class="lab-card p-5 sm:p-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h2 class="font-editorial text-lg font-bold text-ink">
+                完美兼容 {client.name} 的高性价比专线订阅推荐
+              </h2>
+              <span class="text-[11px] text-ink-subtle">含推广链接，通过链接注册可能为本站带来佣金</span>
+            </div>
+            <div class="grid gap-4 sm:grid-cols-3">
+              {topPicks.map((s) => (
+                <div class="rounded-xl border border-border bg-canvas p-4 flex flex-col justify-between gap-3">
+                  <div>
+                    <div class="flex items-center justify-between text-xs mb-1">
+                      <span class="font-metric font-bold text-accent">#{s.rank}</span>
+                      <span class="font-metric font-semibold text-ink">¥{s.minMonthlyCny}/月</span>
+                    </div>
+                    <a href={`/reviews/${s.slug}/`} class="font-bold text-sm text-ink hover:text-accent">
+                      {s.name}
+                    </a>
+                    <div class="text-xs text-ink-muted mt-0.5">{s.lineType} · {s.protocols.join('/')}</div>
+                    {s.promoCode && (
+                      <div class="font-metric text-xs text-accent mt-1">优惠码: {s.promoCode}</div>
+                    )}
+                  </div>
+                  <a
+                    href={`/go/${s.slug}`}
+                    target="_blank"
+                    rel="nofollow sponsored noopener"
+                    class="block text-center rounded-lg bg-accent py-1.5 text-xs font-semibold text-white hover:bg-accent-hover"
+                  >
+                    前往注册 →
+                  </a>
+                </div>
+              ))}
+            </div>
+          </section>
+        </>
+      )}
+
+      {Content && (
+        <div class="prose-lab lab-card p-6 sm:p-8">
+          <Content />
+        </div>
+      )}
+
+      <FaqSection faqs={faqs} />
+      <TelegramBanner />
+    </div>
+  </article>
+</BaseLayout>

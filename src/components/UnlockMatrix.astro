@@ -1,0 +1,46 @@
+---
+interface Props {
+  aiUnlock: {
+    chatgpt: boolean;
+    claude: boolean;
+    gemini: boolean;
+  };
+  streamingUnlock: {
+    netflix: boolean;
+    disney: boolean;
+    youtube4k: boolean;
+  };
+}
+
+const { aiUnlock, streamingUnlock } = Astro.props;
+
+const items = [
+  { label: 'ChatGPT / OpenAI', ok: aiUnlock.chatgpt, group: 'AI' },
+  { label: 'Claude / Anthropic', ok: aiUnlock.claude, group: 'AI' },
+  { label: 'Google Gemini', ok: aiUnlock.gemini, group: 'AI' },
+  { label: 'Netflix 原生解锁', ok: streamingUnlock.netflix, group: 'Stream' },
+  { label: 'Disney+', ok: streamingUnlock.disney, group: 'Stream' },
+  { label: 'YouTube 4K 60fps', ok: streamingUnlock.youtube4k, group: 'Stream' },
+];
+---
+
+<div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+  {items.map((item) => (
+    <div
+      class={`flex items-center justify-between rounded-xl border px-3.5 py-2.5 text-xs sm:text-sm ${
+        item.ok
+          ? 'border-good/25 bg-good-soft/65 text-ink'
+          : 'border-bad/25 bg-bad-soft/65 text-ink-muted'
+      }`}
+    >
+      <span class="font-medium truncate">{item.label}</span>
+      <span
+        class={`font-metric text-xs font-semibold shrink-0 ml-2 ${
+          item.ok ? 'text-good' : 'text-bad'
+        }`}
+      >
+        {item.ok ? 'PASS' : 'FAIL'}
+      </span>
+    </div>
+  ))}
+</div>

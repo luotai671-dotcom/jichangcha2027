@@ -1,0 +1,31 @@
+---
+interface Props {
+  summary: string;
+  updatedAt?: string;
+}
+
+const { summary, updatedAt } = Astro.props;
+---
+
+<aside
+  aria-label="核心实测结论摘要"
+  class="rounded-xl border border-accent/25 bg-accent-soft/65 p-5 sm:p-6"
+>
+  <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+    <span class="inline-flex items-center gap-1.5 font-metric text-xs font-semibold uppercase tracking-wider text-accent-hover">
+      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M9 12l2 2 4-4" />
+        <circle cx="12" cy="12" r="9" />
+      </svg>
+      TL;DR 核心实测结论
+    </span>
+    {updatedAt && (
+      <span class="font-metric text-xs text-ink-muted">
+        复测校准: {updatedAt}
+      </span>
+    )}
+  </div>
+  <p class="text-sm sm:text-[0.97rem] leading-relaxed text-ink font-medium">
+    {summary}
+  </p>
+</aside>

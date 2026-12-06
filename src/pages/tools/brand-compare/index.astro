@@ -1,0 +1,212 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import TldrCard from '../../../components/TldrCard.astro';
+import FaqSection from '../../../components/FaqSection.astro';
+import TelegramBanner from '../../../components/TelegramBanner.astro';
+import services from '../../../data/services.json';
+import { SITE } from '../../../config/site';
+
+const sorted = [...services].sort((a, b) => a.rank - b.rank);
+
+const faqs = [
+  {
+    q: '闪电鼠（#1）和大佬云（#2）同为 8 元起 IEPL 专线，到底该选哪家？',
+    a: '闪电鼠采用 IEPL+内网专线双冗余架构，起步 120GB/¥8/月（码 sd88），综合带宽与 AI 适配表现略占优势；大佬云采用纯正 IEPL 专线（100GB/¥8/月，码 dly88），稳定性口碑极佳。预算允许建议互为主备。',
+  },
+  {
+    q: '云界线（¥15/月）和 8 元梯队（闪电鼠/榴莲云/环球梯）区别在哪？',
+    a: '8 元梯队主打极致入门性价比，适合单人轻中度使用；15 元梯队的云界线、神行加速、速界通常提供更高的起步流量（150GB）与更低并发的精选 IP 池，适合高强度开发与团队协作。',
+  },
+  {
+    q: 'IEPL 专线机场和 IPLC 专线机场对比，哪个更好？',
+    a: '两者都绕开了公网拥塞出口。IEPL（如闪电鼠、大佬云）在多地 BGP 入口调度上更灵活，价格门槛也更低；IPLC（如速界、暮光加速、隐形人）在点对点专线隔离上表现稳健。',
+  },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: '2027 机场品牌横向参数对比工具',
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'All',
+    url: `${SITE.url}/tools/brand-compare/`,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+];
+---
+
+<BaseLayout
+  title="2027 机场品牌横向对比工具：23家专线参数、价格与优惠码同屏 PK"
+  description="支持任意选择 2-3 家机场品牌同屏对比（闪电鼠 vs 大佬云 vs 环球梯 vs 榴莲云 vs 云界线），附热门品牌深度 PK 解析与选购建议。"
+  jsonLd={jsonLd}
+>
+  <article class="mx-auto max-w-6xl px-4 py-10 sm:px-6 space-y-10">
+    <nav class="text-xs text-ink-muted flex items-center gap-2" aria-label="面包屑导航">
+      <a href="/" class="hover:text-accent">首页</a>
+      <span>/</span>
+      <a href="/tools/" class="hover:text-accent">决策工具</a>
+      <span>/</span>
+      <span class="text-ink">23 家品牌同屏对比</span>
+    </nav>
+
+    <div class="max-w-3xl space-y-3">
+      <div class="font-metric text-xs uppercase tracking-wider text-accent font-semibold">
+        SIDE-BY-SIDE COMPARATOR · 23 BRANDS
+      </div>
+      <h1 class="font-editorial text-3xl sm:text-4xl font-bold text-ink">
+        2027 机场品牌横向参数对比工具
+      </h1>
+      <p class="text-sm sm:text-base text-ink-muted leading-relaxed">
+        从 23 家专线数据库中任选 2–3 家品牌进行同屏参数 PK，快速看清起步月付、流量配额、单 GB 成本、IEPL/IPLC 线路与专属优惠码差异。
+      </p>
+    </div>
+
+    <TldrCard
+      summary="同价位对比推荐：¥8元档优先比较「闪电鼠 vs 大佬云 vs 环球梯 vs 榴莲云」；¥15元档优先比较「云界线 vs 神行加速 vs 速界」；大流量档比较「闪跃 vs 隐形人 vs 飞V」。"
+      updatedAt="2026-12-06"
+    />
+
+    <!-- Interactive Comparator -->
+    <section class="lab-card p-6 sm:p-8 space-y-6">
+      <h2 class="font-editorial text-xl font-bold text-ink">选择 3 家品牌同屏对比</h2>
+      <div class="grid gap-4 sm:grid-cols-3">
+        <div>
+          <label for="cmp-a" class="block text-xs font-semibold text-ink-muted mb-1.5">对比品牌 A</label>
+          <select id="cmp-a" class="w-full rounded-xl border border-border bg-canvas px-3.5 py-2 text-sm text-ink">
+            {sorted.map((s) => (
+              <option value={s.slug} selected={s.rank === 1}>#{s.rank} {s.name} (¥{s.minMonthlyCny}/月)</option>
+            ))}
+          </select>
+        </div>
+        <div>
+          <label for="cmp-b" class="block text-xs font-semibold text-ink-muted mb-1.5">对比品牌 B</label>
+          <select id="cmp-b" class="w-full rounded-xl border border-border bg-canvas px-3.5 py-2 text-sm text-ink">
+            {sorted.map((s) => (
+              <option value={s.slug} selected={s.rank === 2}>#{s.rank} {s.name} (¥{s.minMonthlyCny}/月)</option>
+            ))}
+          </select>
+        </div>
+        <div>
+          <label for="cmp-c" class="block text-xs font-semibold text-ink-muted mb-1.5">对比品牌 C</label>
+          <select id="cmp-c" class="w-full rounded-xl border border-border bg-canvas px-3.5 py-2 text-sm text-ink">
+            {sorted.map((s) => (
+              <option value={s.slug} selected={s.rank === 3}>#{s.rank} {s.name} (¥{s.minMonthlyCny}/月)</option>
+            ))}
+          </select>
+        </div>
+      </div>
+
+      <div id="compare-table-wrap" class="overflow-x-auto"></div>
+      <p class="text-[11px] text-ink-subtle">{SITE.affiliateDisclosure}</p>
+    </section>
+
+    <!-- Deep SEO Content: Head-to-Head Matchups -->
+    <section class="prose-lab lab-card p-6 sm:p-8">
+      <h2>一、 热门头部机场两两对比深度解析</h2>
+
+      <h3>1. 闪电鼠（#1） vs 大佬云（#2）：8 元双雄谁更适合做主力？</h3>
+      <p>
+        两家均以 <strong>¥8/月</strong> 超低门槛切入专线市场且全面支持 <code>VLESS</code> 协议。
+        <a href="/reviews/shandianshu/" class="text-accent hover:underline">闪电鼠</a> 采用 <strong>IEPL + 内网专线</strong> 双冗余，入门套餐给到 <code>120GB</code>（约 ¥0.067/GB），优惠码 <code>sd88</code>；
+        <a href="/reviews/dalaoyun/" class="text-accent hover:underline">大佬云</a> 主打纯正 <strong>IEPL</strong> 专线，入门 <code>100GB</code>（¥0.08/GB），优惠码 <code>dly88</code>。
+        <strong>结论：</strong>首单主力优先选闪电鼠；若需要第二家稳健专线防失联，大佬云是最佳搭档。
+      </p>
+
+      <h3>2. 环球梯（#3） vs 榴莲云（#4）：同样 8 元起步如何取舍？</h3>
+      <p>
+        <a href="/reviews/huanqiuti/" class="text-accent hover:underline">环球梯</a>（<code>hq66</code>）在亚太与欧美跨区节点分布上更均衡，适合外贸查品与多区办公；
+        <a href="/reviews/liulianyun/" class="text-accent hover:underline">榴莲云</a>（<code>ll88</code>）则更偏向日韩港新高速流媒体观影与日常轻量检索。
+      </p>
+
+      <h3>3. 云界线（#5） vs 神行加速（#6） vs 速界（#9）：15 元中坚梯队对比</h3>
+      <p>
+        三者起步均为 <strong>¥15/月（150GB）</strong>：
+        <a href="/reviews/yunjiexian/" class="text-accent hover:underline">云界线</a>（<code>yjx888</code>）侧重纯净 IP 池与 Claude/ChatGPT 开发稳定性；
+        <a href="/reviews/shenxingjiasu/" class="text-accent hover:underline">神行加速</a>（<code>sx0077</code>）侧重低延迟路由调度；
+        <a href="/reviews/sujie/" class="text-accent hover:underline">速界</a>（<code>sujie80</code>）则采用 <strong>IPLC 专线</strong> 并提供 8 折优惠码，适合偏好 IPLC 架构的用户。
+      </p>
+
+      <h2>二、 进行品牌横向对比时的 4 个关键原则</h2>
+      <ol>
+        <li><strong>同价位比线路与单价</strong>：不要拿 8 元入门套餐去对比 30 元大流量套餐，先锁定相同预算再比 <code>¥/GB</code> 与专线类型。</li>
+        <li><strong>关注优惠码后的真实月付</strong>：例如 <code>sd88</code>、<code>dly88</code>、<code>sujie80</code> 等优惠码能显著降低实际支出。</li>
+        <li><strong>确认协议与客户端匹配</strong>：23 家收录品牌均支持 <code>VLESS</code>，但仍需确认你使用的客户端为最新版（如 Clash Verge Rev / 小火箭）。</li>
+        <li><strong>主力与备用线路异构</strong>：若主力选 IEPL，备用建议选 IPLC 专线或不同上游的机场，避免同一条光缆波动同时受影响。</li>
+      </ol>
+    </section>
+
+    <FaqSection faqs={faqs} />
+    <TelegramBanner />
+  </article>
+
+  <script define:vars={{ sorted }}>
+    const cmpA = document.getElementById('cmp-a');
+    const cmpB = document.getElementById('cmp-b');
+    const cmpC = document.getElementById('cmp-c');
+    const cmpWrap = document.getElementById('compare-table-wrap');
+
+    function renderCompare() {
+      const picks = [cmpA?.value, cmpB?.value, cmpC?.value]
+        .map((slug) => sorted.find((s) => s.slug === slug))
+        .filter(Boolean);
+
+      if (!cmpWrap || picks.length === 0) return;
+
+      cmpWrap.innerHTML = `
+        <table class="w-full min-w-[620px] text-left border-collapse text-sm border border-border rounded-xl overflow-hidden">
+          <thead>
+            <tr class="bg-canvas-alt border-b border-border text-xs text-ink-muted">
+              <th class="py-3 px-4">对比维度</th>
+              ${picks.map((p) => `<th class="py-3 px-4 font-bold text-ink">#${p.rank} ${p.name}</th>`).join('')}
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-border text-xs sm:text-sm">
+            <tr>
+              <td class="py-3 px-4 text-ink-muted">起步月付</td>
+              ${picks.map((p) => `<td class="py-3 px-4 font-metric font-semibold">¥${p.minMonthlyCny}/月</td>`).join('')}
+            </tr>
+            <tr>
+              <td class="py-3 px-4 text-ink-muted">包含流量</td>
+              ${picks.map((p) => `<td class="py-3 px-4 font-metric">${p.trafficGb} GB (¥${(p.minMonthlyCny / p.trafficGb).toFixed(2)}/GB)</td>`).join('')}
+            </tr>
+            <tr>
+              <td class="py-3 px-4 text-ink-muted">线路类型</td>
+              ${picks.map((p) => `<td class="py-3 px-4">${p.lineType}</td>`).join('')}
+            </tr>
+            <tr>
+              <td class="py-3 px-4 text-ink-muted">支持协议</td>
+              ${picks.map((p) => `<td class="py-3 px-4 font-metric">${p.protocols.join(' / ')}</td>`).join('')}
+            </tr>
+            <tr>
+              <td class="py-3 px-4 text-ink-muted">专属优惠码</td>
+              ${picks.map((p) => `<td class="py-3 px-4 font-metric text-accent font-semibold">${p.promoCode || '—'}</td>`).join('')}
+            </tr>
+            <tr>
+              <td class="py-3 px-4 text-ink-muted">详细评测与入口</td>
+              ${picks
+                .map(
+                  (p) =>
+                    `<td class="py-3 px-4"><div class="flex flex-wrap gap-2"><a href="/reviews/${p.slug}/" class="rounded-lg border border-border px-2.5 py-1 text-xs font-medium text-ink">档案</a><a href="/go/${p.slug}" target="_blank" rel="nofollow sponsored noopener" class="rounded-lg bg-accent px-2.5 py-1 text-xs font-semibold text-white">注册</a></div></td>`
+                )
+                .join('')}
+            </tr>
+          </tbody>
+        </table>
+      `;
+    }
+
+    cmpA?.addEventListener('change', renderCompare);
+    cmpB?.addEventListener('change', renderCompare);
+    cmpC?.addEventListener('change', renderCompare);
+    renderCompare();
+  </script>
+</BaseLayout>

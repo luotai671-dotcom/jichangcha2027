@@ -1,0 +1,67 @@
+{
+  "updatedAt": "2026-12-01",
+  "window": "20:00 - 23:00 CST (晚高峰连续 7 日采样)",
+  "environment": "上海电信 1000M / 北京联通 500M / 广州移动 1000M · 统一 Clash Verge Rev (Mihomo) 内核",
+  "snapshots": [
+    {
+      "id": "aether-relay",
+      "name": "AetherRelay 苍穹专线",
+      "tier": "第一梯队 · IEPL 专线",
+      "regionFocus": "日本 / 新加坡 / 美西原生",
+      "telecomMs": 42,
+      "unicomMs": 48,
+      "mobileMs": 51,
+      "packetLossPct": 0.1,
+      "peakMbps": 680,
+      "aiScore": "100% (Claude/GPT/Gemini)",
+      "status": "good",
+      "reviewSlug": "aether-relay-review",
+      "goSlug": "aether-relay"
+    },
+    {
+      "id": "nordic-transit",
+      "name": "NordicTransit 极光节点",
+      "tier": "第一梯队 · BGP 中转 + 专线",
+      "regionFocus": "香港 / 新加坡 / 台湾 / 欧洲",
+      "telecomMs": 49,
+      "unicomMs": 44,
+      "mobileMs": 55,
+      "packetLossPct": 0.3,
+      "peakMbps": 540,
+      "aiScore": "100% (Claude/GPT/Gemini)",
+      "status": "good",
+      "reviewSlug": "nordic-transit-review",
+      "goSlug": "nordic-transit"
+    },
+    {
+      "id": "atlas-lite",
+      "name": "AtlasLite 轻量云",
+      "tier": "高性价比 · 公网中转",
+      "regionFocus": "香港 / 日本 / 新加坡",
+      "telecomMs": 78,
+      "unicomMs": 69,
+      "mobileMs": 92,
+      "packetLossPct": 1.4,
+      "peakMbps": 265,
+      "aiScore": "ChatGPT/Gemini 稳定 · Claude 偶发人机",
+      "status": "warn",
+      "reviewSlug": "atlas-lite-review",
+      "goSlug": "atlas-lite"
+    },
+    {
+      "id": "sample-budget-d",
+      "name": "VeloxDirect 直连测试组（对照组）",
+      "tier": "直连对照组 · Hysteria2",
+      "regionFocus": "美西 / 日本直连",
+      "telecomMs": 146,
+      "unicomMs": 128,
+      "mobileMs": 174,
+      "packetLossPct": 4.8,
+      "peakMbps": 115,
+      "aiScore": "高风控波动（不建议主力）",
+      "status": "bad",
+      "reviewSlug": "",
+      "goSlug": ""
+    }
+  ]
+}

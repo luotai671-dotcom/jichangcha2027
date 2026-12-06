@@ -1,0 +1,594 @@
+[
+  {
+    "slug": "shadowrocket",
+    "name": "Shadowrocket（小火箭）",
+    "platforms": ["iOS", "iPadOS", "macOS (Apple Silicon)"],
+    "primaryOs": "iOS",
+    "core": "自研多协议内核",
+    "protocols": ["VLESS", "Trojan", "Shadowsocks", "Hysteria2", "VMess"],
+    "price": "一次性买断 $2.99（需外区 Apple ID）",
+    "difficulty": "入门",
+    "estimatedMinutes": 5,
+    "summary": "iOS 生态装机量最高的代理客户端，原生支持 VLESS/Trojan/Hysteria2 与一键订阅导入，内置延迟测试与分流规则。",
+    "aiTips": "在「配置」中启用“代理规则”，并将 OpenAI / Claude 域名分流至新加坡或美西节点，避免触发地区拦截。",
+    "steps": [
+      {
+        "title": "登录外区 App Store 下载",
+        "uiHeader": "App Store · iOS",
+        "uiScreen": "搜索 Shadowrocket（蓝色小火箭图标），确认开发者为 Shadow Launch Technology。",
+        "actionLabel": "已安装 v2.2+",
+        "detail": "国区商店无法搜到，需切换美区/港区 Apple ID 下载。"
+      },
+      {
+        "title": "复制订阅并点击右上角「+」导入",
+        "uiHeader": "首页 · 添加订阅",
+        "uiScreen": "类型选择 Subscribe -> 粘贴机场订阅 URL -> 点击右上角“完成”自动拉取节点。",
+        "actionLabel": "自动更新: 开启",
+        "detail": "建议在设置 -> 订阅中开启“打开时更新”和“自动后台更新”。"
+      },
+      {
+        "title": "连通性测试与选择 AI 节点",
+        "uiHeader": "节点列表 · 延迟测速",
+        "uiScreen": "点击“连通性测试”，优先选择延迟 <80ms 的新加坡/日本/美西节点。",
+        "actionLabel": "延迟: 42 ms",
+        "detail": "使用 ChatGPT / Claude 时建议避开香港节点，选择美西或新加坡专线。"
+      },
+      {
+        "title": "开启首页开关并选择「配置」模式",
+        "uiHeader": "全局路由 · 配置模式",
+        "uiScreen": "全局路由设为「配置（Config）」，打开顶部连接开关，首次需允许添加 VPN 配置。",
+        "actionLabel": "状态: 已连接 ✓",
+        "detail": "配置模式下国内网站直连、海外与 AI 请求自动走代理。"
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Shadowrocket 小火箭连接后国内网站变慢怎么办？",
+        "a": "请检查首页「全局路由」是否为“配置（Config）”而非“代理（Proxy）”。若设为“代理”，所有国内流量也会绕道海外节点。"
+      },
+      {
+        "q": "为什么小火箭导入订阅提示“无效的订阅”？",
+        "a": "通常是未开启代理导致订阅域名被拦截，或复制时多带了空格。可先开启“通过代理更新”或联系机场官网获取备用订阅地址。"
+      }
+    ]
+  },
+  {
+    "slug": "clash-verge-rev",
+    "name": "Clash Verge Rev",
+    "platforms": ["Windows", "macOS", "Linux"],
+    "primaryOs": "Windows / macOS",
+    "core": "Mihomo (Clash.Meta)",
+    "protocols": ["VLESS", "Trojan", "Shadowsocks", "Hysteria2", "TUIC"],
+    "price": "完全免费开源 (GitHub)",
+    "difficulty": "入门",
+    "estimatedMinutes": 6,
+    "summary": "Windows 与 macOS 桌面端主力客户端，内置 Mihomo 内核，支持 TUN 虚拟网卡接管终端/AI IDE 流量与可视化规则覆写。",
+    "aiTips": "使用 Cursor / Claude Code 等桌面 AI 工具时，务必开启侧边栏「TUN 模式」，否则命令行不会走代理。",
+    "steps": [
+      {
+        "title": "从 GitHub Releases 下载对应安装包",
+        "uiHeader": "GitHub · Clash Verge Rev",
+        "uiScreen": "Windows 选 x64-setup.exe；macOS (M系列) 选 aarch64.dmg，Intel 选 x64.dmg。",
+        "actionLabel": "内核: Mihomo",
+        "detail": "安装后在「设置 -> Clash 内核」确认已切换为 Mihomo（Clash.Meta）。"
+      },
+      {
+        "title": "在「订阅」页粘贴链接并导入",
+        "uiHeader": "订阅管理 · 新建配置",
+        "uiScreen": "粘贴机场提供的 Clash 订阅地址 -> 点击「导入」 -> 选中该配置卡片变为激活状态。",
+        "actionLabel": "订阅同步: 成功",
+        "detail": "导入后建议右键配置卡片，设置定时自动更新（如每 12 小时）。"
+      },
+      {
+        "title": "切换「规则」模式并测速选路",
+        "uiHeader": "代理面板 · 规则模式",
+        "uiScreen": "顶部选择「规则 (Rule)」，点击测速闪电图标，为 AI 策略组选定美西或新加坡节点。",
+        "actionLabel": "AI 节点: 45 ms",
+        "detail": "闪电鼠、大佬云等专线机场均内置了分流策略组。"
+      },
+      {
+        "title": "开启「系统代理」与「TUN 模式」",
+        "uiHeader": "核心开关 · 网络接管",
+        "uiScreen": "浏览器使用开启「系统代理」；需要让终端、Cursor、Python SDK 走代理时开启「TUN 模式」。",
+        "actionLabel": "TUN + 代理: ON",
+        "detail": "Windows 初次开启 TUN 模式需以管理员权限安装服务模式（Service Mode）。"
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Clash Verge Rev 与旧版 Clash for Windows 有什么区别？",
+        "a": "旧版 CFW 已停止维护且不支持 VLESS Reality 和 Hysteria2；Clash Verge Rev 持续维护并原生搭载 Mihomo 内核，安全性与协议兼容性全面领先。"
+      }
+    ]
+  },
+  {
+    "slug": "v2rayn",
+    "name": "v2rayN",
+    "platforms": ["Windows", "macOS", "Linux"],
+    "primaryOs": "Windows",
+    "core": "Xray-core / sing-box / Mihomo",
+    "protocols": ["VLESS", "Trojan", "Shadowsocks", "Hysteria2", "VMess"],
+    "price": "完全免费开源 (GitHub)",
+    "difficulty": "进阶",
+    "estimatedMinutes": 7,
+    "summary": "Windows 平台最经典的多核心聚合客户端，最新版已支持 Windows/macOS，对 VLESS Reality 与自定义路由规则支持极佳。",
+    "aiTips": "在「路由设置」中选择“绕过大陆 (Bypass Mainland)”，并在高级设置中开启 Tun 模式即可兼容 AI 终端。",
+    "steps": [
+      {
+        "title": "下载 v2rayN-windows-64-SelfContained 包",
+        "uiHeader": "GitHub · 2dust/v2rayN",
+        "uiScreen": "推荐下载包含运行时与内核的 SelfContained 完整压缩包，解压至英文路径文件夹。",
+        "actionLabel": "核心: Xray + sing-box",
+        "detail": "避免放在中文或桌面带空格的路径，以防内核启动失败。"
+      },
+      {
+        "title": "「订阅分组」中添加机场订阅",
+        "uiHeader": "订阅分组 -> 订阅分组设置",
+        "uiScreen": "点击「添加」 -> 填写备注并粘贴订阅 URL -> 保存后点击「更新全部订阅(不通过代理)」。",
+        "actionLabel": "已拉取节点",
+        "detail": "支持同时识别 V2Ray 与 Clash 订阅格式。"
+      },
+      {
+        "title": "真连接延迟测试与设为活动服务器",
+        "uiHeader": "服务器列表 · Ctrl+R 测速",
+        "uiScreen": "按 Ctrl+A 全选节点 -> 按 Ctrl+R 测试真连接延迟 -> 选中低延迟节点按 Enter 设为活动。",
+        "actionLabel": "真连接: 48 ms",
+        "detail": "真连接测速比纯 TCP Ping 更能反映实际可用性。"
+      },
+      {
+        "title": "底部开启「自动配置系统代理」",
+        "uiHeader": "底部状态栏 · 路由模式",
+        "uiScreen": "系统代理设为「自动配置系统代理」，路由设为「绕过大陆」，按需开启底部「Tun 模式」。",
+        "actionLabel": "系统代理: 已接管",
+        "detail": "若出现无法上网，先检查 Windows 系统时间是否与网络同步。"
+      }
+    ],
+    "faqs": [
+      {
+        "q": "v2rayN 测速全显示超时（-1ms）是什么原因？",
+        "a": "请先校准 Windows 系统时间（误差需小于 30 秒），并确认本地防火墙未拦截 xray.exe 或 sing-box.exe。"
+      }
+    ]
+  },
+  {
+    "slug": "flclash",
+    "name": "FlClash",
+    "platforms": ["Windows", "macOS", "Android", "Linux"],
+    "primaryOs": "Windows / Android",
+    "core": "Mihomo (Clash.Meta)",
+    "protocols": ["VLESS", "Trojan", "Shadowsocks", "Hysteria2"],
+    "price": "完全免费开源 (GitHub)",
+    "difficulty": "入门",
+    "estimatedMinutes": 5,
+    "summary": "基于 Flutter 开发的跨平台 Mihomo 客户端，界面现代简洁、内存占用低，支持 Windows、macOS 与 Android 数据无缝体验。",
+    "aiTips": "在「配置 -> 规则」中确认开启绕过大陆，并通过外部控制或节点组固定 AI 出口。",
+    "steps": [
+      {
+        "title": "下载对应平台 FlClash 安装包",
+        "uiHeader": "FlClash · 跨平台版",
+        "uiScreen": "Windows 选 setup.exe；Android 选 arm64-v8a.apk；macOS 选对应芯片 dmg。",
+        "actionLabel": "UI: Material 3",
+        "detail": "界面逻辑高度统一，手机与电脑上手零学习成本。"
+      },
+      {
+        "title": "在「配置」页面导入订阅 URL",
+        "uiHeader": "配置 -> 右下角 + 号",
+        "uiScreen": "选择「从 URL 导入」 -> 粘贴机场订阅链接 -> 等待拉取并激活配置文件。",
+        "actionLabel": "配置已激活",
+        "detail": "支持自定义更新间隔与本地文件导入。"
+      },
+      {
+        "title": "进入「代理」页测速并选择节点",
+        "uiHeader": "代理 · 策略组视图",
+        "uiScreen": "点击右上角测速按钮，选择“自动选择”或手动指定低延迟专线节点。",
+        "actionLabel": "节点: 44 ms",
+        "detail": "默认支持图标与分组折叠，查找地区节点更直观。"
+      },
+      {
+        "title": "首页点击右下角「启动」按钮",
+        "uiHeader": "仪表盘 · 一键运行",
+        "uiScreen": "桌面端按需开启「系统代理 / 虚拟网卡(TUN)」；Android 端直接点击启动并授权 VPN 权限。",
+        "actionLabel": "运行中 ✓",
+        "detail": "仪表盘可实时查看当前连接流量与延迟曲线。"
+      }
+    ],
+    "faqs": [
+      {
+        "q": "FlClash 和 Clash Verge Rev 在电脑端怎么选？",
+        "a": "FlClash 更轻量且界面与安卓端完全一致；如果需要深度编写 JS 覆写脚本，Clash Verge Rev 功能更丰富。"
+      }
+    ]
+  },
+  {
+    "slug": "clash-mi",
+    "name": "Clash Mi",
+    "platforms": ["Windows", "macOS", "iOS", "Android"],
+    "primaryOs": "iOS / macOS / Windows",
+    "core": "Mihomo (Clash.Meta)",
+    "protocols": ["VLESS", "Trojan", "Shadowsocks", "Hysteria2"],
+    "price": "免费开源（iOS 需外区商店或 TestFlight）",
+    "difficulty": "入门",
+    "estimatedMinutes": 5,
+    "summary": "少有的同时覆盖 Windows、macOS、Android 与 iOS 的全平台 Mihomo 客户端，极简风格，适合多设备统一订阅体验。",
+    "aiTips": "全平台统一采用 Mihomo 规则引擎，同一份机场订阅无需转换即可在手机和电脑同步生效。",
+    "steps": [
+      {
+        "title": "按设备系统获取 Clash Mi",
+        "uiHeader": "全平台客户端 · Clash Mi",
+        "uiScreen": "桌面与安卓从 GitHub 下载；iOS/macOS 用户通过外区 App Store 搜索安装。",
+        "actionLabel": "全端通用",
+        "detail": "支持多语言与深浅色自适应界面。"
+      },
+      {
+        "title": "点击「添加配置」导入订阅",
+        "uiHeader": "配置管理 · URL 导入",
+        "uiScreen": "粘贴机场订阅链接，命名后保存并设为当前启用配置。",
+        "actionLabel": "导入完成",
+        "detail": "内置订阅转换兼容，自动解析 VLESS 与 Trojan 节点。"
+      },
+      {
+        "title": "测速并锁定低延迟地区节点",
+        "uiHeader": "节点选择 · 延迟检测",
+        "uiScreen": "执行一键测速，AI 办公场景优先选择新加坡或美国节点。",
+        "actionLabel": "延迟: 49 ms",
+        "detail": "支持按延迟排序，方便快速挑选最优线路。"
+      },
+      {
+        "title": "开启主开关即可使用",
+        "uiHeader": "首页 · 连接控制",
+        "uiScreen": "保持「规则模式」，打开连接开关并允许系统代理/VPN 权限。",
+        "actionLabel": "已连接 ✓",
+        "detail": "支持分应用代理（Android）与 TUN 接管。"
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Clash Mi 适合新手吗？",
+        "a": "非常适合。它砍掉了繁杂的调试参数，保留了最核心的订阅导入、测速与规则分流功能。"
+      }
+    ]
+  },
+  {
+    "slug": "stash",
+    "name": "Stash",
+    "platforms": ["iOS", "iPadOS", "macOS", "tvOS"],
+    "primaryOs": "iOS / macOS",
+    "core": "Clash 兼容自研引擎",
+    "protocols": ["VLESS", "Trojan", "Shadowsocks", "Hysteria2", "VMess"],
+    "price": "一次性买断 $3.99（外区 App Store）",
+    "difficulty": "进阶",
+    "estimatedMinutes": 6,
+    "summary": "苹果生态下原生兼容 Clash YAML 配置文件的标杆客户端，支持 iOS、macOS 与 Apple TV 跨设备 iCloud 同步。",
+    "aiTips": "支持覆写（Override）脚本，可直接套用现成的 OpenAI/Claude 分流规则，适合苹果全家桶用户。",
+    "steps": [
+      {
+        "title": "外区 App Store 购买安装 Stash",
+        "uiHeader": "App Store · iOS / macOS",
+        "uiScreen": "一次购买可覆盖 iPhone、iPad 与 Apple TV，macOS 端体验同样原生流畅。",
+        "actionLabel": "iCloud 同步",
+        "detail": "适合苹果全家桶用户统一管理规则。"
+      },
+      {
+        "title": "直接导入 Clash 订阅链接",
+        "uiHeader": "设置 -> 配置文件 -> 从 URL 下载",
+        "uiScreen": "无需任何格式转换，直接粘贴机场的 Clash 订阅链接并设为当前配置。",
+        "actionLabel": "YAML 解析成功",
+        "detail": "原生完整支持 Mihomo/Clash.Meta 规则集语法。"
+      },
+      {
+        "title": "在「策略组」中测速与选点",
+        "uiHeader": "策略组 · 智能测速",
+        "uiScreen": "进入节点策略组执行测速，为 AI 与流媒体分组选择专属节点。",
+        "actionLabel": "已选定节点",
+        "detail": "支持自动测速（url-test）与故障转移（fallback）。"
+      },
+      {
+        "title": "点击首页「启动」连接",
+        "uiHeader": "仪表盘 · 实时流量监控",
+        "uiScreen": "开启顶部开关，可在仪表盘实时查看每个请求命中的分流规则与延迟。",
+        "actionLabel": "连接正常 ✓",
+        "detail": "内置网络诊断与 MITM 抓包工具。"
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Stash 和 Shadowrocket 小火箭怎么选？",
+        "a": "如果机场主要提供 Clash 订阅且你有多台苹果设备，Stash 的原生 YAML 与 iCloud 同步体验更好；若追求轻量通用，选 Shadowrocket。"
+      }
+    ]
+  },
+  {
+    "slug": "surge",
+    "name": "Surge",
+    "platforms": ["iOS", "iPadOS", "macOS", "tvOS"],
+    "primaryOs": "macOS / iOS",
+    "core": "Surge 自研高性能引擎",
+    "protocols": ["VLESS", "Trojan", "Shadowsocks", "Hysteria2", "Snell"],
+    "price": "专业授权买断（iOS $49.99 / Mac 订阅制）",
+    "difficulty": "专业",
+    "estimatedMinutes": 10,
+    "summary": "苹果生态性能最强、网络调试与自动化能力最顶尖的专业网络工具，适合重度开发者与极客团队。",
+    "aiTips": "可通过「增强模式 (Enhanced Mode)」接管 Mac 全系统终端、Docker 与 AI IDE，延迟控制极佳。",
+    "steps": [
+      {
+        "title": "安装 Surge Mac / iOS 并激活授权",
+        "uiHeader": "Surge 5 · 专业网络工具",
+        "uiScreen": "Mac 版从官网下载，iOS 版从外区 App Store 下载。",
+        "actionLabel": "增强模式就绪",
+        "detail": "支持多设备授权管理与 Ponte 异地组网。"
+      },
+      {
+        "title": "导入托管配置或转换后的节点列表",
+        "uiHeader": "配置管理 · 从 URL 安装",
+        "uiScreen": "在配置菜单选择「从 URL 安装」，粘贴机场提供的 Surge 专用托管订阅链接。",
+        "actionLabel": "托管配置已更新",
+        "detail": "若机场未直接提供 Surge 链接，可通过面板内转换功能生成。"
+      },
+      {
+        "title": "配置规则与 AI 策略组分流",
+        "uiHeader": "策略组 · 精确分流",
+        "uiScreen": "在策略组为 OpenAI/Claude 绑定美西/新加坡节点，并开启并发测速。",
+        "actionLabel": "基准延迟: 39ms",
+        "detail": "支持按域名、进程名、Wi-Fi SSID 自动切换策略。"
+      },
+      {
+        "title": "开启「系统代理」与「增强模式」",
+        "uiHeader": "菜单栏 · 全局接管",
+        "uiScreen": "开发用户建议在 Mac 菜单栏同时开启“设为系统代理”与“增强模式”。",
+        "actionLabel": "Enhanced: ON",
+        "detail": "增强模式下可接管所有命令行与非代理感知应用。"
+      }
+    ],
+    "faqs": [
+      {
+        "q": "普通用户需要购买价格较高的 Surge 吗？",
+        "a": "日常使用推荐免费的 Clash Verge Rev（Mac）或 $2.99 的小火箭（iOS）即可；仅当你需要高级网络抓包、复杂脚本模块或增强模式开发时才建议上 Surge。"
+      }
+    ]
+  },
+  {
+    "slug": "loon",
+    "name": "Loon",
+    "platforms": ["iOS", "iPadOS", "tvOS"],
+    "primaryOs": "iOS",
+    "core": "Loon 自研引擎",
+    "protocols": ["VLESS", "Trojan", "Shadowsocks", "Hysteria2", "VMess"],
+    "price": "一次性买断 $5.99（外区 App Store）",
+    "difficulty": "进阶",
+    "estimatedMinutes": 6,
+    "summary": "iOS 平台极受欢迎的轻量规则代理与脚本插件工具，插件生态丰富，界面直观且省电。",
+    "aiTips": "内置丰富的社区插件库，可一键安装流媒体解锁检测与 AI 域名分流规则集。",
+    "steps": [
+      {
+        "title": "外区 App Store 下载 Loon",
+        "uiHeader": "App Store · iOS / tvOS",
+        "uiScreen": "搜索 Loon 并完成下载，支持 iCloud 同步订阅与插件。",
+        "actionLabel": "轻量省电",
+        "detail": "界面逻辑清晰，支持自定义节点测速图标。"
+      },
+      {
+        "title": "在「配置 -> 订阅」中添加节点",
+        "uiHeader": "配置 -> 节点订阅",
+        "uiScreen": "点击右上角「+」，粘贴机场提供的 Loon 订阅或通用订阅地址。",
+        "actionLabel": "节点已导入",
+        "detail": "可设置自动更新周期与节点过滤正则。"
+      },
+      {
+        "title": "导入分流规则与插件",
+        "uiHeader": "规则与插件中心",
+        "uiScreen": "在分流规则中引用 OpenAI/Anthropic 规则集，并指向稳定海外策略组。",
+        "actionLabel": "AI 分流生效",
+        "detail": "支持一键检测 Netflix、ChatGPT 解锁状态。"
+      },
+      {
+        "title": "切换「分流模式」并打开开关",
+        "uiHeader": "首页 · 运行模式",
+        "uiScreen": "底部选择「分流模式」，打开右上角连接开关并授权 VPN。",
+        "actionLabel": "运行中 ✓",
+        "detail": "可在最近请求中实时排查未命中规则的域名。"
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Loon 支持最新的 VLESS 协议吗？",
+        "a": "支持。最新版 Loon 已完整支持 VLESS、Trojan、Hysteria2 等主流现代协议。"
+      }
+    ]
+  },
+  {
+    "slug": "hiddify",
+    "name": "Hiddify",
+    "platforms": ["Windows", "macOS", "iOS", "Android", "Linux"],
+    "primaryOs": "全平台通用",
+    "core": "sing-box",
+    "protocols": ["VLESS", "Trojan", "Shadowsocks", "Hysteria2", "TUIC"],
+    "price": "完全免费开源（无广告）",
+    "difficulty": "入门",
+    "estimatedMinutes": 4,
+    "summary": "基于 sing-box 内核的全平台开源客户端，界面极度简洁、一键连接，对 VLESS Reality 与 Hysteria2 兼容性极佳。",
+    "aiTips": "在「配置选项」中将地区设为“中国 (China)”，即可自动开启国内外智能分流，无需手动写规则。",
+    "steps": [
+      {
+        "title": "按系统安装 Hiddify 客户端",
+        "uiHeader": "Hiddify · 开源全平台",
+        "uiScreen": "Windows/Mac/Android 从 GitHub 下载；iOS 从外区 App Store 免费获取。",
+        "actionLabel": "核心: sing-box",
+        "detail": "全平台完全免费无内购。"
+      },
+      {
+        "title": "点击首页「+ 新的配置」导入",
+        "uiHeader": "首页 · 从剪贴板添加",
+        "uiScreen": "先复制机场订阅链接，再点击 Hiddify 首页「从剪贴板添加」自动识别。",
+        "actionLabel": "导入成功",
+        "detail": "同时兼容通用订阅、Clash 与 sing-box 格式。"
+      },
+      {
+        "title": "设置地区分流规则",
+        "uiHeader": "设置 -> 地区: China",
+        "uiScreen": "确认地区选为中国，自动实现国内直连、海外与 AI 流量走代理。",
+        "actionLabel": "智能分流: ON",
+        "detail": "支持 TUN 模式（VPN）与系统代理模式切换。"
+      },
+      {
+        "title": "点击中央大圆按钮一键连接",
+        "uiHeader": "连接状态 · 实时延迟",
+        "uiScreen": "点击中央按钮连接后，可在底部「代理」栏自由切换各国节点。",
+        "actionLabel": "已连接 ✓",
+        "detail": "适合零基础新手快速上手。"
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Hiddify 在 iOS 上也是免费的吗？",
+        "a": "是的，Hiddify 在外区 App Store 免费提供，无需付费买断。"
+      }
+    ]
+  },
+  {
+    "slug": "karing",
+    "name": "Karing",
+    "platforms": ["Windows", "macOS", "iOS", "Android", "tvOS"],
+    "primaryOs": "全平台通用",
+    "core": "sing-box",
+    "protocols": ["VLESS", "Trojan", "Shadowsocks", "Hysteria2"],
+    "price": "免费开源（iOS 免费下载）",
+    "difficulty": "入门",
+    "estimatedMinutes": 5,
+    "summary": "基于 sing-box 的新一代规则聚合客户端，支持同时合并多家机场订阅，并在所有桌面与移动端免费使用。",
+    "aiTips": "支持“订阅组合 + 规则分流”，可以把闪电鼠（主力）与备用机场合并到一个配置中自动故障切换。",
+    "steps": [
+      {
+        "title": "安装对应平台 Karing 客户端",
+        "uiHeader": "Karing · 全端通用",
+        "uiScreen": "Windows/Mac/Android 从 GitHub 下载；iOS/tvOS 在外区 App Store 免费安装。",
+        "actionLabel": "多订阅聚合",
+        "detail": "新手向导非常友好，首次打开提供向导配置。"
+      },
+      {
+        "title": "在「添加配置」中粘贴订阅链接",
+        "uiHeader": "配置管理 · 添加订阅",
+        "uiScreen": "支持直接粘贴 Clash、V2Ray 或 sing-box 订阅链接。",
+        "actionLabel": "自动转换",
+        "detail": "可同时添加多条机场订阅做冗余备份。"
+      },
+      {
+        "title": "选择节点与启用内置分流规则",
+        "uiHeader": "分流规则 · 一键启用",
+        "uiScreen": "在设置中启用自带的“去广告/AI/流媒体”分流规则集，无需手工编写。",
+        "actionLabel": "规则已就绪",
+        "detail": "支持对特定 App（如 ChatGPT）指定固定地区节点。"
+      },
+      {
+        "title": "点击首页开关连接",
+        "uiHeader": "首页 · 连接控制",
+        "uiScreen": "保持「规则」模式，打开开关即可开始使用。",
+        "actionLabel": "运行中 ✓",
+        "detail": "支持 iCloud/WebDAV 跨设备备份配置。"
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Karing 的核心优势是什么？",
+        "a": "全平台免费（包括 iOS），且支持把多家机场的订阅合并管理，非常适合“主力 + 备用”组合用户。"
+      }
+    ]
+  },
+  {
+    "slug": "v2rayng",
+    "name": "v2rayNG",
+    "platforms": ["Android"],
+    "primaryOs": "Android",
+    "core": "Xray-core",
+    "protocols": ["VLESS", "Trojan", "Shadowsocks", "Hysteria2", "VMess"],
+    "price": "完全免费开源 (GitHub / Google Play)",
+    "difficulty": "入门",
+    "estimatedMinutes": 4,
+    "summary": "Android 安卓平台最稳定、最省电的开源主力客户端，原生搭载 Xray-core，几乎兼容所有安卓机型与电视盒子。",
+    "aiTips": "在「设置 -> 预定义规则」中选择“绕过局域网及大陆地址”，并在分应用代理中按需勾选。",
+    "steps": [
+      {
+        "title": "下载 v2rayNG arm64-v8a 安装包",
+        "uiHeader": "GitHub · 2dust/v2rayNG",
+        "uiScreen": "现代安卓手机下载 arm64-v8a.apk 或 universal.apk 安装。",
+        "actionLabel": "轻量省电",
+        "detail": "老牌开源项目，无任何广告与多余权限。"
+      },
+      {
+        "title": "左上角菜单「订阅分组设置」导入",
+        "uiHeader": "订阅分组 -> 右上角 + 号",
+        "uiScreen": "填写备注并粘贴机场通用订阅地址 -> 保存后点击右上角“更新订阅”。",
+        "actionLabel": "节点已加载",
+        "detail": "注意不要误选需要转换的 Clash 专属格式。"
+      },
+      {
+        "title": "测试全部配置真连接延迟",
+        "uiHeader": "右上角菜单 · 真连接测试",
+        "uiScreen": "点击“测试全部配置真连接”，选中延迟最低的新加坡/美西节点。",
+        "actionLabel": "真连接: 46ms",
+        "detail": "也可在设置中开启“分应用代理”，仅让特定海外 App 走代理。"
+      },
+      {
+        "title": "点击右下角圆形按钮启动 VPN",
+        "uiHeader": "主界面 · 启动连接",
+        "uiScreen": "点击右下角按钮并允许系统的 VPN 连接请求，状态栏出现钥匙图标即成功。",
+        "actionLabel": "已连接 ✓",
+        "detail": "点击底部状态栏可实时测试“真连接是否通畅”。"
+      }
+    ],
+    "faqs": [
+      {
+        "q": "安卓手机用 v2rayNG 还是 FlClash 更好？",
+        "a": "如果机场主要提供 Clash 订阅规则，选 FlClash 更省心；如果追求极致省电、稳定与原生 VLESS 支持，选 v2rayNG。"
+      }
+    ]
+  },
+  {
+    "slug": "sing-box",
+    "name": "sing-box 官方客户端",
+    "platforms": ["Windows", "macOS", "iOS", "Android"],
+    "primaryOs": "iOS / macOS / Android",
+    "core": "sing-box 原生内核",
+    "protocols": ["VLESS", "Trojan", "Shadowsocks", "Hysteria2", "TUIC"],
+    "price": "完全免费开源（App Store / GitHub）",
+    "difficulty": "专业",
+    "estimatedMinutes": 8,
+    "summary": "新一代高性能通用代理内核的官方图形客户端（SFI / SFM / SFA），原生支持全协议栈与极低内存占用。",
+    "aiTips": "适合直接导入机场提供的 sing-box JSON 订阅配置文件，规则匹配速度极快。",
+    "steps": [
+      {
+        "title": "安装对应平台官方客户端",
+        "uiHeader": "sing-box · SFI / SFM / SFA",
+        "uiScreen": "iOS/macOS 在外区 App Store 免费下载 sing-box；Android 下载 SFA APK。",
+        "actionLabel": "原生内核",
+        "detail": "官方极简客户端，无第三方魔改。"
+      },
+      {
+        "title": "在「Profiles」中导入 Remote 订阅",
+        "uiHeader": "Profiles -> New Profile",
+        "uiScreen": "Type 选择 Remote -> 粘贴机场提供的 sing-box 订阅 URL -> 点击 Create。",
+        "actionLabel": "JSON 解析成功",
+        "detail": "若机场仅提供 Clash/V2Ray 订阅，推荐使用 Karing 或 Hiddify。"
+      },
+      {
+        "title": "在「Groups」中切换与测速节点",
+        "uiHeader": "Groups · 节点组",
+        "uiScreen": "进入对应策略组，执行 URLTest 测速并选定低延迟专线节点。",
+        "actionLabel": "延迟: 41 ms",
+        "detail": "支持查看实时连接日志与 DNS 解析轨迹。"
+      },
+      {
+        "title": "在「Dashboard」开启 Enable 开关",
+        "uiHeader": "Dashboard · 状态监控",
+        "uiScreen": "打开 Enable 开关并允许添加 VPN 配置，即可实时监控上下行速率。",
+        "actionLabel": "运行中 ✓",
+        "detail": "内存占用极低，适合长期后台挂载。"
+      }
+    ],
+    "faqs": [
+      {
+        "q": "为什么我把 Clash 订阅导入 sing-box 官方版会报错？",
+        "a": "sing-box 官方客户端只识别标准 sing-box JSON 格式。如果机场没有提供 sing-box 专用订阅，请改用内置自动转换的 Hiddify 或 Karing。"
+      }
+    ]
+  }
+]

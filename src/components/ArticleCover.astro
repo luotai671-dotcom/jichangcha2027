@@ -1,0 +1,45 @@
+---
+interface Props {
+  title: string;
+  category: string;
+  metricLabel?: string;
+  metricValue?: string;
+  subtitle?: string;
+}
+
+const { title, category, metricLabel, metricValue, subtitle } = Astro.props;
+---
+
+<div class="relative overflow-hidden rounded-2xl border border-border bg-surface p-6 sm:p-8 shadow-xs">
+  <div
+    class="pointer-events-none absolute inset-0 opacity-45"
+    style="background-image: radial-gradient(#D6CEC2 1px, transparent 1px); background-size: 20px 20px;"
+  ></div>
+  <div class="pointer-events-none absolute -right-12 -top-12 h-48 w-48 rounded-full bg-accent/10 blur-2xl"></div>
+
+  <div class="relative z-10 flex flex-col gap-4">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <span class="inline-flex items-center gap-1.5 rounded-full bg-accent-soft px-3 py-1 text-xs font-medium text-accent-hover border border-accent/20">
+        <span class="h-1.5 w-1.5 rounded-full bg-accent"></span>
+        {category}
+      </span>
+
+      {metricLabel && metricValue && (
+        <div class="inline-flex items-center gap-2 rounded-lg bg-canvas-alt px-3 py-1.5 border border-border">
+          <span class="text-xs text-ink-muted">{metricLabel}</span>
+          <span class="font-metric text-sm font-semibold text-ink">{metricValue}</span>
+        </div>
+      )}
+    </div>
+
+    <h1 class="font-editorial text-2xl sm:text-3xl lg:text-[2.1rem] font-bold leading-snug text-ink">
+      {title}
+    </h1>
+
+    {subtitle && (
+      <p class="text-sm sm:text-base text-ink-muted max-w-3xl leading-relaxed">
+        {subtitle}
+      </p>
+    )}
+  </div>
+</div>

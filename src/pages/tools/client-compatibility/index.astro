@@ -1,0 +1,183 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import TldrCard from '../../../components/TldrCard.astro';
+import FaqSection from '../../../components/FaqSection.astro';
+import TelegramBanner from '../../../components/TelegramBanner.astro';
+import clients from '../../../data/clients.json';
+import { SITE } from '../../../config/site';
+
+const faqs = [
+  {
+    q: '为什么旧版 Clash for Windows 无法导入或连接 2027 年的新机场？',
+    a: 'Clash for Windows 已于 2023 年底停止维护，其内置旧版内核不支持 VLESS Reality、Hysteria2 等现代协议，且存在已知安全漏洞。请统一更换为 Clash Verge Rev、FlClash 或 Clash Mi。',
+  },
+  {
+    q: 'Windows、macOS、iOS、Android 分别最推荐哪一款客户端？',
+    a: 'Windows 与 macOS 首选免费开源的 Clash Verge Rev；iOS 首选 Shadowrocket 小火箭（或免费开源的 Hiddify/Karing）；Android 首选 v2rayNG 或 FlClash。',
+  },
+  {
+    q: '订阅格式不兼容（例如机场只给 Clash 链接，但我想用 v2rayNG）怎么办？',
+    a: '大多数现代机场后台已直接提供通用订阅与 Clash 订阅双链接；或直接选用内置多格式自动解析的 Hiddify、Karing 与新版 v2rayN。',
+  },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: '2027 代理客户端兼容性查询与软件选型矩阵',
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'Windows, macOS, iOS, Android, Linux',
+    url: `${SITE.url}/tools/client-compatibility/`,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+];
+---
+
+<BaseLayout
+  title="2027 客户端兼容性查询：Clash / 小火箭 / v2rayN / sing-box 全协议支持矩阵"
+  description="按 Windows、macOS、iOS、Android 系统查询 12 款主流代理软件对 VLESS、Trojan、Hysteria2 协议与机场订阅的兼容情况，附图文配置入口。"
+  jsonLd={jsonLd}
+>
+  <article class="mx-auto max-w-6xl px-4 py-10 sm:px-6 space-y-10">
+    <nav class="text-xs text-ink-muted flex items-center gap-2" aria-label="面包屑导航">
+      <a href="/" class="hover:text-accent">首页</a>
+      <span>/</span>
+      <a href="/tools/" class="hover:text-accent">决策工具</a>
+      <span>/</span>
+      <span class="text-ink">全平台客户端兼容查询</span>
+    </nav>
+
+    <div class="max-w-3xl space-y-3">
+      <div class="font-metric text-xs uppercase tracking-wider text-accent font-semibold">
+        CLIENT COMPATIBILITY MATRIX · 12 APPS
+      </div>
+      <h1 class="font-editorial text-3xl sm:text-4xl font-bold text-ink">
+        全平台客户端兼容性查询与软件选型百科
+      </h1>
+      <p class="text-sm sm:text-base text-ink-muted leading-relaxed">
+        快速查询 Windows、macOS、iOS、Android 各大主流代理客户端的底层内核、协议兼容性（VLESS / Trojan / Hysteria2）、授权方式及图文配置入口。
+      </p>
+    </div>
+
+    <TldrCard
+      summary="2027 年选购客户端认准 Mihomo（Clash.Meta）与 sing-box / Xray 三大现代内核：PC 端用 Clash Verge Rev / v2rayN，苹果手机用 Shadowrocket / Stash / Karing，安卓用 v2rayNG / FlClash。"
+      updatedAt="2026-12-06"
+    />
+
+    <!-- Interactive Client Compatibility Filter -->
+    <section class="lab-card p-6 sm:p-8 space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <h2 class="font-editorial text-xl font-bold text-ink">按操作系统与协议实时查询</h2>
+        <div class="flex flex-wrap gap-2" id="client-os-tabs">
+          {['all', 'Windows', 'macOS', 'iOS', 'Android'].map((os) => (
+            <button
+              type="button"
+              data-os={os}
+              class={`c-os-tab rounded-full border px-3.5 py-1 text-xs font-medium transition cursor-pointer ${
+                os === 'all'
+                  ? 'bg-accent text-white border-accent'
+                  : 'bg-canvas text-ink-muted border-border hover:border-accent hover:text-accent'
+              }`}
+            >
+              {os === 'all' ? '全部平台 (12)' : os}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div class="overflow-x-auto rounded-xl border border-border">
+        <table class="w-full min-w-[720px] text-left border-collapse text-sm">
+          <thead>
+            <tr class="bg-canvas-alt border-b border-border text-xs text-ink-muted">
+              <th class="py-3 px-4 font-semibold">客户端名称</th>
+              <th class="py-3 px-4 font-semibold">支持系统</th>
+              <th class="py-3 px-4 font-semibold">底层内核</th>
+              <th class="py-3 px-4 font-semibold">支持协议</th>
+              <th class="py-3 px-4 font-semibold">获取方式</th>
+              <th class="py-3 px-4 font-semibold text-right">图文教程</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-border" id="client-compat-tbody">
+            {clients.map((c) => (
+              <tr class="compat-row hover:bg-canvas-alt/50" data-platforms={c.platforms.join(',')}>
+                <td class="py-3.5 px-4 font-semibold text-ink">{c.name}</td>
+                <td class="py-3.5 px-4 text-xs text-ink-muted">{c.platforms.join(' / ')}</td>
+                <td class="py-3.5 px-4 font-metric text-xs text-ink">{c.core}</td>
+                <td class="py-3.5 px-4 font-metric text-xs text-good">{c.protocols.join(' / ')}</td>
+                <td class="py-3.5 px-4 text-xs text-ink-muted">{c.price}</td>
+                <td class="py-3.5 px-4 text-right">
+                  <a href={`/guides/${c.slug}/`} class="rounded-lg bg-accent-soft px-3 py-1 text-xs font-semibold text-accent hover:bg-accent hover:text-white transition-colors">
+                    查看教程 →
+                  </a>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Deep SEO Content: Software Selection Guide -->
+    <section class="prose-lab lab-card p-6 sm:p-8">
+      <h2>一、 各平台主流软件深度对比与选型建议</h2>
+
+      <h3>1. Windows / macOS 桌面端：Clash Verge Rev vs FlClash vs v2rayN</h3>
+      <p>
+        桌面端用户首选基于 <strong>Mihomo（Clash.Meta）</strong> 内核的 <a href="/guides/clash-verge-rev/" class="text-accent hover:underline">Clash Verge Rev</a>，它拥有最完善的 TUN 虚拟网卡模式与 JS/YAML 覆写脚本能力，能直接解决 Cursor、Claude Code、Git 等终端工具的代理需求。若你追求更轻量的跨平台界面，可选 <a href="/guides/flclash/" class="text-accent hover:underline">FlClash</a>；若偏好原生 Xray 核心与真连接测速，推荐 <a href="/guides/v2rayn/" class="text-accent hover:underline">v2rayN</a>。
+      </p>
+
+      <h3>2. iOS 苹果端：Shadowrocket（小火箭） vs Stash vs Surge vs Loon</h3>
+      <p>
+        苹果手机装机量最高的是性价比买断制神器 <a href="/guides/shadowrocket/" class="text-accent hover:underline">Shadowrocket（小火箭）</a>（$2.99）；如果你同时拥有 Mac、iPad 与 Apple TV 并希望通过 iCloud 同步 Clash YAML 配置，建议选 <a href="/guides/stash/" class="text-accent hover:underline">Stash</a> 或 <a href="/guides/loon/" class="text-accent hover:underline">Loon</a>；极客开发者可考虑专业级的 <a href="/guides/surge/" class="text-accent hover:underline">Surge</a>；若暂无外区付费方式，外区免费开源的 <a href="/guides/karing/" class="text-accent hover:underline">Karing</a> 与 <a href="/guides/hiddify/" class="text-accent hover:underline">Hiddify</a> 同样稳定好用。
+      </p>
+
+      <h3>3. Android 安卓端：v2rayNG vs FlClash vs Clash Mi</h3>
+      <p>
+        安卓手机讲究省电与后台保活。原生轻量首选 <a href="/guides/v2rayng/" class="text-accent hover:underline">v2rayNG</a>，支持分应用代理；如果习惯 Clash 策略组视图，推荐使用 <a href="/guides/flclash/" class="text-accent hover:underline">FlClash</a> 或全平台统一的 <a href="/guides/clash-mi/" class="text-accent hover:underline">Clash Mi</a>。
+      </p>
+
+      <h2>二、 客户端与协议兼容性避坑清单</h2>
+      <ul>
+        <li><strong>确认机场订阅格式与客户端对应</strong>：Clash 系软件使用 Clash YAML 订阅，v2rayN/v2rayNG 可用通用订阅，sing-box 官方版仅认 JSON 订阅。</li>
+        <li><strong>23 家专线全系支持 VLESS</strong>：本站收录的 <a href="/reviews/shandianshu/" class="text-accent hover:underline">闪电鼠</a>、<a href="/reviews/dalaoyun/" class="text-accent hover:underline">大佬云</a> 等 23 家品牌均已支持 <code>VLESS</code>，上表 12 款客户端全部原生兼容。</li>
+      </ul>
+    </section>
+
+    <FaqSection faqs={faqs} />
+    <TelegramBanner />
+  </article>
+
+  <script>
+    const tabs = document.querySelectorAll<HTMLButtonElement>('.c-os-tab');
+    const rows = document.querySelectorAll<HTMLElement>('.compat-row');
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const os = tab.dataset.os || 'all';
+        tabs.forEach((t) => {
+          const active = t === tab;
+          t.className = `c-os-tab rounded-full border px-3.5 py-1 text-xs font-medium transition cursor-pointer ${
+            active
+              ? 'bg-accent text-white border-accent'
+              : 'bg-canvas text-ink-muted border-border hover:border-accent hover:text-accent'
+          }`;
+        });
+
+        rows.forEach((row) => {
+          const plats = row.dataset.platforms || '';
+          const show = os === 'all' || plats.includes(os);
+          row.style.display = show ? '' : 'none';
+        });
+      });
+    });
+  </script>
+</BaseLayout>

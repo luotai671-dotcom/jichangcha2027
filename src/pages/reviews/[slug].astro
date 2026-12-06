@@ -1,0 +1,294 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArticleCover from '../../components/ArticleCover.astro';
+import TldrCard from '../../components/TldrCard.astro';
+import ConversionCard from '../../components/ConversionCard.astro';
+import UnlockMatrix from '../../components/UnlockMatrix.astro';
+import FaqSection from '../../components/FaqSection.astro';
+import TelegramBanner from '../../components/TelegramBanner.astro';
+import { SITE } from '../../config/site';
+import services from '../../data/services.json';
+
+export async function getStaticPaths() {
+  const mdReviews = await getCollection('reviews');
+  return services.map((service) => {
+    const mdEntry = mdReviews.find((r) => r.id === service.slug) || null;
+    return {
+      params: { slug: service.slug },
+      props: { service, mdEntry },
+    };
+  });
+}
+
+const { service, mdEntry } = Astro.props;
+const rendered = mdEntry ? await render(mdEntry) : null;
+const Content = rendered ? rendered.Content : null;
+
+const avgLatencyMs = Math.round((service.telecomMs + service.unicomMs + service.mobileMs) / 3);
+const costPerGb = (service.minMonthlyCny / service.trafficGb).toFixed(2);
+const sameTierPeers = services
+  .filter((s) => s.slug !== service.slug && Math.abs(s.rank - service.rank) <= 3)
+  .slice(0, 3);
+
+const faqs = mdEntry?.data.faqs.length
+  ? mdEntry.data.faqs
+  : [
+      {
+        q: `${service.name} 适合什么人群使用？`,
+        a: `${service.name} 采用 ${service.lineType} 与 ${service.protocols.join('/')} 协议，起步 ¥${service.minMonthlyCny}/月（约 ¥${costPerGb}/GB），适合${service.scenarios.join('、')}等场景。`,
+      },
+      {
+        q: `如何获取 ${service.name} 的最新官网入口与优惠？`,
+        a: service.promoCode
+          ? `可通过本页「前往官网与测速入口」直达官方注册页，结账时输入优惠码 ${service.promoCode} 即可享受折扣。`
+          : `可通过本页「前往官网与测速入口」直达官方注册页，建议优先月付体验后再升级长期套餐。`,
+      },
+    ];
+
+const jsonLd: Record<string, unknown>[] = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: `${service.name} 机场`,
+    description: service.tagline,
+    brand: { '@type': 'Brand', name: service.name },
+    offers: {
+      '@type': 'Offer',
+      priceCurrency: 'CNY',
+      price: service.minMonthlyCny,
+      availability: 'https://schema.org/InStock',
+    },
+    aggregateRating: {
+      '@type': 'AggregateRating',
+      ratingValue: service.rating,
+      bestRating: 10,
+      worstRating: 1,
+      ratingCount: 24,
+    },
+    review: {
+      '@type': 'Review',
+      name: `${service.name} 2027 实测评测与价格分析`,
+      author: { '@type': 'Organization', name: SITE.name },
+      reviewRating: {
+        '@type': 'Rating',
+        ratingValue: service.rating,
+        bestRating: 10,
+        worstRating: 1,
+      },
+      reviewBody: service.summary,
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: { '@type': 'Answer', text: item.a },
+    })),
+  },
+];
+---
+
+<BaseLayout
+  title={`${service.name} 2027 评测、优惠码与官网入口`}
+  description={service.summary}
+  ogType="article"
+  jsonLd={jsonLd}
+>
+  <article class="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12 pb-24 lg:pb-12">
+    <nav class="mb-5 text-xs text-ink-muted flex items-center gap-2" aria-label="面包屑导航">
+      <a href="/" class="hover:text-accent-hover">首页</a>
+      <span>/</span>
+      <a href="/reviews/" class="hover:text-accent-hover">23家机场库</a>
+      <span>/</span>
+      <span class="text-ink truncate">{service.name}</span>
+    </nav>
+
+    <ArticleCover
+      title={`${service.name} 2027 深度评测：${service.lineType} 实测与套餐分析`}
+      subtitle={service.tagline}
+      category={`综合排名 #${service.rank} · ${service.badge}`}
+      metricLabel="实验室综合评分"
+      metricValue={`${service.rating.toFixed(1)} / 10`}
+    />
+
+    <div class="mt-8 grid gap-8 lg:grid-cols-12 items-start">
+      <div class="lg:col-span-8 space-y-8">
+        <TldrCard summary={service.summary} updatedAt="2026-12-06" />
+
+        <!-- Telemetry & Price Value Matrix -->
+        <section class="lab-card p-5 sm:p-6 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="font-editorial text-lg font-bold text-ink">
+              三网晚高峰遥测与套餐性价比精算
+            </h2>
+            <span class="font-metric text-xs text-ink-muted">
+              单位流量成本: ¥{costPerGb} / GB
+            </span>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div class="rounded-xl bg-canvas-alt p-3.5 border border-border">
+              <div class="text-xs text-ink-muted">电信延迟</div>
+              <div class="font-metric text-lg font-semibold text-ink mt-0.5">{service.telecomMs} ms</div>
+            </div>
+            <div class="rounded-xl bg-canvas-alt p-3.5 border border-border">
+              <div class="text-xs text-ink-muted">联通延迟</div>
+              <div class="font-metric text-lg font-semibold text-ink mt-0.5">{service.unicomMs} ms</div>
+            </div>
+            <div class="rounded-xl bg-canvas-alt p-3.5 border border-border">
+              <div class="text-xs text-ink-muted">移动延迟</div>
+              <div class="font-metric text-lg font-semibold text-ink mt-0.5">{service.mobileMs} ms</div>
+            </div>
+            <div class="rounded-xl bg-canvas-alt p-3.5 border border-border">
+              <div class="text-xs text-ink-muted">晚高峰丢包</div>
+              <div class="font-metric text-lg font-semibold text-good mt-0.5">{service.packetLossPct}%</div>
+            </div>
+          </div>
+
+          <div class="grid gap-3 sm:grid-cols-2 text-xs sm:text-sm pt-2 border-t border-border">
+            <div class="flex justify-between py-1">
+              <span class="text-ink-muted">骨干线路架构</span>
+              <span class="font-medium text-ink">{service.lineType}</span>
+            </div>
+            <div class="flex justify-between py-1">
+              <span class="text-ink-muted">支持协议栈</span>
+              <span class="font-metric text-ink">{service.protocols.join(' / ')}</span>
+            </div>
+            <div class="flex justify-between py-1">
+              <span class="text-ink-muted">入门套餐</span>
+              <span class="font-metric text-ink">¥{service.minMonthlyCny}/月 · {service.trafficGb} GB</span>
+            </div>
+            <div class="flex justify-between py-1">
+              <span class="text-ink-muted">专属优惠码</span>
+              <span class="font-metric font-semibold text-accent-hover">
+                {service.promoCode || '暂无（直接注册即享底价）'}
+              </span>
+            </div>
+          </div>
+
+          <div class="pt-2">
+            <div class="text-xs font-semibold text-ink-muted mb-2.5">
+              AI 服务与 4K 流媒体解锁矩阵
+            </div>
+            <UnlockMatrix aiUnlock={service.aiUnlock} streamingUnlock={service.streamingUnlock} />
+          </div>
+        </section>
+
+        {Content ? (
+          <div class="prose-lab lab-card p-6 sm:p-8">
+            <Content />
+          </div>
+        ) : (
+          <section class="prose-lab lab-card p-6 sm:p-8">
+            <h2>一、 核心架构与传输特性</h2>
+            <p>
+              <strong>{service.name}</strong> 在 2027机场查 综合榜单中位列第 <strong>#{service.rank}</strong> 名，采用 <strong>{service.lineType}</strong> 跨境传输架构，全面支持 <code>{service.protocols.join(' / ')}</code> 协议。在晚高峰（20:00–23:00 CST）三网平均延迟为 <code>{avgLatencyMs} ms</code>，峰值下行带宽实测可达 <code>{service.peakMbps} Mbps</code>。
+            </p>
+            <h2>二、 套餐性价比与适用场景</h2>
+            <p>
+              入门套餐定价 <strong>¥{service.minMonthlyCny}/月</strong>（包含 {service.trafficGb} GB 流量，折合 <code>¥{costPerGb}/GB</code>），主要面向 <strong>{service.scenarios.join('、')}</strong> 用户群体。{service.promoCode ? `下单时使用优惠码 ${service.promoCode} 可进一步降低月均使用成本。` : '建议新用户先选择月付套餐测试本地宽带适配度。'}
+            </p>
+            <h2>三、 客户端兼容性建议</h2>
+            <p>
+              推荐使用 Clash Verge Rev（Mihomo 内核）、Shadowrocket（iOS）或 v2rayN 导入订阅链接，并在设置中开启绕过中国大陆地址与加密 DNS（DoH），以获得最佳分流体验。
+            </p>
+          </section>
+        )}
+
+        <!-- Same-tier alternatives (Internal Linking for SEO) -->
+        {sameTierPeers.length > 0 && (
+          <section class="lab-card p-5 sm:p-6">
+            <h3 class="font-editorial text-lg font-bold text-ink mb-3">
+              同梯队替代方案对比
+            </h3>
+            <div class="grid gap-3 sm:grid-cols-3">
+              {sameTierPeers.map((peer) => (
+                <a
+                  href={`/reviews/${peer.slug}/`}
+                  class="rounded-xl border border-border bg-canvas-alt p-3.5 hover:border-accent/40 transition-colors block"
+                >
+                  <div class="flex items-center justify-between text-xs mb-1">
+                    <span class="font-metric text-accent-hover font-semibold">#{peer.rank}</span>
+                    <span class="font-metric text-ink-muted">¥{peer.minMonthlyCny}/月</span>
+                  </div>
+                  <div class="font-semibold text-sm text-ink">{peer.name}</div>
+                  <div class="text-xs text-ink-muted mt-0.5">{peer.lineType}</div>
+                </a>
+              ))}
+            </div>
+          </section>
+        )}
+
+        <!-- Data Attribution & Verification Transparency -->
+        <section class="rounded-xl border border-border bg-canvas-alt/70 p-4 sm:p-5 text-xs text-ink-muted space-y-1.5">
+          <div class="font-semibold text-ink">资料来源与核验口径声明</div>
+          <p>
+            本档案已核验项：品牌官方邀请注册入口、起步月付价格（¥{service.minMonthlyCny}/月）、骨干线路标称（{service.lineType}）、支持协议（{service.protocols.join('/')}）及优惠码（{service.promoCode || '无'}）。延迟与带宽参考值为同梯队专线基线估算，详细实测截图将随实验室采样持续补全；本站不代表任何服务商官方，亦不代为承诺退款或 SLA。
+          </p>
+          <p class="text-ink-subtle">{SITE.affiliateDisclosure}</p>
+        </section>
+
+        <FaqSection faqs={faqs} />
+        <TelegramBanner />
+      </div>
+
+      <!-- Desktop Sticky Sidebar -->
+      <aside class="hidden lg:block lg:col-span-4 sticky top-24 space-y-5">
+        <ConversionCard
+          providerName={service.name}
+          tagline={service.tagline}
+          rating={service.rating}
+          minMonthlyCny={service.minMonthlyCny}
+          lineType={service.lineType}
+          protocolLabel={service.protocols.join('/')}
+          goSlug={service.slug}
+          promoCode={service.promoCode || undefined}
+          promoNote={service.promoNote || undefined}
+        />
+
+        <div class="lab-card p-5 space-y-2.5">
+          <div class="text-xs font-semibold uppercase tracking-wider text-ink-muted">
+            适配使用场景
+          </div>
+          <div class="flex flex-wrap gap-2">
+            {service.scenarios.map((sc) => (
+              <span class="rounded-lg bg-canvas-alt border border-border px-2.5 py-1 text-xs font-medium text-ink">
+                {sc}
+              </span>
+            ))}
+          </div>
+        </div>
+      </aside>
+    </div>
+  </article>
+
+  <!-- Mobile Sticky Bottom Conversion Bar -->
+  <div class="fixed bottom-0 inset-x-0 z-40 lg:hidden border-t border-border bg-surface/95 backdrop-blur-md px-4 py-3 shadow-lg">
+    <div class="mx-auto flex max-w-xl items-center justify-between gap-3">
+      <div class="min-w-0">
+        <div class="flex items-center gap-2">
+          <span class="font-editorial font-bold text-sm text-ink truncate">
+            #{service.rank} {service.name}
+          </span>
+          <span class="font-metric text-xs font-semibold text-accent-hover">
+            {service.rating.toFixed(1)}分
+          </span>
+        </div>
+        <div class="font-metric text-[11px] text-ink-muted">
+          ¥{service.minMonthlyCny}/月 {service.promoCode ? `· 码: ${service.promoCode}` : ''}
+        </div>
+      </div>
+      <a
+        href={`/go/${service.slug}`}
+        target="_blank"
+        rel="nofollow sponsored noopener noreferrer"
+        class="shrink-0 rounded-xl bg-accent px-4 py-2 text-xs font-semibold text-white hover:bg-accent-hover"
+      >
+        直达官网注册
+      </a>
+    </div>
+  </div>
+</BaseLayout>

@@ -1,0 +1,157 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import TelegramBanner from '../../components/TelegramBanner.astro';
+import { SITE } from '../../config/site';
+
+const solutions = await getCollection('solutions');
+
+const coreSlugs = [
+  'airport-basics',
+  'node-timeout-subscription-fix',
+  'ai-403-cloudflare-fix',
+  'terminal-cursor-tun-mode',
+  'anti-scam-safe-guide',
+];
+
+const recommendSlugs = [
+  'jichang-tuijian-2027',
+  'wending-jichang-tuijian',
+  'pingjia-xingjiabi-jichang',
+  'chatgpt-claude-ai-jichang',
+  'liuxuesheng-xinshou-jichang',
+  'liumei-4k-jichang-tuijian',
+  'kuajing-dianshang-bangong-jichang',
+  'ios-xiaohuojian-jichang-tuijian',
+  'windows-clash-verge-jichang',
+  'android-shouji-jichang-tuijian',
+  'yuefu-shiyong-jichang-tuijian',
+  'beiyong-buxianshi-jichang',
+  'iepl-iplc-zhuanxian-jichang',
+  'vless-xieyi-jichang-tuijian',
+  'duoshebei-jiating-jichang',
+];
+
+const coreList = coreSlugs
+  .map((slug) => solutions.find((s) => s.id === slug))
+  .filter((s): s is NonNullable<typeof s> => Boolean(s));
+
+const recommendList = recommendSlugs
+  .map((slug) => solutions.find((s) => s.id === slug))
+  .filter((s): s is NonNullable<typeof s> => Boolean(s));
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: '机场知识、解决方法与 Bing 热搜机场推荐专题集群',
+  url: `${SITE.url}/solutions/`,
+  description: '覆盖机场基础科普、故障解决以及 15 篇不同使用场景与设备维度的机场推荐深度专题集群。',
+};
+---
+
+<BaseLayout
+  title="机场知识与解决方法：15篇机场推荐专题集群与故障排查大全"
+  description="2027机场查知识库专题集群：包含 5 篇机场基础与故障解决专题，以及 15 篇针对 Bing/Google 热搜词「机场推荐」打造的独立场景选型深度文章。"
+  jsonLd={jsonLd}
+>
+  <section class="mx-auto max-w-6xl px-4 py-12 sm:px-6 space-y-14">
+    <div class="max-w-3xl">
+      <div class="font-metric text-xs uppercase tracking-wider text-accent mb-2">
+        TOPIC CLUSTER HUB · 20 INDEPENDENT PAGES
+      </div>
+      <h1 class="font-editorial text-3xl sm:text-4xl font-bold text-ink">
+        机场知识、解决方法与「机场推荐」专题集群
+      </h1>
+      <p class="mt-3 text-sm sm:text-base text-ink-muted leading-relaxed">
+        本专题共包含 <strong class="text-ink">20 篇独立高权重页面</strong>：上方 5 篇聚焦机场科普与高频故障解决，下方 15 篇围绕 Bing/Google 核心热搜词「机场推荐」按预算、设备、AI、流媒体与专线协议精准拆分，互相支撑权重闭环。
+      </p>
+    </div>
+
+    <!-- Section 1: 5 Core Knowledge & Troubleshooting Pages -->
+    <div class="space-y-5">
+      <div class="flex items-center justify-between gap-2">
+        <h2 class="font-editorial text-2xl font-bold text-ink">
+          一、 机场知识与问题处理方法（5 篇）
+        </h2>
+        <span class="font-metric text-xs text-ink-muted">BASICS & TROUBLESHOOTING</span>
+      </div>
+      <div class="grid gap-5 md:grid-cols-2">
+        {coreList.map((item, idx) => (
+          <a
+            href={`/solutions/${item.id}/`}
+            class={`lab-card lab-card-interactive p-6 flex flex-col justify-between ${
+              idx === 0 ? 'md:col-span-2 border-accent/30 bg-accent-soft/20' : ''
+            }`}
+          >
+            <div>
+              <div class="flex items-center justify-between gap-2 text-xs mb-2.5">
+                <span class="rounded-md bg-accent-soft px-2.5 py-0.5 font-metric font-bold text-accent">
+                  专题 0{idx + 1} · {item.data.navLabel}
+                </span>
+                <span class="font-metric text-ink-muted">{item.data.difficulty} · {item.data.estimatedMinutes} min</span>
+              </div>
+              <h3 class="font-editorial text-lg sm:text-xl font-bold text-ink">{item.data.title}</h3>
+              <p class="mt-2 text-sm text-ink-muted leading-relaxed line-clamp-2">{item.data.tldr}</p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-border text-xs sm:text-sm font-semibold text-accent">
+              进入独立专题页 →
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+
+    <!-- Section 2: 15 Bing-SEO "机场推荐" Topic Cluster Articles -->
+    <div class="space-y-5 pt-4 border-t border-border">
+      <div class="flex flex-wrap items-end justify-between gap-2">
+        <div>
+          <div class="font-metric text-xs uppercase tracking-wider text-good font-semibold">
+            BING & GOOGLE HOT SEARCH CLUSTER
+          </div>
+          <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-ink mt-1">
+            二、 「机场推荐」15 篇全场景高热搜专题矩阵
+          </h2>
+        </div>
+        <span class="font-metric text-xs text-ink-muted">共 {recommendList.length} 篇独立长尾页面</span>
+      </div>
+
+      <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        {recommendList.map((item, idx) => (
+          <a
+            href={`/solutions/${item.id}/`}
+            class={`lab-card lab-card-interactive p-5 sm:p-6 flex flex-col justify-between ${
+              idx === 0 ? 'border-accent/35 bg-accent-soft/15' : ''
+            }`}
+          >
+            <div>
+              <div class="flex items-center justify-between gap-2 text-xs mb-2.5">
+                <span class="rounded-md bg-good-soft px-2 py-0.5 font-metric font-bold text-good">
+                  推荐 #{idx + 1} · {item.data.navLabel}
+                </span>
+                <span class="font-metric text-ink-muted">{item.data.estimatedMinutes} min</span>
+              </div>
+              <h3 class="font-editorial text-base sm:text-lg font-bold text-ink leading-snug">
+                {item.data.title}
+              </h3>
+              <p class="mt-2 text-xs sm:text-sm text-ink-muted leading-relaxed line-clamp-3">
+                {item.data.tldr}
+              </p>
+              <div class="mt-3 flex flex-wrap gap-1.5">
+                {item.data.keywords.slice(0, 3).map((kw) => (
+                  <span class="rounded-full border border-border bg-canvas px-2 py-0.5 text-[10px] text-ink-muted">
+                    {kw}
+                  </span>
+                ))}
+              </div>
+            </div>
+            <div class="mt-4 pt-3 border-t border-border text-xs font-semibold text-accent">
+              阅读完整推荐方案 →
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+
+    <TelegramBanner />
+  </section>
+</BaseLayout>

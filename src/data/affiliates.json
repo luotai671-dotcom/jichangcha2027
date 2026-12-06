@@ -1,0 +1,49 @@
+{
+  "routes": {
+    "aether-relay": {
+      "label": "AetherRelay 苍穹专线（脱敏样例 A）",
+      "mode": "single",
+      "targets": [
+        {
+          "url": "https://example.com/aff/aether-relay?ref=meridianlab",
+          "weight": 100
+        }
+      ]
+    },
+    "nordic-transit": {
+      "label": "NordicTransit 极光节点（脱敏样例 B）",
+      "mode": "single",
+      "targets": [
+        {
+          "url": "https://example.com/aff/nordic-transit?ref=meridianlab",
+          "weight": 100
+        }
+      ]
+    },
+    "atlas-lite": {
+      "label": "AtlasLite 轻量云（脱敏样例 C）",
+      "mode": "single",
+      "targets": [
+        {
+          "url": "https://example.com/aff/atlas-lite?ref=meridianlab",
+          "weight": 100
+        }
+      ]
+    },
+    "ai-top-pick": {
+      "label": "AI 开发者梯队智能分流池（50/50 权重轮播）",
+      "mode": "weighted",
+      "targets": [
+        {
+          "url": "https://example.com/aff/aether-relay?ref=meridianlab_ai_pool",
+          "weight": 50
+        },
+        {
+          "url": "https://example.com/aff/nordic-transit?ref=meridianlab_ai_pool",
+          "weight": 50
+        }
+      ]
+    }
+  },
+  "fallbackUrl": "https://2027jichangcha.vip/rankings/"
+}

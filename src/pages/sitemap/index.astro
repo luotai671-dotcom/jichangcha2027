@@ -1,0 +1,122 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import services from '../../data/services.json';
+import clients from '../../data/clients.json';
+import { SITE } from '../../config/site';
+
+const sortedServices = [...services].sort((a, b) => a.rank - b.rank);
+const rankings = await getCollection('rankings');
+const guides = await getCollection('guides');
+const solutions = await getCollection('solutions');
+const bestPages = await getCollection('best');
+const wikiPages = await getCollection('wiki');
+const helpPages = await getCollection('help');
+const aboutPages = await getCollection('about');
+---
+
+<BaseLayout
+  title="HTML 网站地图"
+  description={`${SITE.name} (${SITE.domain}) 完整页面索引：包含 23 家专线机场档案、场景专题榜单、客户端教程与决策工具。`}
+>
+  <section class="mx-auto max-w-5xl px-4 py-12 sm:px-6 space-y-10">
+    <div>
+      <div class="font-metric text-xs uppercase tracking-wider text-accent-hover mb-2">
+        HTML SITEMAP · {SITE.domain}
+      </div>
+      <h1 class="font-editorial text-3xl sm:text-4xl font-bold text-ink">
+        网站地图与全站页面导航
+      </h1>
+    </div>
+
+    <div class="grid gap-8 md:grid-cols-2">
+      <div class="lab-card p-6 space-y-3">
+        <h2 class="font-editorial text-xl font-bold text-ink">核心栏目与决策工具</h2>
+        <ul class="space-y-2 text-sm text-ink-muted">
+          <li><a href="/" class="hover:text-accent-hover">首页排行榜 ({SITE.name})</a></li>
+          <li><a href="/reviews/" class="hover:text-accent-hover">23 家专线机场完整数据库</a></li>
+          <li><a href="/rankings/" class="hover:text-accent-hover">场景专题排行榜</a></li>
+          <li><a href="/guides/" class="hover:text-accent-hover">客户端教程与协议百科</a></li>
+          <li><a href="/solutions/" class="hover:text-accent-hover">机场知识与解决方法</a></li>
+          <li><a href="/nodes-lab/" class="hover:text-accent-hover">23 家线路与价格总表</a></li>
+          <li><a href="/tools/" class="hover:text-accent-hover">预算匹配、品牌对比与客户端查询</a></li>
+          <li><a href="/tools/budget-matcher/" class="hover:text-accent-hover">预算与套餐精准匹配器</a></li>
+          <li><a href="/tools/brand-compare/" class="hover:text-accent-hover">23 家品牌同屏对比工具</a></li>
+          <li><a href="/tools/client-compatibility/" class="hover:text-accent-hover">全平台客户端兼容性查询</a></li>
+          <li><a href="/search/" class="hover:text-accent-hover">全站全文搜索 (Pagefind)</a></li>
+          <li><a href="/llms.txt" class="font-metric text-xs hover:text-accent-hover">/llms.txt (AI 索引)</a></li>
+          <li><a href="/sitemap-index.xml" class="font-metric text-xs hover:text-accent-hover">/sitemap-index.xml</a></li>
+        </ul>
+      </div>
+
+      <div class="space-y-6">
+        <div class="lab-card p-6 space-y-3">
+          <h2 class="font-editorial text-xl font-bold text-ink">场景专题榜单</h2>
+          <ul class="space-y-2 text-sm text-ink-muted">
+            {rankings.map((r) => (
+              <li>
+                <a href={`/rankings/${r.id}/`} class="hover:text-accent-hover">{r.data.title}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="lab-card p-6 space-y-3">
+          <h2 class="font-editorial text-xl font-bold text-ink">客户端教程与百科</h2>
+          <ul class="space-y-2 text-sm text-ink-muted">
+            {clients.map((c) => (
+              <li>
+                <a href={`/guides/${c.slug}/`} class="hover:text-accent-hover">{c.name} ({c.primaryOs})</a>
+              </li>
+            ))}
+            {guides.map((g) => (
+              <li>
+                <a href={`/guides/${g.id}/`} class="hover:text-accent-hover">{g.data.title}</a>
+              </li>
+            ))}
+            {solutions.map((s) => (
+              <li>
+                <a href={`/solutions/${s.id}/`} class="hover:text-accent-hover">{s.data.title}</a>
+              </li>
+            ))}
+            {bestPages.map((b) => (
+              <li>
+                <a href={`/best/${b.id}/`} class="hover:text-accent-hover">{b.data.title}</a>
+              </li>
+            ))}
+            {wikiPages.map((w) => (
+              <li>
+                <a href={`/wiki/${w.id}/`} class="hover:text-accent-hover">{w.data.title}</a>
+              </li>
+            ))}
+            {helpPages.map((h) => (
+              <li>
+                <a href={`/help/${h.id}/`} class="hover:text-accent-hover">{h.data.title}</a>
+              </li>
+            ))}
+            {aboutPages.map((a) => (
+              <li>
+                <a href={`/about/${a.id}/`} class="hover:text-accent-hover">{a.data.title}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="lab-card p-6 space-y-4">
+      <h2 class="font-editorial text-xl font-bold text-ink">23 家专线机场独立档案（Rank 1–23）</h2>
+      <div class="grid gap-2.5 sm:grid-cols-2 md:grid-cols-3 text-sm">
+        {sortedServices.map((s) => (
+          <a
+            href={`/reviews/${s.slug}/`}
+            class="rounded-lg border border-border bg-canvas-alt/60 px-3.5 py-2 text-ink hover:border-accent/40 hover:text-accent-hover transition-colors flex items-center justify-between"
+          >
+            <span>#{s.rank} {s.name}</span>
+            <span class="font-metric text-xs text-ink-muted">¥{s.minMonthlyCny}/月</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

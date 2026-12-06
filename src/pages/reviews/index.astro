@@ -1,0 +1,226 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import TelegramBanner from '../../components/TelegramBanner.astro';
+import services from '../../data/services.json';
+
+const sorted = [...services]
+  .sort((a, b) => a.rank - b.rank)
+  .map((s) => ({
+    ...s,
+    avgMs: Math.round((s.telecomMs + s.unicomMs + s.mobileMs) / 3),
+    budgetTier: s.minMonthlyCny <= 10 ? 'low' : s.minMonthlyCny <= 20 ? 'mid' : 'high',
+    lineCat: s.lineType.includes('IPLC') ? 'IPLC' : 'IEPL',
+  }));
+---
+
+<BaseLayout
+  title="23家专线机场完整数据库与实时筛选"
+  description="2027机场查收录闪电鼠、大佬云、环球梯、榴莲云、云界线、神行加速等 23 家 IEPL/IPLC 专线机场真实起步价、优惠码与测速档案。"
+>
+  <section class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+    <div class="max-w-3xl mb-8">
+      <div class="font-metric text-xs uppercase tracking-wider text-accent-hover mb-2">
+        COMPLETE AIRPORT DATABASE · 23 PROVIDERS
+      </div>
+      <h1 class="font-editorial text-3xl sm:text-4xl font-bold text-ink">
+        23 家专线机场完整数据库
+      </h1>
+      <p class="mt-3 text-sm sm:text-base text-ink-muted leading-relaxed">
+        支持按品牌名称、优惠码、预算区间与线路类型（IEPL / IPLC）实时筛选。所有推广入口均经站内网关隔离，并严格保留官方邀请优惠参数。
+      </p>
+    </div>
+
+    <!-- Interactive Search & Filter Bar -->
+    <div class="lab-card p-4 sm:p-5 mb-8 space-y-4">
+      <div class="grid gap-3 sm:grid-cols-3">
+        <input
+          id="search-input"
+          type="search"
+          placeholder="搜索品牌名、优惠码或特性（如 闪电鼠 / IEPL）..."
+          class="w-full rounded-xl border border-border bg-canvas px-3.5 py-2 text-sm text-ink placeholder:text-ink-subtle focus:border-accent focus:outline-none"
+        />
+        <select
+          id="budget-filter"
+          aria-label="按月付预算筛选"
+          class="w-full rounded-xl border border-border bg-canvas px-3.5 py-2 text-sm text-ink focus:border-accent focus:outline-none"
+        >
+          <option value="all">全部预算区间</option>
+          <option value="low">¥10/月以内（7-8元高性价比）</option>
+          <option value="mid">¥11 - ¥20/月（中端主力）</option>
+          <option value="high">¥21/月以上（大流量/精品专线）</option>
+        </select>
+        <select
+          id="line-filter"
+          aria-label="按线路类型筛选"
+          class="w-full rounded-xl border border-border bg-canvas px-3.5 py-2 text-sm text-ink focus:border-accent focus:outline-none"
+        >
+          <option value="all">全部线路类型</option>
+          <option value="IEPL">IEPL / 内网专线</option>
+          <option value="IPLC">IPLC 专线</option>
+        </select>
+      </div>
+      <div class="flex items-center justify-between text-xs text-ink-muted">
+        <span id="filter-count">当前显示 {sorted.length} / {sorted.length} 家品牌</span>
+        <button id="reset-filter" type="button" class="text-accent-hover hover:underline cursor-pointer">
+          重置筛选条件
+        </button>
+      </div>
+    </div>
+
+    <!-- 23 Brands Grid -->
+    <div id="brands-grid" class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+      {sorted.map((s) => (
+          <article
+            class={`brand-card lab-card lab-card-interactive flex flex-col justify-between p-5 sm:p-6 ${
+              s.rank === 1 ? 'border-accent/40 bg-accent-soft/15' : ''
+            }`}
+            data-search={`${s.name} ${s.tagline} ${s.promoCode} ${s.lineType} ${s.scenarios.join(' ')}`.toLowerCase()}
+            data-budget={s.budgetTier}
+            data-line={s.lineCat}
+          >
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <span
+                  class={`rounded-md px-2 py-0.5 font-metric text-xs font-semibold ${
+                    s.rank === 1
+                      ? 'bg-accent text-white'
+                      : s.rank <= 6
+                        ? 'bg-accent-soft text-accent-hover'
+                        : 'bg-canvas-alt text-ink-muted border border-border'
+                  }`}
+                >
+                  Rank #{s.rank}{s.rank === 1 ? ' · 主推' : ''}
+                </span>
+                <span class="font-metric text-xs font-semibold text-ink">
+                  {s.rating.toFixed(1)} / 10
+                </span>
+              </div>
+
+              <h2 class="font-editorial text-xl font-bold text-ink">
+                <a href={`/reviews/${s.slug}/`} class="hover:text-accent-hover transition-colors">
+                  {s.name}
+                </a>
+              </h2>
+              <p class="mt-1 text-xs text-ink-muted">{s.tagline}</p>
+
+              <p class="mt-3 text-xs sm:text-sm text-ink-muted leading-relaxed line-clamp-2">
+                {s.summary}
+              </p>
+
+              <div class="mt-4 grid grid-cols-3 gap-2 text-center">
+                <div class="rounded-lg bg-canvas-alt py-2 px-1 border border-border">
+                  <div class="text-[10px] text-ink-muted">均延迟</div>
+                  <div class={`font-metric text-xs font-semibold ${s.avgMs <= 50 ? 'text-good' : 'text-warn'}`}>
+                    {s.avgMs}ms
+                  </div>
+                </div>
+                <div class="rounded-lg bg-canvas-alt py-2 px-1 border border-border">
+                  <div class="text-[10px] text-ink-muted">线路</div>
+                  <div class="font-metric text-[11px] font-semibold text-ink truncate px-1">
+                    {s.lineType}
+                  </div>
+                </div>
+                <div class="rounded-lg bg-canvas-alt py-2 px-1 border border-border">
+                  <div class="text-[10px] text-ink-muted">起步价</div>
+                  <div class="font-metric text-xs font-semibold text-ink">
+                    ¥{s.minMonthlyCny}/月
+                  </div>
+                </div>
+              </div>
+
+              {s.promoCode && (
+                <div class="mt-3 flex items-center justify-between rounded-lg border border-dashed border-accent/35 bg-accent-soft/45 px-3 py-1.5 text-xs">
+                  <span class="text-ink-muted">
+                    优惠码: <strong class="font-metric text-accent-hover">{s.promoCode}</strong>
+                  </span>
+                  <button
+                    type="button"
+                    data-copy-code={s.promoCode}
+                    class="copy-promo-btn font-medium text-accent-hover hover:underline cursor-pointer"
+                  >
+                    复制
+                  </button>
+                </div>
+              )}
+            </div>
+
+            <div class="mt-5 pt-3.5 border-t border-border flex items-center justify-between gap-2">
+              <a
+                href={`/reviews/${s.slug}/`}
+                class="text-xs sm:text-sm font-semibold text-accent-hover hover:underline"
+              >
+                详细参数与评测 →
+              </a>
+              <a
+                href={`/go/${s.slug}`}
+                target="_blank"
+                rel="nofollow sponsored noopener noreferrer"
+                class="rounded-lg bg-accent px-3 py-1.5 text-xs font-semibold text-white hover:bg-accent-hover"
+              >
+                直达官网
+              </a>
+            </div>
+          </article>
+      ))}
+    </div>
+
+    <div class="mt-14">
+      <TelegramBanner />
+    </div>
+  </section>
+
+  <script>
+    const searchInput = document.getElementById('search-input') as HTMLInputElement | null;
+    const budgetFilter = document.getElementById('budget-filter') as HTMLSelectElement | null;
+    const lineFilter = document.getElementById('line-filter') as HTMLSelectElement | null;
+    const resetBtn = document.getElementById('reset-filter');
+    const countEl = document.getElementById('filter-count');
+    const cards = Array.from(document.querySelectorAll<HTMLElement>('.brand-card'));
+
+    function applyFilter() {
+      const q = (searchInput?.value || '').trim().toLowerCase();
+      const budget = budgetFilter?.value || 'all';
+      const line = lineFilter?.value || 'all';
+      let visible = 0;
+
+      cards.forEach((card) => {
+        const matchQ = !q || (card.dataset.search || '').includes(q);
+        const matchB = budget === 'all' || card.dataset.budget === budget;
+        const matchL = line === 'all' || card.dataset.line === line;
+        const show = matchQ && matchB && matchL;
+        card.style.display = show ? '' : 'none';
+        if (show) visible++;
+      });
+
+      if (countEl) {
+        countEl.textContent = `当前显示 ${visible} / ${cards.length} 家品牌`;
+      }
+    }
+
+    searchInput?.addEventListener('input', applyFilter);
+    budgetFilter?.addEventListener('change', applyFilter);
+    lineFilter?.addEventListener('change', applyFilter);
+    resetBtn?.addEventListener('click', () => {
+      if (searchInput) searchInput.value = '';
+      if (budgetFilter) budgetFilter.value = 'all';
+      if (lineFilter) lineFilter.value = 'all';
+      applyFilter();
+    });
+
+    document.querySelectorAll<HTMLButtonElement>('.copy-promo-btn').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const code = btn.dataset.copyCode;
+        if (!code) return;
+        try {
+          await navigator.clipboard.writeText(code);
+          btn.textContent = '已复制 ✓';
+          setTimeout(() => {
+            btn.textContent = '复制';
+          }, 1500);
+        } catch {
+          btn.textContent = code;
+        }
+      });
+    });
+  </script>
+</BaseLayout>

@@ -1,0 +1,230 @@
+---
+import '../styles/global.css';
+import { SITE, NAV_GROUPS } from '../config/site';
+import BrandLogo from '../components/BrandLogo.astro';
+import MatrixFooter from '../components/MatrixFooter.astro';
+import services from '../data/services.json';
+
+interface Props {
+  title: string;
+  description?: string;
+  canonical?: string;
+  ogType?: 'website' | 'article';
+  ogImage?: string;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+}
+
+const {
+  title,
+  description = SITE.description,
+  canonical,
+  ogType = 'website',
+  ogImage = SITE.defaultOgImage,
+  jsonLd,
+} = Astro.props;
+
+const fullTitle = title === SITE.name ? `${SITE.name} · ${SITE.domain}` : `${title} | ${SITE.name}`;
+const canonicalUrl = canonical || new URL(Astro.url.pathname, SITE.url).toString();
+const ogImageUrl = new URL(ogImage, SITE.url).toString();
+const currentPath = Astro.url.pathname;
+
+const ldList = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+const goMap = Object.fromEntries(services.map((s) => [s.slug, s.url]));
+const currentDepth = currentPath === '/' ? 0 : currentPath.replace(/^\/|\/$/g, '').split('/').length;
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='64' y2='64' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%231E3A8A'/%3E%3Cstop offset='100%25' stop-color='%230F766E'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M32 11L49 18.5V31.5C49 42.5 41.7 50.8 32 54C22.3 50.8 15 42.5 15 31.5V18.5L32 11Z' stroke='%23FFFFFF' stroke-width='3' stroke-linejoin='round' fill='%23FFFFFF' fill-opacity='0.1'/%3E%3Cpath d='M23.5 32.5L29.5 38.5L41.5 25.5' stroke='%23FFFFFF' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='48' cy='16' r='5' fill='%23F59E0B' stroke='%231E3A8A' stroke-width='2'/%3E%3C/svg%3E"
+    />
+
+    <!-- OpenGraph -->
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={`${SITE.name} (${SITE.domain})`} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:locale" content={SITE.locale} />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Serif+SC:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    {ldList.map((schema) => (
+      <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    ))}
+  </head>
+  <body class="flex flex-col min-h-screen bg-canvas text-ink selection:bg-accent/15 selection:text-accent-hover">
+    <header class="sticky top-0 z-40 border-b border-border bg-canvas/94 backdrop-blur-md">
+      <div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
+        <BrandLogo />
+
+        <!-- Desktop Multi-level Dropdown Navigation -->
+        <nav class="hidden lg:flex items-center gap-1" aria-label="主导航">
+          {NAV_GROUPS.map((group) => {
+            const isActive = currentPath.startsWith(group.href);
+            return (
+              <div class="relative group">
+                <a
+                  href={group.href}
+                  class={`inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-[13px] xl:text-sm font-medium whitespace-nowrap transition-colors ${
+                    isActive
+                      ? 'bg-accent-soft text-accent-hover'
+                      : 'text-ink-muted hover:bg-canvas-alt hover:text-ink'
+                  }`}
+                >
+                  <span>{group.label}</span>
+                  <svg class="w-3.5 h-3.5 opacity-60 transition-transform group-hover:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M6 9l6 6 6-6" />
+                  </svg>
+                </a>
+
+                <div class="invisible opacity-0 translate-y-1 group-hover:visible group-hover:opacity-100 group-hover:translate-y-0 group-focus-within:visible group-focus-within:opacity-100 transition-all duration-150 absolute left-0 top-full pt-2 w-60 z-50">
+                  <div class="rounded-xl border border-border bg-surface p-1.5 shadow-lg max-h-[70vh] overflow-y-auto">
+                    {group.children.map((sub: { label: string; href: string; isHeading?: boolean }) =>
+                      sub.isHeading ? (
+                        <div class="px-3 pt-2.5 pb-1 text-[11px] font-bold uppercase tracking-wider text-accent border-t border-border/60 first:border-t-0 first:pt-1.5">
+                          {sub.label}
+                        </div>
+                      ) : (
+                        <a
+                          href={sub.href}
+                          class="block rounded-lg px-3 py-2 text-xs font-medium text-ink-muted hover:bg-canvas-alt hover:text-accent-hover transition-colors"
+                        >
+                          {sub.label}
+                        </a>
+                      )
+                    )}
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </nav>
+
+        <div class="flex items-center gap-2">
+          <a
+            href="/search/"
+            aria-label="全站搜索"
+            class="inline-flex items-center gap-1.5 rounded-lg border border-border bg-surface px-2.5 py-1.5 text-xs font-medium text-ink-muted hover:border-accent/40 hover:text-ink transition-colors"
+          >
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8" />
+              <path d="M21 21l-4.35-4.35" />
+            </svg>
+            <span class="hidden sm:inline">全站搜索</span>
+          </a>
+
+          <a
+            href={SITE.telegramChannel}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 rounded-lg border border-border bg-surface px-2.5 py-1.5 text-xs font-medium text-ink shadow-2xs transition hover:border-accent/40 hover:text-accent-hover"
+          >
+            <span class="h-1.5 w-1.5 rounded-full bg-good"></span>
+            <span>TG: {SITE.telegramHandle}</span>
+          </a>
+
+          <!-- Mobile Collapsible Menu Button -->
+          <button
+            id="mobile-menu-toggle"
+            type="button"
+            aria-label="展开导航菜单"
+            aria-expanded="false"
+            class="lg:hidden inline-flex items-center justify-center rounded-lg border border-border bg-surface p-1.5 text-ink hover:border-accent/40 cursor-pointer"
+          >
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Collapsible Accordion Drawer -->
+      <div id="mobile-menu-drawer" class="hidden lg:hidden border-t border-border bg-surface px-4 py-3 space-y-2">
+        {NAV_GROUPS.map((group) => (
+          <details class="rounded-lg border border-border/70 bg-canvas-alt/50 px-3 py-2">
+            <summary class="flex cursor-pointer list-none items-center justify-between text-sm font-semibold text-ink">
+              <a href={group.href} class="hover:text-accent-hover">{group.label}</a>
+              <span class="font-metric text-xs text-ink-muted">+</span>
+            </summary>
+            <div class="mt-2 pt-2 border-t border-border/60 flex flex-col gap-1.5">
+              {group.children.map((sub: { label: string; href: string; isHeading?: boolean }) =>
+                sub.isHeading ? (
+                  <div class="pt-1.5 text-[11px] font-bold uppercase tracking-wider text-accent">
+                    {sub.label}
+                  </div>
+                ) : (
+                  <a href={sub.href} class="text-xs text-ink-muted hover:text-accent-hover py-0.5">
+                    {sub.label}
+                  </a>
+                )
+              )}
+            </div>
+          </details>
+        ))}
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <slot />
+    </main>
+
+    <MatrixFooter />
+
+    <script is:inline define:vars={{ goMap, currentDepth }}>
+      const toggleBtn = document.getElementById('mobile-menu-toggle');
+      const drawer = document.getElementById('mobile-menu-drawer');
+      toggleBtn?.addEventListener('click', () => {
+        const isHidden = drawer?.classList.toggle('hidden');
+        toggleBtn.setAttribute('aria-expanded', isHidden ? 'false' : 'true');
+      });
+
+      // Enable full navigation & /go/ redirects when opened directly via file://
+      if (window.location.protocol === 'file:') {
+        const prefix = currentDepth === 0 ? './' : '../'.repeat(currentDepth);
+        document.addEventListener('click', (e) => {
+          const anchor = e.target?.closest?.('a');
+          if (!anchor) return;
+          const rawHref = anchor.getAttribute('href');
+          if (!rawHref || !rawHref.startsWith('/')) return;
+
+          e.preventDefault();
+          if (rawHref.startsWith('/go/')) {
+            const slug = rawHref.replace(/^\/go\//, '').replace(/\/$/, '').toLowerCase();
+            const target = goMap[slug];
+            if (target) {
+              window.open(target, '_blank', 'noopener');
+            }
+            return;
+          }
+
+          const [pathPart, hashPart] = rawHref.split('#');
+          const cleanPath = pathPart === '/' ? 'index.html' : `${pathPart.replace(/^\//, '').replace(/\/$/, '')}/index.html`;
+          const resolved = prefix + cleanPath + (hashPart ? `#${hashPart}` : '');
+          window.location.href = resolved;
+        });
+      }
+    </script>
+  </body>
+</html>

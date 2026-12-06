@@ -1,0 +1,169 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArticleCover from '../../components/ArticleCover.astro';
+import TldrCard from '../../components/TldrCard.astro';
+import FaqSection from '../../components/FaqSection.astro';
+import TelegramBanner from '../../components/TelegramBanner.astro';
+import { SITE } from '../../config/site';
+import services from '../../data/services.json';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('solutions');
+  return entries.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry, allSolutions: entries },
+  }));
+}
+
+const { entry, allSolutions } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+
+const siblings = allSolutions.filter((s) => s.id !== entry.id).slice(0, 6);
+const topPicks = services.slice(0, 3);
+
+const jsonLd: Record<string, unknown>[] = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'TechArticle',
+    headline: d.title,
+    description: d.description,
+    keywords: d.keywords.join(', '),
+    datePublished: d.publishedAt.toISOString(),
+    dateModified: d.updatedAt.toISOString(),
+    proficiencyLevel: d.difficulty,
+    author: { '@type': 'Organization', name: SITE.name },
+  },
+];
+
+if (d.howToSteps.length > 0) {
+  jsonLd.push({
+    '@context': 'https://schema.org',
+    '@type': 'HowTo',
+    name: d.title,
+    description: d.tldr,
+    totalTime: `PT${d.estimatedMinutes}M`,
+    step: d.howToSteps.map((s, idx) => ({
+      '@type': 'HowToStep',
+      position: idx + 1,
+      name: s.name,
+      text: s.text,
+    })),
+  });
+}
+
+if (d.faqs.length > 0) {
+  jsonLd.push({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: d.faqs.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: { '@type': 'Answer', text: item.a },
+    })),
+  });
+}
+---
+
+<BaseLayout title={d.title} description={d.description} ogType="article" jsonLd={jsonLd}>
+  <article class="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-12">
+    <nav class="mb-5 text-xs text-ink-muted flex items-center gap-2" aria-label="面包屑导航">
+      <a href="/" class="hover:text-accent">首页</a>
+      <span>/</span>
+      <a href="/solutions/" class="hover:text-accent">机场知识与解决方法</a>
+      <span>/</span>
+      <span class="text-ink truncate">{d.navLabel}</span>
+    </nav>
+
+    <ArticleCover
+      title={d.title}
+      subtitle={d.description}
+      category={`专题解决方案 · ${d.difficulty}`}
+      metricLabel="预计阅读与实操"
+      metricValue={`${d.estimatedMinutes} 分钟`}
+    />
+
+    <div class="mt-8 space-y-8">
+      <TldrCard summary={d.tldr} updatedAt={d.updatedAt.toISOString().slice(0, 10)} />
+
+      <!-- Target Keywords Strip -->
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <span class="text-ink-muted font-medium">涵盖热搜词：</span>
+        {d.keywords.map((kw) => (
+          <span class="rounded-full border border-border bg-surface px-2.5 py-0.5 text-ink-muted">
+            {kw}
+          </span>
+        ))}
+      </div>
+
+      <!-- Main Markdown Article -->
+      <div class="prose-lab lab-card p-6 sm:p-8">
+        <Content />
+      </div>
+
+      <!-- Topic Cluster Lateral Internal Links -->
+      <section class="lab-card p-5 sm:p-6 space-y-4">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="font-editorial text-lg font-bold text-ink">
+            同专题集群延伸阅读（机场知识与故障库）
+          </h2>
+          <a href="/solutions/" class="text-xs font-semibold text-accent hover:underline">
+            返回专题总览 →
+          </a>
+        </div>
+        <div class="grid gap-3 sm:grid-cols-2">
+          {siblings.map((sib) => (
+            <a
+              href={`/solutions/${sib.id}/`}
+              class="rounded-xl border border-border bg-canvas p-4 hover:border-accent/45 transition-colors block"
+            >
+              <div class="font-bold text-sm text-ink">{sib.data.navLabel}</div>
+              <div class="text-xs text-ink-muted mt-1 line-clamp-2">{sib.data.tldr}</div>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <!-- Recommended Reliable Airports -->
+      <section class="lab-card p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="font-editorial text-lg font-bold text-ink">
+            高稳定性专线机场推荐（减少故障与风控干扰）
+          </h2>
+          <span class="text-[11px] text-ink-subtle">含推广链接，通过链接注册可能为本站带来佣金</span>
+        </div>
+        <div class="grid gap-4 sm:grid-cols-3">
+          {topPicks.map((s) => (
+            <div class="rounded-xl border border-border bg-canvas p-4 flex flex-col justify-between gap-3">
+              <div>
+                <div class="flex items-center justify-between text-xs mb-1">
+                  <span class="font-metric font-bold text-accent">#{s.rank}</span>
+                  <span class="font-metric font-semibold text-ink">¥{s.minMonthlyCny}/月</span>
+                </div>
+                <a href={`/reviews/${s.slug}/`} class="font-bold text-sm text-ink hover:text-accent">
+                  {s.name}
+                </a>
+                <div class="text-xs text-ink-muted mt-0.5">{s.lineType} · {s.protocols.join('/')}</div>
+                {s.promoCode && (
+                  <div class="font-metric text-xs text-accent mt-1">优惠码: {s.promoCode}</div>
+                )}
+              </div>
+              <a
+                href={`/go/${s.slug}`}
+                target="_blank"
+                rel="nofollow sponsored noopener"
+                class="block text-center rounded-lg bg-accent py-1.5 text-xs font-semibold text-white hover:bg-accent-hover"
+              >
+                前往注册 →
+              </a>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <FaqSection faqs={d.faqs} />
+      <TelegramBanner />
+    </div>
+  </article>
+</BaseLayout>

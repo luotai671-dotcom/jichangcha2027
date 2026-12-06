@@ -1,0 +1,276 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import TelegramBanner from '../../components/TelegramBanner.astro';
+import services from '../../data/services.json';
+import { SITE } from '../../config/site';
+
+const sorted = [...services].sort((a, b) => a.rank - b.rank);
+
+const clients = [
+  { name: 'Clash Verge Rev (Mihomo)', os: 'Windows / macOS / Linux', vless: true, trojan: true, hysteria2: true, note: 'PC 端首选，支持 TUN 与 AI 规则覆写' },
+  { name: 'Shadowrocket (小火箭)', os: 'iOS / iPadOS', vless: true, trojan: true, hysteria2: true, note: 'iOS 生态标准客户端，需外区 Apple ID' },
+  { name: 'FlClash / Clash Mi', os: 'Android / Windows / macOS', vless: true, trojan: true, hysteria2: true, note: '基于 Mihomo 内核的跨平台开源客户端' },
+  { name: 'v2rayN / v2rayNG', os: 'Windows / Android', vless: true, trojan: true, hysteria2: true, note: '原生支持 VLESS 与 Xray/sing-box 核心' },
+  { name: 'Stash / Loon / Surge', os: 'iOS / macOS', vless: true, trojan: true, hysteria2: true, note: '进阶分流与网络调试工具（部分为买断制）' },
+  { name: 'sing-box / Hiddify / Karing', os: '全平台通用', vless: true, trojan: true, hysteria2: true, note: '新一代通用内核与多协议聚合客户端' },
+];
+---
+
+<BaseLayout
+  title="机场选型决策工具箱：预算匹配、品牌横向对比与客户端查询"
+  description="2027机场查交互式决策工具：根据月付预算、线路类型匹配机场套餐，支持任意品牌横向参数对比与 Clash/Shadowrocket 客户端兼容性查询。"
+>
+  <section class="mx-auto max-w-6xl px-4 py-12 sm:px-6 space-y-14">
+    <div class="max-w-3xl">
+      <div class="font-metric text-xs uppercase tracking-wider text-accent-hover mb-2">
+        INTERACTIVE DECISION SUITE
+      </div>
+      <h1 class="font-editorial text-3xl sm:text-4xl font-bold text-ink">
+        机场选型决策与对比工具箱
+      </h1>
+      <p class="mt-3 text-sm sm:text-base text-ink-muted leading-relaxed">
+        通过预算选择器、23 家品牌横向对比器与客户端兼容性矩阵，快速锁定适合你预算与设备的方案。{SITE.affiliateDisclosure}
+      </p>
+    </div>
+
+    <!-- Dedicated Independent Tool Pages Hub Cards -->
+    <div class="grid gap-4 sm:grid-cols-3">
+      <a href="/tools/budget-matcher/" class="lab-card lab-card-interactive p-5 block">
+        <div class="font-metric text-xs font-bold text-accent mb-1">TOOL 01 · 独立专题</div>
+        <h2 class="font-editorial text-lg font-bold text-ink">预算与套餐精准匹配器</h2>
+        <p class="mt-1.5 text-xs text-ink-muted">含 7/8/15/25 元价位解析与 23 家 ¥/GB 成本总表 →</p>
+      </a>
+      <a href="/tools/brand-compare/" class="lab-card lab-card-interactive p-5 block">
+        <div class="font-metric text-xs font-bold text-good mb-1">TOOL 02 · 独立专题</div>
+        <h2 class="font-editorial text-lg font-bold text-ink">23 家品牌同屏对比工具</h2>
+        <p class="mt-1.5 text-xs text-ink-muted">含闪电鼠 vs 大佬云等头部品牌深度 PK 解析 →</p>
+      </a>
+      <a href="/tools/client-compatibility/" class="lab-card lab-card-interactive p-5 block">
+        <div class="font-metric text-xs font-bold text-warn mb-1">TOOL 03 · 独立专题</div>
+        <h2 class="font-editorial text-lg font-bold text-ink">全平台客户端兼容查询</h2>
+        <p class="mt-1.5 text-xs text-ink-muted">含 Win/Mac/iOS/Android 12 款软件与 VLESS 兼容表 →</p>
+      </a>
+    </div>
+
+    <!-- Tool 1: Budget & Scenario Matcher -->
+    <section id="matcher" class="lab-card p-6 sm:p-8 space-y-6">
+      <div>
+        <span class="font-metric text-xs text-accent-hover font-semibold">01 / BUDGET & LINE MATCHER</span>
+        <h2 class="font-editorial text-2xl font-bold text-ink mt-1">预算与线路套餐匹配器</h2>
+      </div>
+
+      <div class="grid gap-4 sm:grid-cols-3">
+        <div>
+          <label for="m-budget" class="block text-xs font-semibold text-ink-muted mb-1.5">每月最高预算</label>
+          <select id="m-budget" class="w-full rounded-xl border border-border bg-canvas px-3.5 py-2.5 text-sm text-ink">
+            <option value="10">¥10 / 月以内（高性价比入门）</option>
+            <option value="18" selected>¥18 / 月以内（主流专线）</option>
+            <option value="35">¥30 / 月以上（全品牌不限预算）</option>
+          </select>
+        </div>
+        <div>
+          <label for="m-line" class="block text-xs font-semibold text-ink-muted mb-1.5">骨干线路偏好</label>
+          <select id="m-line" class="w-full rounded-xl border border-border bg-canvas px-3.5 py-2.5 text-sm text-ink">
+            <option value="all">不限（IEPL / IPLC / 内网专线）</option>
+            <option value="IEPL">IEPL / 内网专线</option>
+            <option value="IPLC">IPLC 专线</option>
+          </select>
+        </div>
+        <div>
+          <label for="m-scenario" class="block text-xs font-semibold text-ink-muted mb-1.5">核心使用场景</label>
+          <select id="m-scenario" class="w-full rounded-xl border border-border bg-canvas px-3.5 py-2.5 text-sm text-ink">
+            <option value="all">全部场景</option>
+            <option value="AI开发">AI 开发（ChatGPT / Claude）</option>
+            <option value="高性价比">高性价比 / 学生备用</option>
+            <option value="4K流媒体">4K 流媒体（Netflix / YouTube）</option>
+            <option value="跨境办公">跨境办公与远程协作</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="matcher-results" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
+    </section>
+
+    <!-- Tool 2: Side-by-Side Comparator -->
+    <section id="compare" class="lab-card p-6 sm:p-8 space-y-6">
+      <div>
+        <span class="font-metric text-xs text-accent-hover font-semibold">02 / BRAND COMPARATOR</span>
+        <h2 class="font-editorial text-2xl font-bold text-ink mt-1">品牌横向参数对比器（任选 2–3 家）</h2>
+      </div>
+
+      <div class="grid gap-4 sm:grid-cols-3">
+        <div>
+          <label for="cmp-a" class="block text-xs font-semibold text-ink-muted mb-1.5">对比品牌 A</label>
+          <select id="cmp-a" class="w-full rounded-xl border border-border bg-canvas px-3.5 py-2 text-sm text-ink">
+            {sorted.map((s) => (
+              <option value={s.slug} selected={s.rank === 1}>#{s.rank} {s.name} (¥{s.minMonthlyCny}/月)</option>
+            ))}
+          </select>
+        </div>
+        <div>
+          <label for="cmp-b" class="block text-xs font-semibold text-ink-muted mb-1.5">对比品牌 B</label>
+          <select id="cmp-b" class="w-full rounded-xl border border-border bg-canvas px-3.5 py-2 text-sm text-ink">
+            {sorted.map((s) => (
+              <option value={s.slug} selected={s.rank === 2}>#{s.rank} {s.name} (¥{s.minMonthlyCny}/月)</option>
+            ))}
+          </select>
+        </div>
+        <div>
+          <label for="cmp-c" class="block text-xs font-semibold text-ink-muted mb-1.5">对比品牌 C</label>
+          <select id="cmp-c" class="w-full rounded-xl border border-border bg-canvas px-3.5 py-2 text-sm text-ink">
+            {sorted.map((s) => (
+              <option value={s.slug} selected={s.rank === 3}>#{s.rank} {s.name} (¥{s.minMonthlyCny}/月)</option>
+            ))}
+          </select>
+        </div>
+      </div>
+
+      <div id="compare-table-wrap" class="overflow-x-auto"></div>
+    </section>
+
+    <!-- Tool 3: Client Compatibility Matrix -->
+    <section id="clients" class="lab-card p-6 sm:p-8 space-y-5">
+      <div>
+        <span class="font-metric text-xs text-accent-hover font-semibold">03 / CLIENT COMPATIBILITY</span>
+        <h2 class="font-editorial text-2xl font-bold text-ink mt-1">主流代理客户端协议兼容性查询</h2>
+        <p class="mt-1 text-xs sm:text-sm text-ink-muted">
+          本站收录的 23 家专线机场均支持 VLESS 协议，下表列出各平台推荐客户端的协议兼容情况。
+        </p>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-sm">
+          <thead>
+            <tr class="border-b border-border bg-canvas-alt text-xs text-ink-muted">
+              <th class="py-3 px-4 font-semibold">客户端名称</th>
+              <th class="py-3 px-4 font-semibold">支持系统</th>
+              <th class="py-3 px-4 font-semibold">VLESS</th>
+              <th class="py-3 px-4 font-semibold">Trojan</th>
+              <th class="py-3 px-4 font-semibold">Hysteria2</th>
+              <th class="py-3 px-4 font-semibold">使用建议</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-border">
+            {clients.map((c) => (
+              <tr>
+                <td class="py-3 px-4 font-semibold text-ink">{c.name}</td>
+                <td class="py-3 px-4 text-xs text-ink-muted">{c.os}</td>
+                <td class="py-3 px-4 font-metric text-xs font-semibold text-good">{c.vless ? '支持' : '—'}</td>
+                <td class="py-3 px-4 font-metric text-xs font-semibold text-good">{c.trojan ? '支持' : '—'}</td>
+                <td class="py-3 px-4 font-metric text-xs font-semibold text-good">{c.hysteria2 ? '支持' : '—'}</td>
+                <td class="py-3 px-4 text-xs text-ink-muted">{c.note}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <TelegramBanner />
+  </section>
+
+  <script define:vars={{ sorted }}>
+    const budgetEl = document.getElementById('m-budget');
+    const lineEl = document.getElementById('m-line');
+    const scEl = document.getElementById('m-scenario');
+    const resultsEl = document.getElementById('matcher-results');
+
+    function renderMatcher() {
+      const maxPrice = Number(budgetEl?.value || 18);
+      const line = lineEl?.value || 'all';
+      const sc = scEl?.value || 'all';
+
+      const matched = sorted
+        .filter((s) => {
+          const okPrice = s.minMonthlyCny <= maxPrice;
+          const okLine = line === 'all' || s.lineType.includes(line);
+          const okSc = sc === 'all' || s.scenarios.includes(sc);
+          return okPrice && okLine && okSc;
+        })
+        .slice(0, 6);
+
+      if (!resultsEl) return;
+      if (matched.length === 0) {
+        resultsEl.innerHTML = `<div class="col-span-full rounded-xl border border-border bg-canvas-alt p-5 text-sm text-ink-muted">当前筛选条件下暂无匹配品牌，请适当放宽预算或线路限制。</div>`;
+        return;
+      }
+
+      resultsEl.innerHTML = matched
+        .map(
+          (s) => `
+          <div class="rounded-xl border border-border bg-canvas-alt/60 p-4 flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex items-center justify-between text-xs mb-1">
+                <span class="font-metric font-bold text-accent-hover">#${s.rank}</span>
+                <span class="font-metric font-semibold text-ink">¥${s.minMonthlyCny}/月</span>
+              </div>
+              <a href="/reviews/${s.slug}/" class="font-editorial text-base font-bold text-ink hover:text-accent-hover">${s.name}</a>
+              <div class="text-xs text-ink-muted mt-1">${s.lineType} · ${s.protocols.join('/')}</div>
+              ${s.promoCode ? `<div class="mt-1.5 font-metric text-xs text-accent-hover">优惠码: ${s.promoCode}</div>` : ''}
+            </div>
+            <div class="flex items-center gap-2 pt-2 border-t border-border">
+              <a href="/reviews/${s.slug}/" class="flex-1 text-center rounded-lg border border-border bg-surface py-1.5 text-xs font-medium text-ink">档案</a>
+              <a href="/go/${s.slug}" target="_blank" rel="nofollow sponsored noopener" class="flex-1 text-center rounded-lg bg-accent py-1.5 text-xs font-semibold text-white">注册入口</a>
+            </div>
+          </div>`
+        )
+        .join('');
+    }
+
+    budgetEl?.addEventListener('change', renderMatcher);
+    lineEl?.addEventListener('change', renderMatcher);
+    scEl?.addEventListener('change', renderMatcher);
+    renderMatcher();
+
+    const cmpA = document.getElementById('cmp-a');
+    const cmpB = document.getElementById('cmp-b');
+    const cmpC = document.getElementById('cmp-c');
+    const cmpWrap = document.getElementById('compare-table-wrap');
+
+    function renderCompare() {
+      const picks = [cmpA?.value, cmpB?.value, cmpC?.value]
+        .map((slug) => sorted.find((s) => s.slug === slug))
+        .filter(Boolean);
+
+      if (!cmpWrap || picks.length === 0) return;
+
+      cmpWrap.innerHTML = `
+        <table class="w-full text-left border-collapse text-sm border border-border rounded-xl overflow-hidden">
+          <thead>
+            <tr class="bg-canvas-alt border-b border-border text-xs text-ink-muted">
+              <th class="py-3 px-4">对比维度</th>
+              ${picks.map((p) => `<th class="py-3 px-4 font-bold text-ink">#${p.rank} ${p.name}</th>`).join('')}
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-border text-xs sm:text-sm">
+            <tr>
+              <td class="py-3 px-4 text-ink-muted">起步月付</td>
+              ${picks.map((p) => `<td class="py-3 px-4 font-metric font-semibold">¥${p.minMonthlyCny}/月</td>`).join('')}
+            </tr>
+            <tr>
+              <td class="py-3 px-4 text-ink-muted">线路类型</td>
+              ${picks.map((p) => `<td class="py-3 px-4">${p.lineType}</td>`).join('')}
+            </tr>
+            <tr>
+              <td class="py-3 px-4 text-ink-muted">支持协议</td>
+              ${picks.map((p) => `<td class="py-3 px-4 font-metric">${p.protocols.join(' / ')}</td>`).join('')}
+            </tr>
+            <tr>
+              <td class="py-3 px-4 text-ink-muted">专属优惠码</td>
+              ${picks.map((p) => `<td class="py-3 px-4 font-metric text-accent-hover">${p.promoCode || '—'}</td>`).join('')}
+            </tr>
+            <tr>
+              <td class="py-3 px-4 text-ink-muted">官方注册入口</td>
+              ${picks.map((p) => `<td class="py-3 px-4"><a href="/go/${p.slug}" target="_blank" rel="nofollow sponsored noopener" class="inline-block rounded-lg bg-accent px-3 py-1 text-xs font-semibold text-white">前往注册</a></td>`).join('')}
+            </tr>
+          </tbody>
+        </table>
+      `;
+    }
+
+    cmpA?.addEventListener('change', renderCompare);
+    cmpB?.addEventListener('change', renderCompare);
+    cmpC?.addEventListener('change', renderCompare);
+    renderCompare();
+  </script>
+</BaseLayout>
