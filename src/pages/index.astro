@@ -21,9 +21,9 @@ const topTen = sortedServices.slice(0, 10).map((item) => {
 const rankings = (await getCollection('rankings')).sort(
   (a, b) => b.data.updatedAt.getTime() - a.data.updatedAt.getTime()
 );
-const guides = (await getCollection('guides')).sort(
-  (a, b) => b.data.updatedAt.getTime() - a.data.updatedAt.getTime()
-);
+const guides = (await getCollection('guides'))
+  .sort((a, b) => b.data.updatedAt.getTime() - a.data.updatedAt.getTime())
+  .slice(0, 3);
 
 const homeJsonLd = [
   {
@@ -340,50 +340,54 @@ const homeJsonLd = [
     </div>
   </section>
 
-  <!-- Topic Clusters: Rankings & Guides -->
+  <!-- Topic Clusters: Rankings & Guides (Equal 50/50 Aligned 3+3 Grid) -->
   <section class="mx-auto max-w-6xl px-4 pb-16 sm:px-6">
-    <div class="grid gap-10 lg:grid-cols-12">
-      <div class="lg:col-span-7 space-y-5">
+    <div class="grid gap-8 lg:grid-cols-2 items-stretch">
+      <div class="flex flex-col space-y-4">
         <div class="flex items-center justify-between">
           <h2 class="font-editorial text-2xl font-bold text-ink">场景专题榜单与避坑指南</h2>
           <a href="/rankings/" class="text-xs font-medium text-accent-hover hover:underline">
             全部榜单 →
           </a>
         </div>
-        <div class="space-y-4">
+        <div class="grid gap-4 flex-1">
           {rankings.map((rank) => (
-            <a href={`/rankings/${rank.id}/`} class="lab-card lab-card-interactive block p-5">
-              <div class="flex items-center justify-between gap-2 text-xs text-ink-muted mb-1.5">
-                <span class="font-metric uppercase text-accent-hover">{rank.data.scenario} 专题</span>
-                <span class="font-metric">{rank.data.updatedAt.toISOString().slice(0, 10)}</span>
+            <a href={`/rankings/${rank.id}/`} class="lab-card lab-card-interactive flex flex-col justify-between p-5 h-full">
+              <div>
+                <div class="flex items-center justify-between gap-2 text-xs text-ink-muted mb-1.5">
+                  <span class="font-metric uppercase text-accent-hover">{rank.data.scenario} 专题</span>
+                  <span class="font-metric">{rank.data.updatedAt.toISOString().slice(0, 10)}</span>
+                </div>
+                <h3 class="font-editorial text-lg font-bold text-ink line-clamp-1">{rank.data.title}</h3>
+                <p class="mt-1.5 text-sm text-ink-muted line-clamp-2">{rank.data.tldr}</p>
               </div>
-              <h3 class="font-editorial text-lg font-bold text-ink">{rank.data.title}</h3>
-              <p class="mt-1.5 text-sm text-ink-muted line-clamp-2">{rank.data.tldr}</p>
             </a>
           ))}
         </div>
       </div>
 
-      <div class="lg:col-span-5 space-y-5">
+      <div class="flex flex-col space-y-4">
         <div class="flex items-center justify-between">
           <h2 class="font-editorial text-2xl font-bold text-ink">客户端教程与故障排查</h2>
           <a href="/guides/" class="text-xs font-medium text-accent-hover hover:underline">
-            全部教程 →
+            全部教程与软件 →
           </a>
         </div>
-        <div class="space-y-4">
+        <div class="grid gap-4 flex-1">
           {guides.map((guide) => (
-            <a href={`/guides/${guide.id}/`} class="lab-card lab-card-interactive block p-5">
-              <div class="flex items-center gap-2 text-xs text-ink-muted mb-1.5">
-                <span class="rounded bg-canvas-alt px-2 py-0.5 font-medium border border-border">
-                  {guide.data.difficulty}
-                </span>
-                <span class="font-metric">{guide.data.estimatedMinutes} min read</span>
+            <a href={`/guides/${guide.id}/`} class="lab-card lab-card-interactive flex flex-col justify-between p-5 h-full">
+              <div>
+                <div class="flex items-center justify-between gap-2 text-xs text-ink-muted mb-1.5">
+                  <span class="rounded bg-canvas-alt px-2 py-0.5 font-medium border border-border">
+                    {guide.data.difficulty}
+                  </span>
+                  <span class="font-metric">{guide.data.estimatedMinutes} min read</span>
+                </div>
+                <h3 class="font-editorial text-lg font-bold text-ink line-clamp-1">{guide.data.title}</h3>
+                <p class="mt-1.5 text-sm text-ink-muted line-clamp-2">
+                  {guide.data.description}
+                </p>
               </div>
-              <h3 class="font-editorial text-base font-bold text-ink">{guide.data.title}</h3>
-              <p class="mt-1 text-xs sm:text-sm text-ink-muted line-clamp-2">
-                {guide.data.description}
-              </p>
             </a>
           ))}
         </div>
