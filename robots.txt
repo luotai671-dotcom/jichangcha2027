@@ -14,4 +14,4 @@ User-agent: ClaudeBot
 Allow: /
 Disallow: /go/
 
-Sitemap: https://2027jichangcha.vip/sitemap-index.xml
+Sitemap: https://2027jichangcha.vip/sitemap.xml
